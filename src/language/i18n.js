@@ -105,6 +105,10 @@ const messages = {
         maximo3Imagenes: 'Máximo 3 imágenes por ticket o respuesta',
         maximoImagenesTicket: 'Máximo {count} imágenes por ticket o respuesta',
         adjuntarImagenes: 'Adjuntar imágenes',
+        quitarImagenAdjunta: 'Quitar imagen de la lista',
+        ticketAdjuntosLimiteAlcanzado: 'Ya adjuntaste el máximo de {max} imágenes.',
+        ticketAdjuntosSoloSeAgregaron:
+            'Solo se agregaron {added} imagen(es); el máximo es {max}.',
         ticketTypeBug: 'Reporte de error',
         ticketTypeContact: 'Contacto',
         ticketTypeSuggestion: 'Sugerencia',
@@ -2388,6 +2392,10 @@ const messages = {
         maximo3Imagenes: 'Máximo 3 imágenes por ticket o respuesta',
         maximoImagenesTicket: 'Máximo {count} imágenes por ticket o respuesta',
         adjuntarImagenes: 'Adjuntar imágenes',
+        quitarImagenAdjunta: 'Quitar imagen de la lista',
+        ticketAdjuntosLimiteAlcanzado: 'Ya adjuntaste el máximo de {max} imágenes.',
+        ticketAdjuntosSoloSeAgregaron:
+            'Solo se agregaron {added} imagen(es); el máximo es {max}.',
         ticketTypeBug: 'Reporte de error',
         ticketTypeContact: 'Contacto',
         ticketTypeSuggestion: 'Sugerencia',
@@ -4391,6 +4399,10 @@ const messages = {
         maximo3Imagenes: 'Up to 3 images per ticket or reply',
         maximoImagenesTicket: 'Up to {count} images per ticket or reply',
         adjuntarImagenes: 'Attach images',
+        quitarImagenAdjunta: 'Remove image from list',
+        ticketAdjuntosLimiteAlcanzado: 'You already attached the maximum of {max} images.',
+        ticketAdjuntosSoloSeAgregaron:
+            'Only {added} image(s) were added; the maximum is {max}.',
         ticketTypeBug: 'Bug report',
         ticketTypeContact: 'Contact',
         ticketTypeSuggestion: 'Suggestion',

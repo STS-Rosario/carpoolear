@@ -46,14 +46,10 @@
                 <AppField
                     class="ticket-new-page__attachments-field"
                     :label="$t('adjuntosTicket')"
-                    :hint="$t('maximoImagenesTicket', { count: maxTicketAttachments })"
                 >
-                    <input
-                        type="file"
-                        class="ticket-new-page__file"
-                        :accept="imageUploadAccept"
-                        multiple
-                        @change="onCreateAttachments"
+                    <SupportTicketAttachmentField
+                        v-model="attachments"
+                        :max-count="maxTicketAttachments"
                     />
                 </AppField>
 
@@ -80,11 +76,8 @@ import {
     USER_TICKET_TYPE_OPTIONS,
     USER_TICKET_TYPE_VALUES
 } from '../../utils/supportTicketTypeOptions';
-import {
-    IMAGE_UPLOAD_ACCEPT
-} from '../../utils/imageUpload';
-import { applyImageUploadSelection } from '../../utils/imageUploadSelection';
 import { compressImageFilesForUpload } from '../../utils/imageUploadCompress';
+import SupportTicketAttachmentField from '../SupportTicketAttachmentField.vue';
 import {
     appendSupportInfoToMessage,
     fetchSupportInfoSnapshot,
@@ -108,7 +101,6 @@ export default {
                 subject: ''
             },
             attachments: [],
-            imageUploadAccept: IMAGE_UPLOAD_ACCEPT,
             ticketTypeOptions: USER_TICKET_TYPE_OPTIONS,
             showCreateEditor: false,
             createEditorKey: 0,
@@ -141,20 +133,6 @@ export default {
         ...mapActions(useTicketsStore, {
             createTicketAction: 'createTicket'
         }),
-        onCreateAttachments(event) {
-            const { files, rejected } = applyImageUploadSelection(
-                this,
-                event,
-                event.target.files,
-                {
-                    limit: this.maxTicketAttachments,
-                    config: useAuthStore().appConfig
-                }
-            );
-            if (!rejected) {
-                this.attachments = files;
-            }
-        },
         async createTicket() {
             const markdown = this.$refs.createEditor.invoke('getMarkdown');
             if (isEmptyUserTicketMessage(markdown)) {
@@ -227,6 +205,7 @@ export default {
         AppButton,
         AppField,
         AppInput,
+        SupportTicketAttachmentField,
         editor: ToastUiEditor
     }
 };
