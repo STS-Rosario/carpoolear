@@ -75,11 +75,38 @@ export function handleDigitsOnlyPaste(event) {
     }
 
     input.value = next;
-    input.dispatchEvent(new Event('input', { bubbles: true }));
+    dispatchNativeInputEvent(input, next);
 
     if (typeof input.setSelectionRange === 'function') {
         const pos = Math.min(before.length + digits.length, next.length);
         setTimeout(() => input.setSelectionRange(pos, pos), 0);
+    }
+
+    return true;
+}
+
+function dispatchNativeInputEvent(input, data) {
+    if (typeof InputEvent === 'function') {
+        input.dispatchEvent(
+            new InputEvent('input', { bubbles: true, inputType: 'insertFromPaste', data })
+        );
+        return;
+    }
+
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
+/**
+ * Paste digits into a tel field and sync a v-model (e.g. AppInput).
+ * @param {(value: string) => void} setValue
+ */
+export function applyDigitsOnlyPasteToModel(event, setValue) {
+    if (!handleDigitsOnlyPaste(event)) {
+        return false;
+    }
+
+    if (typeof setValue === 'function' && event.target) {
+        setValue(event.target.value);
     }
 
     return true;

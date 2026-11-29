@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
+    applyDigitsOnlyPasteToModel,
     extractDigits,
     getClipboardPlainText,
     handleDigitsOnlyPaste
@@ -77,5 +78,25 @@ describe('handleDigitsOnlyPaste', () => {
         const event = createPasteEvent('abc', input);
         expect(handleDigitsOnlyPaste(event)).toBe(false);
         expect(input.value).toBe('123');
+    });
+});
+
+describe('applyDigitsOnlyPasteToModel', () => {
+    it('calls setValue with sanitized digits when paste succeeds', () => {
+        const input = createInput('');
+        const event = createPasteEvent('+54 341 555 1234', input);
+        const setValue = vi.fn();
+
+        expect(applyDigitsOnlyPasteToModel(event, setValue)).toBe(true);
+        expect(setValue).toHaveBeenCalledWith('543415551234');
+    });
+
+    it('does not call setValue when clipboard has no digits', () => {
+        const input = createInput('99');
+        const event = createPasteEvent('abc', input);
+        const setValue = vi.fn();
+
+        expect(applyDigitsOnlyPasteToModel(event, setValue)).toBe(false);
+        expect(setValue).not.toHaveBeenCalled();
     });
 });

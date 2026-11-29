@@ -50,12 +50,33 @@ async function main() {
         admin_permissions: ['admin.users.search', 'admin.users.edit']
     });
 
+    let lastUpdatePayload = null;
+
     await page.route(`**/api/users/${EDIT_USER.id}`, (route) => {
-        route.fulfill({
-            status: 200,
-            contentType: 'application/json',
-            body: JSON.stringify({ data: EDIT_USER })
-        });
+        if (route.request().method() === 'GET') {
+            route.fulfill({
+                status: 200,
+                contentType: 'application/json',
+                body: JSON.stringify({ data: EDIT_USER })
+            });
+            return;
+        }
+
+        if (route.request().method() === 'PUT') {
+            try {
+                lastUpdatePayload = route.request().postDataJSON();
+            } catch {
+                lastUpdatePayload = null;
+            }
+            route.fulfill({
+                status: 200,
+                contentType: 'application/json',
+                body: JSON.stringify({ data: { ...EDIT_USER, mobile_phone: '5493415551234' } })
+            });
+            return;
+        }
+
+        route.continue();
     });
 
     await page.goto(`${BASE_URL}/admin/users/${EDIT_USER.id}/edit`);
@@ -86,6 +107,17 @@ async function main() {
 
     const despuesPath = path.join(OUT_DIR, 'admin_telefono_pegar_despues.png');
     await phone.screenshot({ path: despuesPath });
+
+    const saveButton = page.getByRole('button', { name: /grabar/i });
+    if ((await saveButton.count()) > 0) {
+        await saveButton.first().click();
+        await page.waitForTimeout(500);
+        if (!lastUpdatePayload || lastUpdatePayload.mobile_phone !== '5493415551234') {
+            throw new Error(
+                `Expected mobile_phone in save payload, got: ${JSON.stringify(lastUpdatePayload)}`
+            );
+        }
+    }
 
     console.log(`Saved ${antesPath}`);
     console.log(`Saved ${despuesPath} (pasted ${PASTE_SAMPLE})`);

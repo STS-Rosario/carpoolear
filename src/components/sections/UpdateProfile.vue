@@ -133,8 +133,8 @@
                         id="input-telefono"
                         maxlength="20"
                         type="tel"
-                        @keydown="isNumber"
-                        v-on:paste="isNumber"
+                        @keydown="onPhoneKeydown"
+                        v-on:paste="onPhonePaste"
                         v-model="user.mobile_phone"
                         :placeholder="$t('placeholderTelefono')"
                         :error="phoneError.state ? phoneError.message : ''"
@@ -660,7 +660,7 @@ import { mapState, mapActions } from 'pinia';
 import { useAuthStore } from '../../stores/auth';
 import { useDeviceStore } from '../../stores/device';
 import { useProfileStore } from '../../stores/profile';
-import { inputIsNumber } from '../../services/utility';
+import { applyDigitsOnlyPasteToModel, inputIsNumber } from '../../services/utility';
 import {
     DOCUMENT_TYPE_DNI,
     DOCUMENT_TYPE_PASSPORT,
@@ -939,8 +939,13 @@ export default {
         changeBeDriver() {
             this.showBeDriver = !this.showBeDriver;
         },
-        isNumber(value) {
-            inputIsNumber(value);
+        onPhoneKeydown(event) {
+            inputIsNumber(event);
+        },
+        onPhonePaste(event) {
+            applyDigitsOnlyPasteToModel(event, (value) => {
+                this.user.mobile_phone = value;
+            });
         },
         // Handle DNI input - format using pattern
         onDniModelUpdate(value) {
