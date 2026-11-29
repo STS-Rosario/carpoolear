@@ -4,11 +4,61 @@ const http = require('http');
 const { spawn } = require('child_process');
 
 const DEFAULT_BACKEND_DIR = path.resolve(__dirname, '../../carpoolear_backend');
+const MIN_PHP_MAJOR = 8;
+const MIN_PHP_MINOR = 5;
 const DEFAULT_API_HOST = '127.0.0.1';
 const DEFAULT_API_PORT = 8000;
 const HEALTH_PATH = '/api/health';
 const HEALTH_TIMEOUT_MS = 120000;
 const HEALTH_POLL_MS = 1000;
+
+function resolvePhpBinary() {
+    if (process.env.CARPOOLEAR_PHP_BIN) {
+        return process.env.CARPOOLEAR_PHP_BIN;
+    }
+
+    return 'php';
+}
+
+function spawnPhpVersionCheck(phpBin) {
+    return new Promise((resolve) => {
+        const child = spawn(phpBin, ['-r', 'echo PHP_VERSION;'], {
+            stdio: ['ignore', 'pipe', 'pipe'],
+            shell: process.platform === 'win32'
+        });
+        let out = '';
+        child.stdout.on('data', (chunk) => {
+            out += chunk;
+        });
+        child.on('close', () => resolve(out.trim()));
+        child.on('error', () => resolve(''));
+    });
+}
+
+async function assertPhpAtLeast85() {
+    const phpBin = resolvePhpBinary();
+    const version = await spawnPhpVersionCheck(phpBin);
+    if (!version) {
+        console.error(`Could not run PHP (${phpBin}). Set CARPOOLEAR_PHP_BIN to your PHP 8.5+ executable.`);
+        return false;
+    }
+
+    const match = /^(\d+)\.(\d+)/.exec(version);
+    const major = match ? Number(match[1]) : 0;
+    const minor = match ? Number(match[2]) : 0;
+    const ok =
+        major > MIN_PHP_MAJOR || (major === MIN_PHP_MAJOR && minor >= MIN_PHP_MINOR);
+
+    if (!ok) {
+        console.error(
+            `PHP ${version} is too old (need >= ${MIN_PHP_MAJOR}.${MIN_PHP_MINOR}). ` +
+                'On Windows, point CARPOOLEAR_PHP_BIN at PHP 8.5 (e.g. WinGet or Laravel Herd).'
+        );
+        return false;
+    }
+
+    return phpBin;
+}
 
 function resolveBackendDir() {
     const fromEnv = process.env.CARPOOLEAR_BACKEND_DIR;
@@ -56,10 +106,10 @@ async function waitForApiReady(baseUrl, options = {}) {
     return false;
 }
 
-function spawnArtisanServe(backendDir, host = DEFAULT_API_HOST, port = DEFAULT_API_PORT) {
+function spawnArtisanServe(backendDir, phpBin, host = DEFAULT_API_HOST, port = DEFAULT_API_PORT) {
     const isWin = process.platform === 'win32';
     const child = spawn(
-        'php',
+        phpBin,
         ['artisan', 'serve', `--host=${host}`, `--port=${String(port)}`],
         {
             cwd: backendDir,
@@ -135,6 +185,8 @@ module.exports = {
     DEFAULT_API_HOST,
     DEFAULT_API_PORT,
     HEALTH_PATH,
+    resolvePhpBinary,
+    assertPhpAtLeast85,
     resolveBackendDir,
     apiBaseUrl,
     waitForApiReady,

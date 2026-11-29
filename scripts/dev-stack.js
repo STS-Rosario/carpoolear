@@ -7,6 +7,7 @@
 const path = require('path');
 const {
     resolveBackendDir,
+    assertPhpAtLeast85,
     apiBaseUrl,
     waitForApiReady,
     spawnArtisanServe,
@@ -28,11 +29,17 @@ async function main() {
     }
 
     const baseUrl = apiBaseUrl(DEFAULT_API_HOST, DEFAULT_API_PORT);
+    const phpBin = await assertPhpAtLeast85();
+    if (!phpBin) {
+        process.exit(1);
+    }
+
     console.log(`Backend: ${backendDir}`);
     console.log(`API:     ${baseUrl} (proxied from http://localhost:8080/api)`);
+    console.log(`PHP:     ${phpBin}`);
     console.log('Starting php artisan serve…');
 
-    const apiChild = spawnArtisanServe(backendDir, DEFAULT_API_HOST, DEFAULT_API_PORT);
+    const apiChild = spawnArtisanServe(backendDir, phpBin, DEFAULT_API_HOST, DEFAULT_API_PORT);
     let viteChild = null;
 
     const shutdown = () => {

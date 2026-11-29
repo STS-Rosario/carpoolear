@@ -24,8 +24,15 @@ async function main() {
     console.log(`API direct (${apiUrl}): ${direct ?? 'unreachable'}`);
     console.log(`API via Vite proxy (${proxyUrl}): ${viaVite ?? 'unreachable'}`);
 
+    if (direct === 503) {
+        console.log(
+            '\nAPI process is up but health is 503 (database down). Start MySQL (e.g. Laravel Herd) and check DB_* in carpoolear_backend/.env.'
+        );
+        process.exit(1);
+    }
+
     if (!direct) {
-        console.log('\nTip: run `npm run dev:stack` to start API + Vite together.');
+        console.log('\nTip: run `npm run dev:stack` with PHP 8.5+ (CARPOOLEAR_PHP_BIN on Windows if needed).');
         process.exit(1);
     }
 
