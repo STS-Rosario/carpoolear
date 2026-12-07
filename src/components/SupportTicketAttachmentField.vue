@@ -134,6 +134,15 @@ export default {
     pointer-events: none;
 }
 
+.support-ticket-attachment-field__hint {
+    color: var(--ds-input-hint, #737373);
+}
+
+.support-ticket-attachment-field__list,
+.support-ticket-attachment-field__name {
+    color: var(--ds-text-primary, var(--ds-input-text, #22211f));
+}
+
 .support-ticket-attachment-field__list {
     margin: 0.5rem 0;
 }

@@ -13,4 +13,11 @@ describe('SupportTicketAttachmentField', () => {
         expect(source).toContain('removeAt');
         expect(source).toContain(':disabled="atMax"');
     });
+
+    it('sets readable text color on attachment list and file names (not global ul white)', () => {
+        expect(source).toContain('.support-ticket-attachment-field__name');
+        expect(source).toMatch(
+            /\.support-ticket-attachment-field__list[\s\S]*--ds-text-primary|--ds-input-text/
+        );
+    });
 });
