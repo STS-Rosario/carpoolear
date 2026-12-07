@@ -112,7 +112,8 @@ describe('TicketDetail user view', () => {
         expect(viewSource).toContain('replyEditorKey: 0');
         expect(viewSource).toContain('this.replyEditorKey += 1');
         expect(viewSource).toContain('this.attachments = []');
-        expect(viewSource).toContain('attachmentInput');
+        expect(viewSource).toContain('SupportTicketAttachmentField');
+        expect(viewSource).toContain('attachmentField');
     });
 
     it('does not expose user-side close ticket actions or snackbars', () => {

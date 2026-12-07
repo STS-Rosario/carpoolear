@@ -38,16 +38,10 @@
                     :rows="6"
                 />
 
-                <AppField
-                    :label="$t('adjuntosTicket')"
-                    :hint="$t('maximo3Imagenes')"
-                >
-                    <input
-                        type="file"
-                        class="support-feedback-modal__file"
-                        :accept="imageUploadAccept"
-                        multiple
-                        @change="onAttachments"
+                <AppField :label="$t('adjuntosTicket')">
+                    <SupportTicketAttachmentField
+                        v-model="attachments"
+                        :max-count="maxTicketAttachments"
                     />
                 </AppField>
             </form>
@@ -84,15 +78,15 @@ import {
     USER_TICKET_TYPE_VALUES
 } from '../utils/supportTicketTypeOptions';
 import { TICKET_SOURCE_FEEDBACK_TAB } from '../utils/supportTicketSources';
-import { IMAGE_UPLOAD_ACCEPT } from '../utils/imageUpload';
-import { applyImageUploadSelection } from '../utils/imageUploadSelection';
 import { compressImageFilesForUpload } from '../utils/imageUploadCompress';
+import SupportTicketAttachmentField from './SupportTicketAttachmentField.vue';
 import {
     appendSupportInfoToMessage,
     fetchSupportInfoSnapshot
 } from '../utils/supportInfo';
 import { handleGenericApiError } from '../utils/genericApiErrorHandling.js';
 import { isEnabledAsync } from '../services/debug';
+import { getSupportTicketMaxAttachments } from '../utils/supportTicketAttachments';
 
 export default {
     name: 'support-feedback-modal',
@@ -101,7 +95,8 @@ export default {
         AppButton,
         AppField,
         AppInput,
-        AppTextarea
+        AppTextarea,
+        SupportTicketAttachmentField
     },
     props: {
         visible: {
@@ -118,10 +113,14 @@ export default {
                 message: ''
             },
             attachments: [],
-            imageUploadAccept: IMAGE_UPLOAD_ACCEPT,
             ticketTypeOptions: USER_TICKET_TYPE_OPTIONS,
             isSubmitting: false
         };
+    },
+    computed: {
+        maxTicketAttachments() {
+            return getSupportTicketMaxAttachments(useAuthStore().appConfig);
+        }
     },
     watch: {
         visible(open) {
@@ -146,20 +145,6 @@ export default {
         onClose() {
             this.resetForm();
             this.$emit('close');
-        },
-        onAttachments(event) {
-            const { files, rejected } = applyImageUploadSelection(
-                this,
-                event,
-                event.target.files,
-                {
-                    limit: 3,
-                    config: useAuthStore().appConfig
-                }
-            );
-            if (!rejected) {
-                this.attachments = files;
-            }
         },
         async submitTicket() {
             if (this.isSubmitting) {

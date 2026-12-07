@@ -41,10 +41,11 @@ describe('SupportFeedbackModal view', () => {
         expect(source).toMatch(/source:\s*TICKET_SOURCE_FEEDBACK_TAB/);
     });
 
-    it('limits image attachments to three files', () => {
-        expect(source).toContain('applyImageUploadSelection');
+    it('limits image attachments to configured max', () => {
+        expect(source).toContain('SupportTicketAttachmentField');
         expect(source).toContain('compressImageFilesForUpload');
-        expect(source).toContain("$t('maximo3Imagenes')");
+        expect(source).toContain('getSupportTicketMaxAttachments');
+        expect(source).toContain(':max-count="maxTicketAttachments"');
     });
 
     it('shows a success snackbar and closes the modal when a ticket is created', () => {

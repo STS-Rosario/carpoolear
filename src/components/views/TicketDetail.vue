@@ -48,8 +48,11 @@
                     :class="supportTicketReplyEditorClass"
                 />
                 <label class="control-label mtop-10">{{ $t('adjuntarImagenes') }}</label>
-                <input ref="attachmentInput" class="mtop-10" type="file" :accept="imageUploadAccept" multiple @change="onAttachments" />
-                <p class="help-block">{{ $t('maximo3Imagenes') }}</p>
+                <SupportTicketAttachmentField
+                    ref="attachmentField"
+                    v-model="attachments"
+                    :max-count="maxTicketAttachments"
+                />
                 <AppButton
                     variant="primary"
                     :loading="replySubmitting"
@@ -84,12 +87,10 @@ import {
     SUPPORT_TICKET_REPLY_EDITOR_HEIGHT,
     SUPPORT_TICKET_REPLY_EDITOR_CLASS
 } from '../../utils/supportTicketReplyEditor';
-import {
-    IMAGE_UPLOAD_ACCEPT
-} from '../../utils/imageUpload';
-import { applyImageUploadSelection } from '../../utils/imageUploadSelection';
 import { compressImageFilesForUpload } from '../../utils/imageUploadCompress';
+import SupportTicketAttachmentField from '../SupportTicketAttachmentField.vue';
 import { useAuthStore } from '../../stores/auth';
+import { getSupportTicketMaxAttachments } from '../../utils/supportTicketAttachments';
 
 const SUCCESS_TOAST_OPTIONS = { estado: 'success', duration: 2 };
 const ERROR_TOAST_OPTIONS = { estado: 'error', duration: 3 };
@@ -102,7 +103,6 @@ export default {
             ticket: null,
             attachmentBlobUrls: {},
             attachments: [],
-            imageUploadAccept: IMAGE_UPLOAD_ACCEPT,
             editorOptions: {
                 usageStatistics: false,
                 hideModeSwitch: true,
@@ -121,6 +121,9 @@ export default {
         showReplyForm() {
             return this.ticket
                 && !['Resuelto', 'Cerrado'].includes(this.ticket.status);
+        },
+        maxTicketAttachments() {
+            return getSupportTicketMaxAttachments(useAuthStore().appConfig);
         }
     },
     methods: {
@@ -152,20 +155,6 @@ export default {
         fullDate(value) {
             if (!value) return '-';
             return dayjs(value).format('YYYY-MM-DD HH:mm:ss');
-        },
-        onAttachments(event) {
-            const { files, rejected } = applyImageUploadSelection(
-                this,
-                event,
-                event.target.files,
-                {
-                    limit: 3,
-                    config: useAuthStore().appConfig
-                }
-            );
-            if (!rejected) {
-                this.attachments = files;
-            }
         },
         refresh() {
             return this.fetchOne(this.id).then((data) => {
@@ -234,8 +223,10 @@ export default {
                     try {
                         this.replyEditorKey += 1;
                         this.attachments = [];
-                        const input = this.$refs.attachmentInput;
-                        if (input) input.value = '';
+                        const field = this.$refs.attachmentField;
+                        if (field && field.resetInput) {
+                            field.resetInput();
+                        }
                     } catch (e) {
                         console.warn('TicketDetail: could not reset reply form', e);
                     }
@@ -244,7 +235,8 @@ export default {
     },
     components: {
         editor: ToastUiEditor,
-        AppButton
+        AppButton,
+        SupportTicketAttachmentField
     },
     mounted() {
         this.refresh();

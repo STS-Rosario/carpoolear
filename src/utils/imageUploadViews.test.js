@@ -6,9 +6,7 @@ const selectionViewPaths = [
     '../components/sections/ManualIdentityValidation.vue',
     '../components/sections/UpdateProfile.vue',
     '../components/views/Register.vue',
-    '../components/views/TicketNew.vue',
-    '../components/views/TicketDetail.vue',
-    '../components/views/AdminSupportTicketDetail.vue'
+    '../components/SupportTicketAttachmentField.vue'
 ].map((relativePath) => path.resolve(__dirname, relativePath));
 
 const uploadfilePath = path.resolve(__dirname, '../components/Uploadfile.vue');
@@ -17,7 +15,7 @@ describe('image upload views', () => {
     it.each(selectionViewPaths)('%s blocks oversized files before upload', (viewPath) => {
         const source = fs.readFileSync(viewPath, 'utf8');
 
-        expect(source).toContain('applyImageUploadSelection');
+        expect(source).toMatch(/applyImageUploadSelection|appendImageUploadSelection/);
         expect(source).not.toMatch(/filterAllowedImageUploads\(/);
     });
 

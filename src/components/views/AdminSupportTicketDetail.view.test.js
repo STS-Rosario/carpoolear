@@ -108,7 +108,8 @@ describe('AdminSupportTicketDetail view', () => {
         expect(viewSource).toContain('this.replyEditorInitialValue =');
         expect(viewSource).toContain('replyEditorKey');
         expect(viewSource).toContain('this.attachments = []');
-        expect(viewSource).toContain('attachmentInput');
+        expect(viewSource).toContain('SupportTicketAttachmentField');
+        expect(viewSource).toContain('attachmentField');
     });
 
     it('shows success and error snackbars when resolving a ticket', () => {
