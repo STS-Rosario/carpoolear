@@ -79,6 +79,7 @@ const AdminSupportReplyTemplateForm = () => import('../components/views/AdminSup
 const AdminChangelogs = () => import('../components/views/AdminChangelogs.vue');
 const AdminChangelogView = () => import('../components/views/AdminChangelogView.vue');
 const AdminChangelogForm = () => import('../components/views/AdminChangelogForm.vue');
+const AdminIncomeReport = () => import('../components/views/AdminIncomeReport.vue');
 const AdminCarBrands = () => import('../components/views/AdminCarBrands.vue');
 const AdminCarModels = () => import('../components/views/AdminCarModels.vue');
 const AdminCarColors = () => import('../components/views/AdminCarColors.vue');
@@ -1380,6 +1381,25 @@ export default [
                 },
                 header: {
                     titleKey: 'adminNavChangelog',
+                    buttons: ['back']
+                }
+            }
+        }
+    },
+    {
+        path: '/admin/income-report',
+        name: 'admin-income-report',
+        component: AdminIncomeReport,
+        beforeEnter: authAdmin,
+        meta: {
+            adminPermission: ADMIN_PERMISSIONS.IncomeReportView,
+            actionbar: {
+                footer: {
+                    show: true,
+                    active_id: 'admin'
+                },
+                header: {
+                    titleKey: 'adminNavReporteIngresos',
                     buttons: ['back']
                 }
             }

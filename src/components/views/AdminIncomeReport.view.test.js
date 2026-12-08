@@ -96,7 +96,7 @@ describe('AdminIncomeReport', () => {
         const { wrapper } = await mountReport();
 
         expect(wrapper.find('[data-testid="ir-table"]').exists()).toBe(true);
-        expect(wrapper.text()).toContain('un_litro_sellado');
+        expect(wrapper.text()).toContain('Un litro (sellado)');
         expect(wrapper.text()).toContain('5.515');
     });
 

@@ -32,7 +32,8 @@ export const ADMIN_PERMISSIONS = {
     PulseView: 'admin.pulse.view',
     BadgesManage: 'admin.badges.manage',
     CampaignsManage: 'admin.campaigns.manage',
-    DonationsManage: 'admin.donations.manage'
+    DonationsManage: 'admin.donations.manage',
+    IncomeReportView: 'admin.income.report.view'
 };
 
 export const ADMIN_NAV_ITEMS = [
@@ -58,6 +59,7 @@ export const ADMIN_NAV_ITEMS = [
     { name: 'admin-support-tickets', labelKey: 'soporte', permission: ADMIN_PERMISSIONS.SupportTickets },
     { name: 'admin-action-logs', labelKey: 'adminNavActionLogs', permission: ADMIN_PERMISSIONS.AuditView },
     { name: 'admin-changelogs', labelKey: 'adminNavChangelog', permission: ADMIN_PERMISSIONS.ChangelogsManage },
+    { name: 'admin-income-report', labelKey: 'adminNavReporteIngresos', permission: ADMIN_PERMISSIONS.IncomeReportView },
     { name: 'admin-car-brands', labelKey: 'adminNavCarCatalog', permission: ADMIN_PERMISSIONS.CarCatalog },
     { name: 'admin-car-colors', labelKey: 'adminCarColors', permission: ADMIN_PERMISSIONS.CarCatalog }
 ];

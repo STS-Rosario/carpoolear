@@ -1,5 +1,6 @@
 import TaggedApi from '../../classes/TaggedApi';
 import { reportFiltersToQuery } from '../../utils/identityVerificationReportFilters';
+import { incomeReportFiltersToQuery } from '../../utils/incomeReportFilters';
 import { manualVerificationCompletionsFiltersToQuery } from '../../utils/manualVerificationCompletionsReportFilters';
 
 class AdminApi extends TaggedApi {
@@ -131,6 +132,11 @@ class AdminApi extends TaggedApi {
             '/api/admin/manual-identity-validation-completions-report',
             manualVerificationCompletionsFiltersToQuery(filters)
         );
+    }
+
+    /** Platform income report (admin.income.report.view). */
+    getIncomeReport(filters = {}) {
+        return this.get('/api/admin/income-report', incomeReportFiltersToQuery(filters));
     }
 
     getMercadoPagoRejectedValidations(params = {}) {
