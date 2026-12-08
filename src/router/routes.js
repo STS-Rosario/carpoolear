@@ -62,6 +62,7 @@ const AdminManualIdentityValidationReview = () => import('../components/views/Ad
 const AdminMpRejectedValidations = () => import('../components/views/AdminMpRejectedValidations.vue');
 const AdminMpRejectedValidationDetail = () => import('../components/views/AdminMpRejectedValidationDetail.vue');
 const AdminIdentityVerificationReport = () => import('../components/views/AdminIdentityVerificationReport.vue');
+const AdminManualVerificationCompletionsReport = () => import('../components/views/AdminManualVerificationCompletionsReport.vue');
 const AdminUserMigrationsList = () => import('../components/views/AdminUserMigrationsList.vue');
 const AdminUserMigrationNew = () => import('../components/views/AdminUserMigrationNew.vue');
 const Tickets = () => import('../components/views/Tickets.vue');
@@ -1194,6 +1195,25 @@ export default [
                 header: {
                     titleKey: 'validacionesManuales',
                     buttons: []
+                }
+            }
+        }
+    },
+    {
+        path: '/admin/manual-verification-completions-report',
+        name: 'admin-manual-verification-completions-report',
+        component: AdminManualVerificationCompletionsReport,
+        beforeEnter: authAdmin,
+        meta: {
+            adminPermission: ADMIN_PERMISSIONS.IdentityManualReview,
+            actionbar: {
+                footer: {
+                    show: true,
+                    active_id: 'admin'
+                },
+                header: {
+                    titleKey: 'adminNavReporteVerificacionesManuales',
+                    buttons: ['back']
                 }
             }
         }

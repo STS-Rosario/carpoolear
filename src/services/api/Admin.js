@@ -1,5 +1,6 @@
 import TaggedApi from '../../classes/TaggedApi';
 import { reportFiltersToQuery } from '../../utils/identityVerificationReportFilters';
+import { manualVerificationCompletionsFiltersToQuery } from '../../utils/manualVerificationCompletionsReportFilters';
 
 class AdminApi extends TaggedApi {
     // modify user data.user with data
@@ -121,6 +122,14 @@ class AdminApi extends TaggedApi {
         return this.get(
             '/api/admin/identity-verification-report',
             reportFiltersToQuery(filters)
+        );
+    }
+
+    /** Manual identity validation completions by admin (admin.identity.manual.review). */
+    getManualVerificationCompletionsReport(filters = {}) {
+        return this.get(
+            '/api/admin/manual-identity-validation-completions-report',
+            manualVerificationCompletionsFiltersToQuery(filters)
         );
     }
 

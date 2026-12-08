@@ -100,6 +100,29 @@ describe('visibleAdminNavItems', () => {
     });
 });
 
+describe('manual verification completions report nav item', () => {
+    it('is visible with manual review permission, directly under manual validations', () => {
+        const names = visibleAdminNavItems({
+            is_admin: true,
+            admin_permissions: [ADMIN_PERMISSIONS.IdentityManualReview]
+        }).map((item) => item.name);
+
+        expect(names).toContain('admin-manual-identity-validations');
+        expect(names).toContain('admin-manual-verification-completions-report');
+        expect(names.indexOf('admin-manual-verification-completions-report')).toBe(
+            names.indexOf('admin-manual-identity-validations') + 1
+        );
+    });
+
+    it('uses the report nav label', () => {
+        const item = ADMIN_NAV_ITEMS.find(
+            (navItem) => navItem.name === 'admin-manual-verification-completions-report'
+        );
+
+        expect(item.labelKey).toBe('adminNavReporteVerificacionesManuales');
+    });
+});
+
 describe('identity verification report nav item', () => {
     it('is visible to admins with the identity stats permission, right after MP rejections', () => {
         const names = visibleAdminNavItems({
