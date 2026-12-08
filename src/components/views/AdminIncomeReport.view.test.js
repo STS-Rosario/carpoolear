@@ -39,14 +39,14 @@ const sampleReport = {
             item_count: 2,
             amount_cents: 551500,
             amount_ars: 5515,
-            note: '100% collected'
+            note: '100% cobrado'
         },
         {
             line: 'TOTAL_carpoolear_earnings',
             item_count: null,
             amount_cents: 1200000,
             amount_ars: 12000,
-            note: 'Sellado/donations/club 90% + manual 25%'
+            note: 'Sellado, donaciones y club al 90% + manual al 25%'
         }
     ]
 };
@@ -96,8 +96,8 @@ describe('AdminIncomeReport', () => {
         const { wrapper } = await mountReport();
 
         expect(wrapper.find('[data-testid="ir-table"]').exists()).toBe(true);
-        expect(wrapper.text()).toContain('Un litro (sellado)');
-        expect(wrapper.text()).toContain('5.515');
+        expect(wrapper.text()).toContain('Un litro (sellado) - bruto');
+        expect(wrapper.text()).toMatch(/\$\s*5\.515/);
     });
 
     it('applies mes pasado preset', async () => {
