@@ -149,6 +149,42 @@ describe('identity verification report nav item', () => {
     });
 });
 
+describe('income report nav item', () => {
+    it('is visible only with income report permission, directly under changelogs', () => {
+        const names = visibleAdminNavItems({
+            is_admin: true,
+            admin_permissions: [ADMIN_PERMISSIONS.IncomeReportView]
+        }).map((item) => item.name);
+
+        expect(names).toEqual(['admin-income-report']);
+    });
+
+    it('is hidden without the income report permission', () => {
+        const names = visibleAdminNavItems({
+            is_admin: true,
+            admin_permissions: [ADMIN_PERMISSIONS.ChangelogsManage]
+        }).map((item) => item.name);
+
+        expect(names).not.toContain('admin-income-report');
+    });
+
+    it('places the nav entry immediately after changelogs for superadmin', () => {
+        const names = visibleAdminNavItems({
+            is_admin: true,
+            admin_permissions: Object.values(ADMIN_PERMISSIONS)
+        }).map((item) => item.name);
+
+        expect(names.indexOf('admin-income-report')).toBe(names.indexOf('admin-changelogs') + 1);
+    });
+
+    it('uses the report nav label', () => {
+        const item = ADMIN_NAV_ITEMS.find((navItem) => navItem.name === 'admin-income-report');
+
+        expect(item.labelKey).toBe('adminNavReporteIngresos');
+        expect(item.permission).toBe(ADMIN_PERMISSIONS.IncomeReportView);
+    });
+});
+
 describe('donation admin nav items', () => {
     it('requires donations manage permission', () => {
         const donations = ADMIN_NAV_ITEMS.find((item) => item.name === 'admin-donaciones');
