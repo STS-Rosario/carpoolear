@@ -263,6 +263,29 @@ describe('Un litro para Carpoolear copy', () => {
         );
     });
 
+    it('does not use pagar/pago in Un litro copy except payment provider names', () => {
+        const allowed = /Mercado Pago|Rapi\s*Pago|app de pagos/i;
+        const unLitroKeys = [
+            ...Object.keys(KEYS),
+            ...Object.keys(ARG_EXTRA_KEYS),
+            ...Object.keys(EN_KEYS),
+            ...Object.keys(EN_EXTRA_KEYS)
+        ];
+
+        ['arg', 'chl', 'en'].forEach((locale) => {
+            [...new Set(unLitroKeys)].forEach((key) => {
+                const value = messages[locale][key];
+                if (typeof value !== 'string') {
+                    return;
+                }
+                const stripped = value.replace(allowed, '');
+                expect(stripped, `${locale}.${key}`).not.toMatch(/\bpag(a|ar|o|ás|á|ues)\b/i);
+                expect(stripped, `${locale}.${key}`).not.toMatch(/\bpay\b/i);
+                expect(stripped, `${locale}.${key}`).not.toMatch(/\bpayment\b/i);
+            });
+        });
+    });
+
     it('does not show Sellado in user-facing copy except the Mercado Pago app name', () => {
         const allowed = /Carpoolear-SelladoVIaje|\{sellado\}/gi;
 
