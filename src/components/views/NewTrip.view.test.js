@@ -437,7 +437,9 @@ describe('NewTrip.vue Club Carpoolear status refresh', () => {
     it('refetches user and sellado quota when the tab becomes visible again', () => {
         expect(viewSource).toContain('createVisibleTabRefreshHandler');
         expect(viewSource).toContain('refreshClubCarpoolearStatus');
-        expect(viewSource).toContain("document.addEventListener('visibilitychange'");
+        expect(viewSource).toMatch(
+            /document\.addEventListener\(\s*['"]visibilitychange['"]/
+        );
         expect(viewSource).toMatch(
             /refreshClubCarpoolearStatus[\s\S]*fetchUser[\s\S]*loadSelladoViaje/
         );
