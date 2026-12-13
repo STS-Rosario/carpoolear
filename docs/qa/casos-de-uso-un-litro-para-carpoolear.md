@@ -135,7 +135,7 @@ Hacé estos casos con el módulo prendido.
 
 ### 4.1 Modal “¿Qué es Un litro para Carpoolear?”
 
-- [ ] En el paso de contribución aparece la tarjeta de Un litro y el link **¿Qué es esto?**
+- [ ] En el paso de contribución aparece la tarjeta de Un litro y el link **>> Conocé todos los detalles <<**
 - [ ] El modal explica que es 1 L de nafta para sostener la plataforma, que lo paga quien conduce al publicar y que se reparte entre quienes viajan
 - [ ] Menciona la cantidad de viajes bonificados
 - [ ] Se puede cerrar y seguir creando el viaje

@@ -166,7 +166,7 @@ test.describe('Sellado - MercadoPago wallet button', () => {
 
     // 4. Verify the Mercado Pago pay action rendered
     await expect(
-      page.getByRole('button', { name: /pagar \$1/i })
+      page.getByRole('button', { name: /aportar \$1/i })
     ).toBeVisible({ timeout: 10000 });
   });
 
@@ -204,7 +204,7 @@ test.describe('Sellado - MercadoPago wallet button', () => {
       timeout: 5000,
     });
     await expect(
-      page.getByRole('button', { name: /pagar \$1/i })
+      page.getByRole('button', { name: /aportar \$1/i })
     ).toHaveCount(0);
   });
 });

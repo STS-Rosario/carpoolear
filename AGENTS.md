@@ -3,6 +3,14 @@
 Guidance for AI agents working in this repository (Carpoolear frontend).
 See `CLAUDE.md` for full architecture, commands, and project layout.
 
+## Git commits and pull requests
+
+- Do **not** add `Made with Grok Build`, `Made with Cursor`, `Made-with: …`, or
+  similar AI product attribution to commit messages, PR titles, or PR bodies.
+- Keep commits and PR text in normal project voice (summary, test plan, etc.).
+  Remove any attribution the IDE auto-inserts before pushing unless the user
+  explicitly wants it.
+
 ## Unit tests and lint
 
 - Run the full unit suite with `npm run test:unit -- --run` (Vitest, ~100-140s,

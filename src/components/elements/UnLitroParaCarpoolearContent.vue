@@ -44,7 +44,7 @@
                         <span class="un-litro__icon"><i class="fa fa-user" aria-hidden="true"></i></span>
                         <span class="un-litro__how-copy">
                             <span class="un-litro__how-label">Se divide entre quienes viajan</span>
-                            <span class="un-litro__how-desc">Quien maneja lo paga al publicar y lo comparte con las demás personas.</span>
+                            <span class="un-litro__how-desc">Quien maneja lo aporta al publicar y lo comparte con las demás personas.</span>
                         </span>
                     </li>
                     <li class="un-litro__how-item">
@@ -150,7 +150,7 @@
                     <span class="un-litro__icon" aria-hidden="true">
                         <i class="fa fa-user-plus"></i>
                     </span>
-                    <p class="un-litro__seats-explainer-title">Quien maneja lo paga al publicar y lo comparte, como la nafta y los peajes.</p>
+                    <p class="un-litro__seats-explainer-title">Quien maneja lo aporta al publicar y lo comparte, como la nafta y los peajes.</p>
                     <p class="un-litro__seats-explainer-body">Es decir: el litro se adelanta al crear el viaje y después se divide entre todas las personas que viajan, conductor incluido.</p>
                     <p class="un-litro__seats-explainer-footnote">* Ejemplo con 4 personas viajando.</p>
                 </div>
@@ -159,7 +159,7 @@
                 <span class="un-litro__icon"><i class="fa fa-money" aria-hidden="true"></i></span>
                 <span class="un-litro__note-copy">
                     <strong>Si nadie se sube a tu viaje, se aplica para el siguiente</strong>
-                    <span class="un-litro__note-desc">Si nadie reservó un lugar, no tenés que volver a pagarlo: el litro se traslada directo a tu siguiente viaje publicado.</span>
+                    <span class="un-litro__note-desc">Si nadie reservó un lugar, no tenés que volver a aportarlo: el litro se traslada directo a tu siguiente viaje publicado.</span>
                 </span>
             </div>
         </section>

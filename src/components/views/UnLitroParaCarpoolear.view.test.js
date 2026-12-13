@@ -65,7 +65,7 @@ describe('UnLitroParaCarpoolear page wiring', () => {
             'Se divide entre todas las personas que viajan'
         );
         expect(viewSource).toContain(
-            'Quien maneja lo paga al publicar y lo comparte, como la nafta y los peajes.'
+            'Quien maneja lo aporta al publicar y lo comparte, como la nafta y los peajes.'
         );
         expect(viewSource).toContain(
             'Es decir: el litro se adelanta al crear el viaje y después se divide entre todas las personas que viajan, conductor incluido.'
@@ -81,7 +81,7 @@ describe('UnLitroParaCarpoolear page wiring', () => {
             'Es el valor de 1 litro de nafta, dentro de los gastos compartidos del viaje.'
         );
         expect(viewSource).toContain(
-            'Quien maneja lo paga al publicar y lo comparte con las demás personas.'
+            'Quien maneja lo aporta al publicar y lo comparte con las demás personas.'
         );
         expect(viewSource).toContain(
             'Se cobra en los trayectos más viajados y compartidos.'
@@ -100,7 +100,7 @@ describe('UnLitroParaCarpoolear page wiring', () => {
             'Si nadie se sube a tu viaje, se aplica para el siguiente'
         );
         expect(viewSource).toContain(
-            'Si nadie reservó un lugar, no tenés que volver a pagarlo: el litro se traslada directo a tu siguiente viaje publicado.'
+            'Si nadie reservó un lugar, no tenés que volver a aportarlo: el litro se traslada directo a tu siguiente viaje publicado.'
         );
         expect(viewSource).toContain('No se suma ningún litro.');
         expect(viewSource).toContain('Tampoco se suma ningún litro.');
