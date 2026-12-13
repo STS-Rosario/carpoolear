@@ -20,9 +20,11 @@
             </p>
         </div>
     </div>
-    <router-link
+    <a
         v-else
-        :to="{ name: 'donate' }"
+        :href="clubDonateHref"
+        target="_blank"
+        rel="noopener"
         class="un-litro-page-club-card un-litro-page-club-card--link"
         data-testid="un-litro-page-club-join"
     >
@@ -36,13 +38,14 @@
         <p class="un-litro-page-club-card__title">
             {{ $t('unLitroClubMemberPromo') }}
         </p>
-    </router-link>
+    </a>
 </template>
 
 <script>
 import { mapState } from 'pinia';
 import { useAuthStore } from '../../stores/auth';
 import { isActiveClubCarpoolearMember } from '../../utils/clubCarpoolearMember.js';
+import { donatePageHref } from '../../utils/donatePageHref.js';
 
 export default {
     name: 'un-litro-club-page-promo-card',
@@ -69,6 +72,10 @@ export default {
 
         clubBadgeUrl() {
             return process.env.ROUTE_BASE + 'img/badges/club-carpoolear.png';
+        },
+
+        clubDonateHref() {
+            return donatePageHref(this.$router);
         }
     }
 };
