@@ -53,6 +53,16 @@ describe('UnLitroInfoCard', () => {
         );
     });
 
+    it('opens Club Carpoolear signup in a new tab from the contribution promo', () => {
+        const wrapper = mountCard({ charged: true });
+
+        const promo = wrapper.get('[data-testid="un-litro-club-promo"]');
+        expect(promo.element.tagName).toBe('A');
+        expect(promo.attributes('target')).toBe('_blank');
+        expect(promo.attributes('rel')).toBe('noopener');
+        expect(promo.attributes('href')).toContain('/donate');
+    });
+
     it('thanks Club members instead of charging Un litro', () => {
         const wrapper = mountCard({
             charged: false,
