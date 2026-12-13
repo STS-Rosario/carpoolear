@@ -45,7 +45,7 @@ describe('UnLitroInfoCard', () => {
         const wrapper = mountCard({ charged: true });
 
         expect(wrapper.text()).toContain(
-            'Si sos parte del Club Carpoolear, no aportas 1L para Carpoolear, ¡sumate!'
+            'Si sos parte del Club Carpoolear, no aportás 1L para Carpoolear, ¡sumate!'
         );
         const promo = wrapper.get('[data-testid="un-litro-club-promo"]');
         expect(promo.find('img').attributes('src')).toContain(
@@ -60,13 +60,13 @@ describe('UnLitroInfoCard', () => {
         });
 
         expect(wrapper.text()).toContain(
-            'Por ser parte del Club Carpoolear no pagás Un litro para Carpoolear'
+            'Por ser parte del Club Carpoolear no aportás Un litro para Carpoolear'
         );
         expect(wrapper.text()).toContain(
             '¡Gracias por ser parte del Club Carpoolear!'
         );
         expect(wrapper.text()).not.toContain(
-            'Si sos parte del Club Carpoolear, no aportas 1L para Carpoolear, ¡sumate!'
+            'Si sos parte del Club Carpoolear, no aportás 1L para Carpoolear, ¡sumate!'
         );
         expect(wrapper.find('[data-testid="un-litro-club-promo"]').exists()).toBe(
             false

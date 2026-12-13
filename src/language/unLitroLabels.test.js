@@ -8,9 +8,9 @@ const KEYS = {
     unLitroAppliesBody:
         'Es un aporte básico por viaje que ayuda a mantener y mejorar Carpoolear. Equivale a 1L de nafta y se suma a los gastos de combustible y peaje. Lo aporta quien conduce al crear el viaje y lo reparte por asiento junto a los otros gastos. Si no se sube nadie, el aporte se guarda para el próximo viaje.',
     unLitroClubMemberPromo:
-        'Si sos parte del Club Carpoolear, no aportas 1L para Carpoolear, ¡sumate!',
+        'Si sos parte del Club Carpoolear, no aportás 1L para Carpoolear, ¡sumate!',
     unLitroClubExemptTitle:
-        'Por ser parte del Club Carpoolear no pagás Un litro para Carpoolear',
+        'Por ser parte del Club Carpoolear no aportás Un litro para Carpoolear',
     unLitroClubExemptThanks: '¡Gracias por ser parte del Club Carpoolear!',
     unLitroPageClubMemberThanks: '¡Gracias por aportar!',
     unLitroBonificadoBadge: 'Bonificado',
@@ -21,55 +21,55 @@ const KEYS = {
         'Te quedan {remaining} viajes sin Un litro para Carpoolear. Después se suma 1 litro al costo del viaje.',
     unLitroComplimentaryCreateTitle: 'Esta vez invita Carpoolear.',
     unLitroComplimentaryCreateBody:
-        'Tuviste un viaje donde aportaste 1L para Carpoolear y no pudiste compartir el gasto, por lo que en este viaje que deberías pagarlo, te lo bonificamos. Gracias por aportar a que Carpoolear siga funcionando y gracias por compartir tus viajes :)',
+        'Tuviste un viaje donde aportaste 1L para Carpoolear y no pudiste compartir el gasto, por lo que en este viaje que deberías aportarlo, te lo bonificamos. Gracias por aportar a que Carpoolear siga funcionando y gracias por compartir tus viajes :)',
     unLitroComplimentaryNextTripTitle: 'El próximo viaje invita Carpoolear.',
     unLitroComplimentaryNextTripBody:
-        'En este viaje aportaste 1L para Carpoolear y no pudiste compartir el gasto, por lo que en el próximo viaje que deberías pagarlo, te lo bonificamos. Gracias por aportar a que Carpoolear siga funcionando y gracias por compartir tus viajes :)',
+        'En este viaje aportaste 1L para Carpoolear y no pudiste compartir el gasto, por lo que en el próximo viaje que deberías aportarlo, te lo bonificamos. Gracias por aportar a que Carpoolear siga funcionando y gracias por compartir tus viajes :)',
     unLitroModalTitle: '¿Qué es Un litro para Carpoolear?',
     unLitroModalBody1:
         'Carpoolear es un proyecto sin fines de lucro que se sostiene con trabajo voluntario. En algunos trayectos (por ahora Rosario ↔ Buenos Aires), al crear un viaje se suma 1 litro de nafta a los gastos, y ese litro va para Carpoolear.',
     unLitroModalBody2:
         'Ese litro ayuda a mantener la plataforma, la mesa de ayuda y las mejoras.',
     unLitroModalBody3:
-        'Lo paga quien conduce al publicar el viaje, y se reparte entre todos los que viajan, como si fuera un peaje.',
+        'Lo aporta quien conduce al publicar el viaje, y se reparte entre todos los que viajan, como si fuera un peaje.',
     unLitroModalBody4:
         'Tenés {freeTrips} viajes bonificados para probar la plataforma. Después, cada viaje en estos trayectos suma el litro.',
     unLitroReviewIncludes:
         'Contribución por persona · incluye Un litro para Carpoolear',
     unLitroReviewPaidCaption:
-        'Lo pagás al publicar. Ya está incluido en los {amount} por persona.',
+        'Lo aportás al publicar. Ya está incluido en los {amount} por persona.',
     unLitroSectionTitle: 'Un litro para Carpoolear',
-    tripCreationContinueToPayment: 'Continuar al pago',
+    tripCreationContinueToPayment: 'Continuar al aporte',
     tripCreationStepLastDetailsSubtitleBeforePayment:
         'Antes de continuar, chequeá que esté todo bien.',
     unLitroPublishTitle: 'Publicá tu viaje',
-    unLitroPendingPaymentBadge: 'Pendiente de pago',
+    unLitroPendingPaymentBadge: 'Pendiente de aporte',
     unLitroTripCreatedHidden:
-        'Tu viaje ya está creado, pero solo lo ves vos. Se publica apenas se acredite el pago.',
-    unLitroChooseHowToPay: 'Elegí cómo pagar',
+        'Tu viaje ya está creado, pero solo lo ves vos. Se publica apenas se acredite el aporte.',
+    unLitroChooseHowToPay: 'Elegí cómo aportar',
     unLitroPayMercadoPago: 'Mercado Pago',
     unLitroPayMercadoPagoHint: 'Con tu cuenta o tarjeta',
     unLitroPayQr: 'Código QR',
     unLitroPayQrHint: 'Escanealo desde tu app de pagos',
-    unLitroPayOneLiter: 'Pagar 1L para Carpoolear',
-    unLitroPayLater: 'Pagar después',
+    unLitroPayOneLiter: 'Aportar 1L para Carpoolear',
+    unLitroPayLater: 'Aportar después',
     unLitroBannerPending:
-        'Tu viaje todavía no es visible. Pagá Un litro para Carpoolear para publicarlo.',
+        'Tu viaje todavía no es visible. Aportá Un litro para Carpoolear para publicarlo.',
     unLitroBannerProcessing:
-        'El pago se está procesando, pronto estará listo y el viaje será público.',
-    unLitroBannerPayAmount: 'Pagar {amount}',
+        'El aporte se está procesando, pronto estará listo y el viaje será público.',
+    unLitroBannerPayAmount: 'Aportar {amount}',
     unLitroBannerRapipago:
-        'Tu viaje se publica cuando pagues en RapiPago. Te avisamos apenas se acredite.',
+        'Tu viaje se publica cuando aportes en RapiPago. Te avisamos apenas se acredite.',
     unLitroBannerRapipagoAction: 'Ver código',
     unLitroBannerFailed:
-        'No pudimos procesar el pago. Tu viaje sigue sin publicarse. Probá de nuevo.',
+        'No pudimos procesar el aporte. Tu viaje sigue sin publicarse. Probá de nuevo.',
     unLitroBannerRetry: 'Reintentar',
     unLitroBannerPublished:
-        'Pago acreditado. Tu viaje ya es visible para toda la comunidad. Gracias por sumar Un litro para Carpoolear.',
+        'Aporte acreditado. Tu viaje ya es visible para toda la comunidad. Gracias por sumar Un litro para Carpoolear.',
     unLitroAdminNeedsPaymentTitle:
-        'Este viaje necesita el pago de Un litro para Carpoolear',
+        'Este viaje necesita el aporte de Un litro para Carpoolear',
     unLitroAdminNeedsPaymentBody:
-        'Todavía no es visible para el resto de las personas. Se publica cuando se acredite el pago.',
+        'Todavía no es visible para el resto de las personas. Se publica cuando se acredite el aporte.',
     tripContributionBreakdownFuel: '{liters} litros de combustible premium',
     tripContributionBreakdownTollsLabel: 'Peajes ({percent}%)',
     tripContributionBreakdownTripTotal: 'Total del viaje',
@@ -82,11 +82,25 @@ const KEYS = {
         'La contribución promedio se calcula en función del recorrido, los peajes y el consumo de combustible, tomando como referencia un vehículo promedio con un consumo de 8 L cada 100 km en ruta.',
     tripContributionTankTip:
         'Si tenés dudas sobre el consumo real de tu vehículo, la forma más precisa de calcularlo es llenar el tanque antes de salir y volver a llenarlo al llegar: la diferencia entre ambas cargas corresponde al combustible utilizado durante el viaje.',
-    faltaPagarSellado: 'Falta pagar 1L para Carpoolear',
+    faltaPagarSellado: 'Falta aportar 1L para Carpoolear',
     invitarAmigosSelladoPendiente:
-        'Una vez que pagues Un litro para Carpoolear vas a poder invitar a tus amistades',
+        'Una vez que aportes Un litro para Carpoolear vas a poder invitar a tus amistades',
     calculadoEnBaseNaftaSelladoSuffix:
-        ' y Un litro para Carpoolear incluídos (si aplica)'
+        ' y Un litro para Carpoolear incluídos (si aplica)',
+    pagoFallo: 'APORTE FALLÓ',
+    viajeNoVisiblePagoFallo:
+        'Este viaje aún no es visible para el resto de los usuarios. El aporte de Un litro para Carpoolear falló, intentalo de nuevo.',
+    pagarSelladoViaje:
+        'Hacé click en el botón para aportar Un litro para Carpoolear ({amount} en Mercado Pago).',
+    pagoRapiPago: 'APORTE EN RAPI PAGO',
+    viajeNoVisibleRapiPago:
+        'Este viaje aún no es visible para el resto de los usuarios. Una vez que aportes Un litro para Carpoolear en Rapi Pago, la gente podrá verlo.',
+    viajeNoVisible:
+        'Este viaje aún no es visible para el resto de los usuarios. Una vez que aportes Un litro para Carpoolear, la gente podrá verlo.',
+    yaCreasteViajes:
+        'Ya creaste {tripsCreated} viajes, por lo que tenés que aportar Un litro para Carpoolear.',
+    teQuedaViajesGratis:
+        'Te quedan {remaining} viajes gratis, luego tendrás que aportar Un litro para Carpoolear.'
 };
 
 const EN_KEYS = {
@@ -98,7 +112,7 @@ const EN_KEYS = {
     unLitroClubMemberPromo:
         'If you are part of Club Carpoolear, you do not contribute 1L for Carpoolear — join us!',
     unLitroClubExemptTitle:
-        'As a Club Carpoolear member you do not pay One liter for Carpoolear',
+        'As a Club Carpoolear member you do not contribute One liter for Carpoolear',
     unLitroClubExemptThanks: 'Thanks for being part of Club Carpoolear!',
     unLitroPageClubMemberThanks: 'Thanks for contributing!',
     unLitroBonificadoBadge: 'Waived',
@@ -109,55 +123,55 @@ const EN_KEYS = {
         'You have {remaining} trips left without One liter for Carpoolear. After that, 1 liter is added to the trip cost.',
     unLitroComplimentaryCreateTitle: 'This time Carpoolear invites you.',
     unLitroComplimentaryCreateBody:
-        'You had a trip where you contributed 1L for Carpoolear and could not share the cost, so on this trip that you would normally pay, we are waiving it. Thank you for helping Carpoolear keep running and thank you for sharing your trips :)',
+        'You had a trip where you contributed 1L for Carpoolear and could not share the cost, so on this trip that you would normally contribute, we are waiving it. Thank you for helping Carpoolear keep running and thank you for sharing your trips :)',
     unLitroComplimentaryNextTripTitle: 'The next trip is on Carpoolear.',
     unLitroComplimentaryNextTripBody:
-        'On this trip you contributed 1L for Carpoolear and could not share the cost, so on the next trip that you would normally pay, we are waiving it. Thank you for helping Carpoolear keep running and thank you for sharing your trips :)',
+        'On this trip you contributed 1L for Carpoolear and could not share the cost, so on the next trip that you would normally contribute, we are waiving it. Thank you for helping Carpoolear keep running and thank you for sharing your trips :)',
     unLitroModalTitle: 'What is One liter for Carpoolear?',
     unLitroModalBody1:
         'Carpoolear is a non-profit project sustained by volunteer work. On some routes (for now Rosario ↔ Buenos Aires), creating a trip adds 1 liter of fuel to the expenses, and that liter goes to Carpoolear.',
     unLitroModalBody2:
         'That liter helps keep the platform, the help desk and improvements running.',
     unLitroModalBody3:
-        'The driver pays it when publishing the trip, and it is split among everyone traveling, as if it were a toll.',
+        'The driver contributes it when publishing the trip, and it is split among everyone traveling, as if it were a toll.',
     unLitroModalBody4:
         'You have {freeTrips} waived trips to try the platform. After that, each trip on these routes adds the liter.',
     unLitroReviewIncludes:
         'Contribution per person · includes One liter for Carpoolear',
     unLitroReviewPaidCaption:
-        'You pay it when publishing. It is already included in the {amount} per person.',
+        'You contribute it when publishing. It is already included in the {amount} per person.',
     unLitroSectionTitle: 'One liter for Carpoolear',
-    tripCreationContinueToPayment: 'Continue to payment',
+    tripCreationContinueToPayment: 'Continue to contribute',
     tripCreationStepLastDetailsSubtitleBeforePayment:
         'Before continuing, check that everything looks good.',
     unLitroPublishTitle: 'Publish your trip',
-    unLitroPendingPaymentBadge: 'Pending payment',
+    unLitroPendingPaymentBadge: 'Contribution pending',
     unLitroTripCreatedHidden:
-        'Your trip is already created, but only you can see it. It is published as soon as payment is confirmed.',
-    unLitroChooseHowToPay: 'Choose how to pay',
+        'Your trip is already created, but only you can see it. It is published as soon as the contribution is confirmed.',
+    unLitroChooseHowToPay: 'Choose how to contribute',
     unLitroPayMercadoPago: 'Mercado Pago',
     unLitroPayMercadoPagoHint: 'With your account or card',
     unLitroPayQr: 'QR code',
     unLitroPayQrHint: 'Scan it from your payments app',
-    unLitroPayOneLiter: 'Pay 1L for Carpoolear',
-    unLitroPayLater: 'Pay later',
+    unLitroPayOneLiter: 'Contribute 1L for Carpoolear',
+    unLitroPayLater: 'Contribute later',
     unLitroBannerPending:
-        'Your trip is not visible yet. Pay One liter for Carpoolear to publish it.',
+        'Your trip is not visible yet. Contribute One liter for Carpoolear to publish it.',
     unLitroBannerProcessing:
-        'Payment is being processed. It will be ready soon and the trip will be public.',
-    unLitroBannerPayAmount: 'Pay {amount}',
+        'The contribution is being processed. It will be ready soon and the trip will be public.',
+    unLitroBannerPayAmount: 'Contribute {amount}',
     unLitroBannerRapipago:
-        'Your trip will be published when you pay at RapiPago. We will notify you as soon as it is confirmed.',
+        'Your trip will be published when you contribute at RapiPago. We will notify you as soon as it is confirmed.',
     unLitroBannerRapipagoAction: 'View code',
     unLitroBannerFailed:
-        'We could not process the payment. Your trip is still unpublished. Try again.',
+        'We could not process the contribution. Your trip is still unpublished. Try again.',
     unLitroBannerRetry: 'Retry',
     unLitroBannerPublished:
-        'Payment confirmed. Your trip is now visible to the whole community. Thanks for adding One liter for Carpoolear.',
+        'Contribution confirmed. Your trip is now visible to the whole community. Thanks for adding One liter for Carpoolear.',
     unLitroAdminNeedsPaymentTitle:
-        'This trip still needs One liter for Carpoolear payment',
+        'This trip still needs the One liter for Carpoolear contribution',
     unLitroAdminNeedsPaymentBody:
-        'It is not visible to other people yet. It will be published when payment is confirmed.',
+        'It is not visible to other people yet. It will be published when the contribution is confirmed.',
     tripContributionBreakdownFuel: '{liters} liters of premium fuel',
     tripContributionBreakdownTollsLabel: 'Tolls ({percent}%)',
     tripContributionBreakdownTripTotal: 'Trip total',
@@ -170,11 +184,25 @@ const EN_KEYS = {
         'The average contribution is calculated from the route, tolls and fuel consumption, using an average vehicle that uses 8 L every 100 km on the highway.',
     tripContributionTankTip:
         'If you are unsure about your vehicle’s real consumption, the most accurate way to calculate it is to fill the tank before leaving and fill it again on arrival: the difference between both fills is the fuel used during the trip.',
-    faltaPagarSellado: 'Need to pay 1L for Carpoolear',
+    faltaPagarSellado: 'Need to contribute 1L for Carpoolear',
     invitarAmigosSelladoPendiente:
-        "Once you pay One liter for Carpoolear you'll be able to invite your friends",
+        "Once you contribute One liter for Carpoolear you'll be able to invite your friends",
     calculadoEnBaseNaftaSelladoSuffix:
         ' and One liter for Carpoolear included (if applicable)',
+    pagoFallo: 'CONTRIBUTION FAILED',
+    viajeNoVisiblePagoFallo:
+        'This trip is not yet visible to other users. The One liter for Carpoolear contribution failed, please try again.',
+    pagarSelladoViaje:
+        'Click the button to contribute One liter for Carpoolear ({amount} on Mercado Pago).',
+    pagoRapiPago: 'CONTRIBUTION AT RAPI PAGO',
+    viajeNoVisibleRapiPago:
+        'This trip is not yet visible to other users. Once you contribute One liter for Carpoolear at Rapi Pago, people will be able to see it.',
+    viajeNoVisible:
+        'This trip is not yet visible to other users. Once you contribute One liter for Carpoolear, people will be able to see it.',
+    yaCreasteViajes:
+        'You have already created {tripsCreated} trips, so you need to contribute One liter for Carpoolear.',
+    teQuedaViajesGratis:
+        'You have {remaining} free trip{remaining} left, then you will have to contribute One liter for Carpoolear.',
     contribucionRecomendadaCardDescripcionConSellado:
         'Per-person contribution based on fuel efficiency of a typical vehicle in the Argentine fleet (8 L per 100 km on highways), premium fuel, One liter for Carpoolear, and tolls.'
 };

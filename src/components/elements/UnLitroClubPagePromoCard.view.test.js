@@ -28,10 +28,10 @@ describe('UnLitroClubPagePromoCard', () => {
         expect(wrapper.find('.un-litro-page-club-card').exists()).toBe(true);
         expect(wrapper.find('.un-litro-card').exists()).toBe(false);
         expect(wrapper.text()).toContain(
-            'Si sos parte del Club Carpoolear, no aportas 1L para Carpoolear, ¡sumate!'
+            'Si sos parte del Club Carpoolear, no aportás 1L para Carpoolear, ¡sumate!'
         );
         expect(wrapper.text()).not.toContain(
-            'Por ser parte del Club Carpoolear no pagás Un litro para Carpoolear'
+            'Por ser parte del Club Carpoolear no aportás Un litro para Carpoolear'
         );
     });
 
@@ -44,7 +44,7 @@ describe('UnLitroClubPagePromoCard', () => {
         expect(wrapper.find('.un-litro-page-club-card').exists()).toBe(true);
         expect(wrapper.find('.un-litro-card').exists()).toBe(false);
         expect(wrapper.text()).toContain(
-            'Por ser parte del Club Carpoolear no pagás Un litro para Carpoolear'
+            'Por ser parte del Club Carpoolear no aportás Un litro para Carpoolear'
         );
         expect(wrapper.text()).toContain(
             '¡Gracias por aportar!'
