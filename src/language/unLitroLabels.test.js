@@ -96,7 +96,10 @@ const KEYS = {
     viajeNoVisibleRapiPago:
         'Este viaje aún no es visible para el resto de los usuarios. Una vez que aportes Un litro para Carpoolear en Rapi Pago, la gente podrá verlo.',
     viajeNoVisible:
-        'Este viaje aún no es visible para el resto de los usuarios. Una vez que aportes Un litro para Carpoolear, la gente podrá verlo.',
+        'Este viaje aún no es visible para el resto de los usuarios. Una vez que aportes Un litro para Carpoolear, la gente podrá verlo.'
+};
+
+const ARG_EXTRA_KEYS = {
     yaCreasteViajes:
         'Ya creaste {tripsCreated} viajes, por lo que tenés que aportar Un litro para Carpoolear.',
     teQuedaViajesGratis:
@@ -199,12 +202,15 @@ const EN_KEYS = {
         'This trip is not yet visible to other users. Once you contribute One liter for Carpoolear at Rapi Pago, people will be able to see it.',
     viajeNoVisible:
         'This trip is not yet visible to other users. Once you contribute One liter for Carpoolear, people will be able to see it.',
+    contribucionRecomendadaCardDescripcionConSellado:
+        'Per-person contribution based on fuel efficiency of a typical vehicle in the Argentine fleet (8 L per 100 km on highways), premium fuel, One liter for Carpoolear, and tolls.'
+};
+
+const EN_EXTRA_KEYS = {
     yaCreasteViajes:
         'You have already created {tripsCreated} trips, so you need to contribute One liter for Carpoolear.',
     teQuedaViajesGratis:
-        'You have {remaining} free trip{remaining} left, then you will have to contribute One liter for Carpoolear.',
-    contribucionRecomendadaCardDescripcionConSellado:
-        'Per-person contribution based on fuel efficiency of a typical vehicle in the Argentine fleet (8 L per 100 km on highways), premium fuel, One liter for Carpoolear, and tolls.'
+        'You have {remaining} free trip{remaining} left, then you will have to contribute One liter for Carpoolear.'
 };
 
 describe('Un litro para Carpoolear copy', () => {
@@ -220,8 +226,17 @@ describe('Un litro para Carpoolear copy', () => {
         );
     });
 
+    it('arg locale has extra Un litro trip-creation messaging', () => {
+        Object.entries(ARG_EXTRA_KEYS).forEach(([key, value]) => {
+            expect(messages.arg[key]).toBe(value);
+        });
+    });
+
     it('en locale has Un litro screenshots copy', () => {
         Object.entries(EN_KEYS).forEach(([key, value]) => {
+            expect(messages.en[key]).toBe(value);
+        });
+        Object.entries(EN_EXTRA_KEYS).forEach(([key, value]) => {
             expect(messages.en[key]).toBe(value);
         });
     });
