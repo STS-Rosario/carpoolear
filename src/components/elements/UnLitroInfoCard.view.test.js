@@ -15,7 +15,10 @@ function mountCard(props = {}) {
         global: {
             plugins: [i18n, createPinia()],
             mocks: {
-                $publicImg: (name) => `/img/${name}`
+                $publicImg: (name) => `/img/${name}`,
+                $router: {
+                    resolve: () => ({ href: '/app/#/donate' })
+                }
             },
             stubs: {
                 RouterLink: {
