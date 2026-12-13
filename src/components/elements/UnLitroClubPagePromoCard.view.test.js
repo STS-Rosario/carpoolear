@@ -9,6 +9,11 @@ function mountCard(props = {}) {
         props,
         global: {
             plugins: [i18n],
+            mocks: {
+                $router: {
+                    resolve: () => ({ href: '/app/#/donate' })
+                }
+            },
             stubs: {
                 RouterLink: {
                     template: '<a><slot /></a>'
@@ -19,6 +24,16 @@ function mountCard(props = {}) {
 }
 
 describe('UnLitroClubPagePromoCard', () => {
+    it('opens Club Carpoolear signup in a new tab from the page promo', () => {
+        const wrapper = mountCard({ clubMemberExempt: false });
+
+        const join = wrapper.get('[data-testid="un-litro-page-club-join"]');
+        expect(join.element.tagName).toBe('A');
+        expect(join.attributes('target')).toBe('_blank');
+        expect(join.attributes('rel')).toBe('noopener');
+        expect(join.attributes('href')).toContain('/donate');
+    });
+
     it('shows a large join card for guests without the blue shell', () => {
         const wrapper = mountCard({ clubMemberExempt: false });
 
