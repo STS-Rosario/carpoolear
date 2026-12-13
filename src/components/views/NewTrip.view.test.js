@@ -433,6 +433,17 @@ describe('NewTrip.vue contribution pricing breakdown', () => {
     });
 });
 
+describe('NewTrip.vue Club Carpoolear status refresh', () => {
+    it('refetches user and sellado quota when the tab becomes visible again', () => {
+        expect(viewSource).toContain('createVisibleTabRefreshHandler');
+        expect(viewSource).toContain('refreshClubCarpoolearStatus');
+        expect(viewSource).toContain("document.addEventListener('visibilitychange'");
+        expect(viewSource).toMatch(
+            /refreshClubCarpoolearStatus[\s\S]*fetchUser[\s\S]*loadSelladoViaje/
+        );
+    });
+});
+
 describe('NewTrip.vue route alternatives', () => {
     it('requests trip-info with route_index and applies selected option metrics', () => {
         expect(viewSource).toContain('selectedRouteIndex');
