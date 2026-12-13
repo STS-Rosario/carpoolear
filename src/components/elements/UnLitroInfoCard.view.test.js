@@ -35,17 +35,17 @@ describe('UnLitroInfoCard', () => {
 
         expect(wrapper.text()).toContain('Este viaje aporta Un litro para Carpoolear');
         expect(wrapper.text()).toContain(
-            'Es el equivalente a 1 litro de nafta que ayuda a mantener la plataforma'
+            'Es un aporte básico por viaje que ayuda a mantener y mejorar Carpoolear'
         );
-        expect(wrapper.text()).toContain('¿Qué es esto?');
+        expect(wrapper.text()).toContain('>> Conocé todos los detalles <<');
         expect(wrapper.text()).not.toContain('Este viaje es bonificado');
     });
 
-    it('promotes Club Carpoolear after Qué es esto when Un litro is charged', () => {
+    it('promotes Club Carpoolear after the details link when Un litro is charged', () => {
         const wrapper = mountCard({ charged: true });
 
         expect(wrapper.text()).toContain(
-            'Si sos parte del Club Carpoolear, no pagás 1L para Carpoolear, ¡sumate!'
+            'Si sos parte del Club Carpoolear, no aportas 1L para Carpoolear, ¡sumate!'
         );
         const promo = wrapper.get('[data-testid="un-litro-club-promo"]');
         expect(promo.find('img').attributes('src')).toContain(
@@ -66,7 +66,7 @@ describe('UnLitroInfoCard', () => {
             '¡Gracias por ser parte del Club Carpoolear!'
         );
         expect(wrapper.text()).not.toContain(
-            'Si sos parte del Club Carpoolear, no pagás 1L para Carpoolear, ¡sumate!'
+            'Si sos parte del Club Carpoolear, no aportas 1L para Carpoolear, ¡sumate!'
         );
         expect(wrapper.find('[data-testid="un-litro-club-promo"]').exists()).toBe(
             false
@@ -129,7 +129,7 @@ describe('UnLitroInfoCard', () => {
         );
     });
 
-    it('opens the explanation modal from Qué es esto', async () => {
+    it('opens the explanation modal from the details link', async () => {
         const wrapper = mountCard({ charged: true, freeTripsAmount: 2 });
         await wrapper.get('[data-testid="un-litro-what-is-this"]').trigger('click');
 
@@ -141,10 +141,10 @@ describe('UnLitroInfoCard', () => {
         expect(wrapper.find('.modal-container--large').exists()).toBe(true);
     });
 
-    it('can show only Qué es esto for trip detail banners', () => {
+    it('can show only the details link for trip detail banners', () => {
         const wrapper = mountCard({ charged: true, linkOnly: true });
 
-        expect(wrapper.text()).toContain('¿Qué es esto?');
+        expect(wrapper.text()).toContain('>> Conocé todos los detalles <<');
         expect(wrapper.text()).not.toContain('Este viaje aporta Un litro para Carpoolear');
         expect(wrapper.text()).not.toContain('Este viaje es bonificado');
     });

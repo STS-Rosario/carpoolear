@@ -3,12 +3,12 @@ import messages from './i18n';
 
 const KEYS = {
     unLitroName: 'Un litro para Carpoolear',
-    unLitroWhatIsThis: '¿Qué es esto?',
+    unLitroWhatIsThis: '>> Conocé todos los detalles <<',
     unLitroAppliesTitle: 'Este viaje aporta Un litro para Carpoolear',
     unLitroAppliesBody:
-        'Es el equivalente a 1 litro de nafta que ayuda a mantener la plataforma, la mesa de ayuda y las mejoras. Lo pagás vos al publicar y se reparte entre todos los que viajan.',
+        'Es un aporte básico por viaje que ayuda a mantener y mejorar Carpoolear. Equivale a 1L de nafta y se suma a los gastos de combustible y peaje. Lo aporta quien conduce al crear el viaje y lo reparte por asiento junto a los otros gastos. Si no se sube nadie, el aporte se guarda para el próximo viaje.',
     unLitroClubMemberPromo:
-        'Si sos parte del Club Carpoolear, no pagás 1L para Carpoolear, ¡sumate!',
+        'Si sos parte del Club Carpoolear, no aportas 1L para Carpoolear, ¡sumate!',
     unLitroClubExemptTitle:
         'Por ser parte del Club Carpoolear no pagás Un litro para Carpoolear',
     unLitroClubExemptThanks: '¡Gracias por ser parte del Club Carpoolear!',
@@ -91,12 +91,12 @@ const KEYS = {
 
 const EN_KEYS = {
     unLitroName: 'One liter for Carpoolear',
-    unLitroWhatIsThis: 'What is this?',
+    unLitroWhatIsThis: '>> See all the details <<',
     unLitroAppliesTitle: 'This trip contributes One liter for Carpoolear',
     unLitroAppliesBody:
-        'It is the equivalent of 1 liter of fuel that helps keep the platform, the help desk and improvements running. You pay it when publishing and it is split among everyone traveling.',
+        'It is a basic per-trip contribution that helps maintain and improve Carpoolear. It equals 1L of fuel and is added to fuel and toll expenses. The driver contributes it when creating the trip and it is split per seat along with other expenses. If no one joins, the contribution is saved for the next trip.',
     unLitroClubMemberPromo:
-        'If you are part of Club Carpoolear, you do not pay 1L for Carpoolear — join us!',
+        'If you are part of Club Carpoolear, you do not contribute 1L for Carpoolear — join us!',
     unLitroClubExemptTitle:
         'As a Club Carpoolear member you do not pay One liter for Carpoolear',
     unLitroClubExemptThanks: 'Thanks for being part of Club Carpoolear!',
