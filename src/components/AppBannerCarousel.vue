@@ -58,10 +58,6 @@ export default {
         isInternalUrl: {
             type: Function,
             default: null
-        },
-        onNavigate: {
-            type: Function,
-            default: null
         }
     },
     emits: ['slide-click'],
@@ -141,9 +137,6 @@ export default {
         },
         onSlideClick(slide, event) {
             this.$emit('slide-click', slide, event);
-            if (this.onNavigate) {
-                this.onNavigate(slide, event);
-            }
         }
     }
 };
