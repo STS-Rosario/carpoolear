@@ -23,8 +23,16 @@ export function prepareAppBannerSlidesForUser(slides, user) {
     return [...verificationSlides, ...otherSlides];
 }
 
+function bannerPlatformUrl(banner, isMobile) {
+    if (!banner) {
+        return '';
+    }
+    return isMobile ? banner.url_mobile : banner.url;
+}
+
 export function shouldShowAppBanner(banner, user, isMobile = false) {
-    if (!banner || !banner.url) {
+    const url = bannerPlatformUrl(banner, isMobile);
+    if (typeof url !== 'string' || url.trim() === '') {
         return false;
     }
     const slides = prepareAppBannerSlidesForUser(
@@ -44,29 +52,20 @@ export function parseBannerCommaList(value) {
         .filter(Boolean);
 }
 
-function pickBannerField(banner, isMobile, desktopKey, mobileKey) {
-    const mobile = isMobile && banner[mobileKey];
-    if (typeof mobile === 'string' && mobile.trim() !== '') {
-        return mobile;
-    }
-    return banner[desktopKey];
-}
-
 export function resolveAppBannerSlides(banner, isMobile) {
     if (!banner) {
         return [];
     }
-    const imageRaw = pickBannerField(banner, isMobile, 'image', 'image_mobile');
-    const urlRaw = pickBannerField(banner, isMobile, 'url', 'url_mobile');
+    const imageRaw = isMobile ? banner.image_mobile : banner.image;
+    const urlRaw = isMobile ? banner.url_mobile : banner.url;
     const images = parseBannerCommaList(imageRaw);
     const urls = parseBannerCommaList(urlRaw);
     if (images.length === 0) {
         return [];
     }
-    const fallbackUrl = urls[0] || '';
     return images.map((image, index) => ({
         image,
-        url: urls[index] ?? fallbackUrl
+        url: urls[index] ?? ''
     }));
 }
 
