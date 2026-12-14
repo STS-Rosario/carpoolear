@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+    isAccountVerificationBannerSlide,
     parseBannerCommaList,
+    prepareAppBannerSlidesForUser,
     resolveAppBannerAsset,
     resolveAppBannerSlides,
     shouldShowAppBanner,
@@ -112,24 +114,110 @@ describe('shouldUseAppBannerCarousel', () => {
     });
 });
 
-describe('shouldShowAppBanner', () => {
-    const banner = {
-        image: 'https://cdn.example.com/banner-verif.png',
-        url: 'https://www.carpoolear.com.ar/lucro'
-    };
-
-    it('returns false when banner has no url', () => {
-        expect(shouldShowAppBanner({ image: 'x', url: '' })).toBe(false);
-        expect(shouldShowAppBanner(null)).toBe(false);
+describe('isAccountVerificationBannerSlide', () => {
+    it('returns true when slide image URL contains "verif"', () => {
+        expect(
+            isAccountVerificationBannerSlide({
+                image: 'https://cdn.example.com/banner_verificacion.png',
+                url: '/identity-validation'
+            })
+        ).toBe(true);
     });
 
-    it('shows the banner whenever url is set, regardless of verification', () => {
-        expect(shouldShowAppBanner(banner)).toBe(true);
+    it('returns false when slide image URL does not contain "verif"', () => {
         expect(
-            shouldShowAppBanner({
+            isAccountVerificationBannerSlide({
                 image: 'https://cdn.example.com/donation.png',
                 url: '/donate'
             })
+        ).toBe(false);
+    });
+});
+
+describe('prepareAppBannerSlidesForUser', () => {
+  const verificationSlide = {
+        image: 'banner-verif.png',
+        url: '/identity-validation'
+    };
+    const promoSlide = { image: 'promo.png', url: '/promo' };
+
+    it('drops verification slides for verified users', () => {
+        expect(
+            prepareAppBannerSlidesForUser(
+                [promoSlide, verificationSlide],
+                { identity_validated: true }
+            )
+        ).toEqual([promoSlide]);
+    });
+
+    it('keeps verification slides for unverified and logged-out users', () => {
+        expect(
+            prepareAppBannerSlidesForUser([promoSlide, verificationSlide], null)
+        ).toEqual([verificationSlide, promoSlide]);
+        expect(
+            prepareAppBannerSlidesForUser([promoSlide, verificationSlide], {
+                identity_validated: false
+            })
+        ).toEqual([verificationSlide, promoSlide]);
+    });
+
+    it('puts verification slides first in rotation', () => {
+        expect(
+            prepareAppBannerSlidesForUser(
+                [promoSlide, verificationSlide, { image: 'other.png', url: '/x' }],
+                { identity_validated: false }
+            )
+        ).toEqual([
+            verificationSlide,
+            promoSlide,
+            { image: 'other.png', url: '/x' }
+        ]);
+    });
+});
+
+describe('shouldShowAppBanner', () => {
+    const verificationBanner = {
+        image: 'https://cdn.example.com/banner-verif.png',
+        url: '/identity-validation'
+    };
+    const regularBanner = {
+        image: 'https://cdn.example.com/donation.png',
+        url: '/donate'
+    };
+
+    it('returns false when banner has no url', () => {
+        expect(shouldShowAppBanner({ image: 'x', url: '' }, null)).toBe(false);
+        expect(shouldShowAppBanner(null, null)).toBe(false);
+    });
+
+    it('shows regular banners regardless of verification status', () => {
+        expect(
+            shouldShowAppBanner(regularBanner, { identity_validated: true })
+        ).toBe(true);
+    });
+
+    it('hides verification-only banner for verified users', () => {
+        expect(
+            shouldShowAppBanner(verificationBanner, { identity_validated: true })
+        ).toBe(false);
+    });
+
+    it('shows verification banner for unverified and logged-out users', () => {
+        expect(
+            shouldShowAppBanner(verificationBanner, { identity_validated: false })
+        ).toBe(true);
+        expect(shouldShowAppBanner(verificationBanner, null)).toBe(true);
+    });
+
+    it('shows carousel banners when at least one slide remains visible', () => {
+        expect(
+            shouldShowAppBanner(
+                {
+                    image: 'promo.png,banner-verif.png',
+                    url: '/promo,/identity-validation'
+                },
+                { identity_validated: true }
+            )
         ).toBe(true);
     });
 });
