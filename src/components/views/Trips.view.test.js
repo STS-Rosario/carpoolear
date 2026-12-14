@@ -64,6 +64,20 @@ describe('Trips.vue app banner', () => {
         expect(clickBlock).not.toBeNull();
         expect(clickBlock[0]).toContain('this.bannerHref');
     });
+
+    it('shows a single-image banner when config has one slide', () => {
+        expect(viewSource).toContain('shouldUseAppBannerCarousel');
+        expect(viewSource).toContain('showAppBannerCarousel');
+        expect(viewSource).toContain('v-if="showAppBanner && !showAppBannerCarousel"');
+        expect(viewSource).toContain('class="banner"');
+    });
+
+    it('shows AppBannerCarousel when comma-separated config yields multiple slides', () => {
+        expect(viewSource).toContain('resolveAppBannerSlides');
+        expect(viewSource).toContain('appBannerSlides');
+        expect(viewSource).toContain('AppBannerCarousel');
+        expect(viewSource).toContain('v-if="showAppBanner && showAppBannerCarousel"');
+    });
 });
 
 describe('Trips.vue ongoing trip card', () => {
