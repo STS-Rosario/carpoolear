@@ -79,20 +79,62 @@ describe('resolveAppBannerSlides', () => {
         ]);
     });
 
-    it('reuses the first url when there are more images than urls', () => {
+    it('pairs each image with the url at the same index only', () => {
         expect(
             resolveAppBannerSlides(
                 {
                     image: 'a.png,b.png,c.png',
-                    url: '/only'
+                    url: '/one,/two'
                 },
                 false
             )
         ).toEqual([
-            { image: 'a.png', url: '/only' },
-            { image: 'b.png', url: '/only' },
-            { image: 'c.png', url: '/only' }
+            { image: 'a.png', url: '/one' },
+            { image: 'b.png', url: '/two' },
+            { image: 'c.png', url: '' }
         ]);
+    });
+
+    it('uses only desktop fields when not mobile', () => {
+        expect(
+            resolveAppBannerSlides(
+                {
+                    image: 'desktop.png',
+                    url: '/desktop',
+                    image_mobile: 'mobile.png',
+                    url_mobile: '/mobile'
+                },
+                false
+            )
+        ).toEqual([{ image: 'desktop.png', url: '/desktop' }]);
+    });
+
+    it('uses only mobile fields when mobile, without desktop fallback', () => {
+        expect(
+            resolveAppBannerSlides(
+                {
+                    image: 'desktop.png',
+                    url: '/desktop',
+                    image_mobile: 'm1.png,m-verif.png',
+                    url_mobile: '/m-one,/m-verif'
+                },
+                true
+            )
+        ).toEqual([
+            { image: 'm1.png', url: '/m-one' },
+            { image: 'm-verif.png', url: '/m-verif' }
+        ]);
+        expect(
+            resolveAppBannerSlides(
+                {
+                    image: 'desktop.png',
+                    url: '/desktop',
+                    image_mobile: '',
+                    url_mobile: '/mobile-only'
+                },
+                true
+            )
+        ).toEqual([]);
     });
 });
 
@@ -135,7 +177,7 @@ describe('isAccountVerificationBannerSlide', () => {
 });
 
 describe('prepareAppBannerSlidesForUser', () => {
-  const verificationSlide = {
+    const verificationSlide = {
         image: 'banner-verif.png',
         url: '/identity-validation'
     };
@@ -171,6 +213,33 @@ describe('prepareAppBannerSlidesForUser', () => {
             verificationSlide,
             promoSlide,
             { image: 'other.png', url: '/x' }
+        ]);
+    });
+
+    it('keeps each image with its paired url when reordering', () => {
+        const slides = [
+            { image: 'promo.png', url: '/promo-link' },
+            { image: 'banner-verif.png', url: '/identity-validation' }
+        ];
+        expect(
+            prepareAppBannerSlidesForUser(slides, { identity_validated: false })
+        ).toEqual([
+            { image: 'banner-verif.png', url: '/identity-validation' },
+            { image: 'promo.png', url: '/promo-link' }
+        ]);
+    });
+
+    it('only hides slides whose image contains verif, not other slides', () => {
+        const slides = [
+            { image: 'promo.png', url: '/promo' },
+            { image: 'banner-verif.png', url: '/verify' },
+            { image: 'other.png', url: '/other' }
+        ];
+        expect(
+            prepareAppBannerSlidesForUser(slides, { identity_validated: true })
+        ).toEqual([
+            { image: 'promo.png', url: '/promo' },
+            { image: 'other.png', url: '/other' }
         ]);
     });
 });
@@ -220,6 +289,17 @@ describe('shouldShowAppBanner', () => {
             )
         ).toBe(true);
     });
+
+    it('requires platform-specific url config', () => {
+        const banner = {
+            image: 'desktop.png',
+            url: '/desktop',
+            image_mobile: 'mobile.png',
+            url_mobile: ''
+        };
+        expect(shouldShowAppBanner(banner, null, false)).toBe(true);
+        expect(shouldShowAppBanner(banner, null, true)).toBe(false);
+    });
 });
 
 describe('resolveAppBannerAsset', () => {
@@ -249,46 +329,12 @@ describe('resolveAppBannerAsset', () => {
         });
     });
 
-    it('falls back to desktop image when mobile image is missing', () => {
+    it('returns null on mobile when mobile image list is empty', () => {
         expect(
             resolveAppBannerAsset(
                 { image: 'desktop.png', url: 'https://example.com/desktop' },
                 true
             )
-        ).toEqual({ image: 'desktop.png', url: 'https://example.com/desktop' });
-    });
-
-    it('falls back to desktop image when mobile image is empty', () => {
-        expect(
-            resolveAppBannerAsset(
-                {
-                    image: 'desktop.png',
-                    url: 'https://example.com/desktop',
-                    image_mobile: '',
-                    url_mobile: 'https://example.com/mobile'
-                },
-                true
-            )
-        ).toEqual({
-            image: 'desktop.png',
-            url: 'https://example.com/mobile'
-        });
-    });
-
-    it('falls back to desktop url when mobile url is empty', () => {
-        expect(
-            resolveAppBannerAsset(
-                {
-                    image: 'desktop.png',
-                    url: 'https://example.com/desktop',
-                    image_mobile: 'mobile.png',
-                    url_mobile: ''
-                },
-                true
-            )
-        ).toEqual({
-            image: 'mobile.png',
-            url: 'https://example.com/desktop'
-        });
+        ).toBeNull();
     });
 });
