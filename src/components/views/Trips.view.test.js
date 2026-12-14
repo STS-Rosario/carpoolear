@@ -11,8 +11,9 @@ describe('Trips.vue app banner', () => {
         expect(viewSource).toContain('showAppBanner');
         expect(viewSource).toContain('v-if="showAppBanner"');
         expect(viewSource).toMatch(
-            /shouldShowAppBanner\(\s*banner\s*\)/
+            /shouldShowAppBanner\(\s*banner\s*,\s*this\.user\s*,\s*this\.isMobile\s*\)/
         );
+        expect(viewSource).toContain('prepareAppBannerSlidesForUser');
     });
 
     it('does not pull the account verification banner under the fixed header', () => {

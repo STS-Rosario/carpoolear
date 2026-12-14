@@ -582,6 +582,7 @@ import {
     shouldShowAppBanner,
     resolveAppBannerAsset,
     resolveAppBannerSlides,
+    prepareAppBannerSlidesForUser,
     shouldUseAppBannerCarousel
 } from '../../utils/appBanner.js';
 import AppBannerCarousel from '../AppBannerCarousel.vue';
@@ -1215,18 +1216,19 @@ export default {
         },
         showAppBanner() {
             const banner = this.appConfig && this.appConfig.banner;
-            return shouldShowAppBanner(banner);
+            return shouldShowAppBanner(banner, this.user, this.isMobile);
         },
         appBannerSlides() {
             const banner = this.appConfig && this.appConfig.banner;
-            return resolveAppBannerSlides(banner, this.isMobile);
+            const slides = resolveAppBannerSlides(banner, this.isMobile);
+            return prepareAppBannerSlidesForUser(slides, this.user);
         },
         showAppBannerCarousel() {
             return shouldUseAppBannerCarousel(this.appBannerSlides);
         },
         appBannerAsset() {
             const banner = this.appConfig && this.appConfig.banner;
-            return resolveAppBannerAsset(banner, this.isMobile);
+            return resolveAppBannerAsset(banner, this.isMobile, this.user);
         },
         bannerImageSrc() {
             const image = this.appBannerAsset && this.appBannerAsset.image;

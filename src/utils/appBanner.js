@@ -1,5 +1,37 @@
-export function shouldShowAppBanner(banner) {
-    return Boolean(banner && banner.url);
+export function isAccountVerificationBannerSlide(slide) {
+    const image = slide && slide.image;
+    return typeof image === 'string' && image.toLowerCase().includes('verif');
+}
+
+export function prepareAppBannerSlidesForUser(slides, user) {
+    if (!Array.isArray(slides) || slides.length === 0) {
+        return [];
+    }
+    const visible = slides.filter((slide) => {
+        if (!isAccountVerificationBannerSlide(slide)) {
+            return true;
+        }
+        if (!user) {
+            return true;
+        }
+        return !user.identity_validated;
+    });
+    const verificationSlides = visible.filter(isAccountVerificationBannerSlide);
+    const otherSlides = visible.filter(
+        (slide) => !isAccountVerificationBannerSlide(slide)
+    );
+    return [...verificationSlides, ...otherSlides];
+}
+
+export function shouldShowAppBanner(banner, user, isMobile = false) {
+    if (!banner || !banner.url) {
+        return false;
+    }
+    const slides = prepareAppBannerSlidesForUser(
+        resolveAppBannerSlides(banner, isMobile),
+        user
+    );
+    return slides.length > 0;
 }
 
 export function parseBannerCommaList(value) {
@@ -42,8 +74,11 @@ export function shouldUseAppBannerCarousel(slides) {
     return Array.isArray(slides) && slides.length > 1;
 }
 
-export function resolveAppBannerAsset(banner, isMobile) {
-    const slides = resolveAppBannerSlides(banner, isMobile);
+export function resolveAppBannerAsset(banner, isMobile, user = null) {
+    const slides = prepareAppBannerSlidesForUser(
+        resolveAppBannerSlides(banner, isMobile),
+        user
+    );
     if (slides.length === 0) {
         return null;
     }
