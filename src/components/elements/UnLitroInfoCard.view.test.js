@@ -15,7 +15,10 @@ function mountCard(props = {}) {
         global: {
             plugins: [i18n, createPinia()],
             mocks: {
-                $publicImg: (name) => `/img/${name}`
+                $publicImg: (name) => `/img/${name}`,
+                $router: {
+                    resolve: () => ({ href: '/app/#/donate' })
+                }
             },
             stubs: {
                 RouterLink: {
@@ -51,6 +54,16 @@ describe('UnLitroInfoCard', () => {
         expect(promo.find('img').attributes('src')).toContain(
             'badges/club-carpoolear.png'
         );
+    });
+
+    it('opens Club Carpoolear signup in a new tab from the contribution promo', () => {
+        const wrapper = mountCard({ charged: true });
+
+        const promo = wrapper.get('[data-testid="un-litro-club-promo"]');
+        expect(promo.element.tagName).toBe('A');
+        expect(promo.attributes('target')).toBe('_blank');
+        expect(promo.attributes('rel')).toBe('noopener');
+        expect(promo.attributes('href')).toContain('/donate');
     });
 
     it('thanks Club members instead of charging Un litro', () => {

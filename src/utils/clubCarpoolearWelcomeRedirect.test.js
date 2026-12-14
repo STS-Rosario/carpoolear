@@ -62,6 +62,18 @@ describe('shouldRedirectToClubCarpoolearWelcome', () => {
         ).toBe(true);
     });
 
+    it('does not redirect while creating a trip', () => {
+        expect(
+            shouldRedirectToClubCarpoolearWelcome({
+                user: {
+                    club_carpoolear_active: 1,
+                    club_carpoolear_welcome_shown: 0
+                },
+                routeName: 'new-trip'
+            })
+        ).toBe(false);
+    });
+
     it('builds the welcome route with a success result', () => {
         expect(clubCarpoolearWelcomeLocation()).toEqual({
             name: 'club-carpoolear-welcome',

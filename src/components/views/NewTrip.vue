@@ -91,6 +91,7 @@ import {
     shouldShowUnLitroCard
 } from '../../utils/tripSelladoUi.js';
 import { isActiveClubCarpoolearMember } from '../../utils/clubCarpoolearMember.js';
+import { createVisibleTabRefreshHandler } from '../../utils/documentVisibilityRefresh.js';
 import {
     exceedsMaximumSeatPrice,
     resolveLiveContributionPriceError
@@ -376,6 +377,18 @@ export default {
 
         this.loadSelladoViaje();
 
+        if (typeof document !== 'undefined') {
+            this._clubStatusVisibilityHandler = createVisibleTabRefreshHandler(
+                () => {
+                    this.refreshClubCarpoolearStatus();
+                }
+            );
+            document.addEventListener(
+                'visibilitychange',
+                this._clubStatusVisibilityHandler
+            );
+        }
+
         if (!this.id) {
             this.$nextTick(() => {
                 this.refreshTripCreationTemplates();
@@ -423,7 +436,17 @@ export default {
             });
         }
     },
-    beforeUnmount() {},
+    beforeUnmount() {
+        if (
+            this._clubStatusVisibilityHandler &&
+            typeof document !== 'undefined'
+        ) {
+            document.removeEventListener(
+                'visibilitychange',
+                this._clubStatusVisibilityHandler
+            );
+        }
+    },
 
     computed: {
         ...mapState(useAuthStore, {
@@ -1692,6 +1715,11 @@ export default {
         },
         refreshTripCreationTemplates() {
             this.$refs.tripCreationWizard?.refreshAvailableTemplates?.();
+        },
+        refreshClubCarpoolearStatus() {
+            const authStore = useAuthStore();
+
+            return Promise.all([authStore.fetchUser(), this.loadSelladoViaje()]);
         },
         loadSelladoViaje() {
             return userApi.selladoViaje().then((result) => {

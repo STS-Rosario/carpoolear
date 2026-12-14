@@ -71,9 +71,11 @@
                     />
                     <span>{{ $t('unLitroClubExemptThanks') }}</span>
                 </div>
-                <router-link
+                <a
                     v-else-if="charged && !linkOnly"
-                    :to="{ name: 'donate' }"
+                    :href="clubDonateHref"
+                    target="_blank"
+                    rel="noopener"
                     class="un-litro-card__club-promo"
                     data-testid="un-litro-club-promo"
                 >
@@ -85,7 +87,7 @@
                         height="20"
                     />
                     <span>{{ $t('unLitroClubMemberPromo') }}</span>
-                </router-link>
+                </a>
             </div>
         </div>
         <modal
@@ -113,6 +115,7 @@
 import modal from '../Modal';
 import AppButton from '../ui/AppButton.vue';
 import UnLitroParaCarpoolearContent from './UnLitroParaCarpoolearContent.vue';
+import { donatePageHref } from '../../utils/donatePageHref.js';
 
 export default {
     name: 'un-litro-info-card',
@@ -167,6 +170,10 @@ export default {
     computed: {
         clubBadgeUrl() {
             return process.env.ROUTE_BASE + 'img/badges/club-carpoolear.png';
+        },
+
+        clubDonateHref() {
+            return donatePageHref(this.$router);
         },
 
         remainingMessage() {
