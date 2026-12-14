@@ -76,7 +76,7 @@ describe('Trips.vue app banner', () => {
         expect(viewSource).toContain('resolveAppBannerSlides');
         expect(viewSource).toContain('appBannerSlides');
         expect(viewSource).toContain('AppBannerCarousel');
-        expect(viewSource).toContain('v-if="showAppBanner && showAppBannerCarousel"');
+        expect(viewSource).toContain('v-if="showAppBannerCarousel"');
     });
 });
 

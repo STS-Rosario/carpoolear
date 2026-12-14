@@ -1,7 +1,15 @@
 <template>
     <div class="trips container" :class="!user ? 'not-logged' : ''"> 
         <template v-if="showAppBanner">
+            <AppBannerCarousel
+                v-if="showAppBannerCarousel"
+                :slides="appBannerSlides"
+                :resolve-image-src="resolveCapacitorBundledHostUrl"
+                :is-internal-url="isInternalBannerUrl"
+                @slide-click="onBannerSlideClick"
+            />
             <a
+                v-if="showAppBanner && !showAppBannerCarousel"
                 :href="bannerHref"
                 :target="bannerTarget"
                 class="banner"
@@ -572,8 +580,11 @@ import {
 } from '../../services/capacitor.js';
 import {
     shouldShowAppBanner,
-    resolveAppBannerAsset
+    resolveAppBannerAsset,
+    resolveAppBannerSlides,
+    shouldUseAppBannerCarousel
 } from '../../utils/appBanner.js';
+import AppBannerCarousel from '../AppBannerCarousel.vue';
 import { resolveCapacitorBundledHostUrl } from '../../utils/capacitorRemoteUrl.js';
 import { openExternalUrl } from '../../utils/externalLink.js';
 import {
@@ -655,11 +666,18 @@ export default {
             this.$refs.tripCreationDraftCard?.refresh?.();
         },
         // setActionButton: 'actionbars/setHeaderButtons'
+        resolveCapacitorBundledHostUrl,
         isInternalBannerUrl(url) {
             return typeof url === 'string' && url.trim().startsWith('/');
         },
         onBannerClick() {
-            const url = this.bannerHref;
+            this.navigateToBannerUrl(this.bannerHref);
+        },
+        onBannerSlideClick(slide) {
+            const url = slide && slide.url;
+            this.navigateToBannerUrl(url);
+        },
+        navigateToBannerUrl(url) {
             if (!url || typeof url !== 'string' || url === '#') return;
             const normalized = url.trim();
             if (!normalized) return;
@@ -1199,6 +1217,13 @@ export default {
             const banner = this.appConfig && this.appConfig.banner;
             return shouldShowAppBanner(banner);
         },
+        appBannerSlides() {
+            const banner = this.appConfig && this.appConfig.banner;
+            return resolveAppBannerSlides(banner, this.isMobile);
+        },
+        showAppBannerCarousel() {
+            return shouldUseAppBannerCarousel(this.appBannerSlides);
+        },
         appBannerAsset() {
             const banner = this.appConfig && this.appConfig.banner;
             return resolveAppBannerAsset(banner, this.isMobile);
@@ -1272,6 +1297,7 @@ export default {
         OngoingTripCard,
         TripCreationDraftCard,
         PendingFriendRequestsCard,
+        AppBannerCarousel,
         Loading,
         SearchBox,
         modal,
