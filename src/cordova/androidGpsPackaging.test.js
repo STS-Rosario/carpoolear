@@ -26,10 +26,10 @@ describe('Android GPS optional packaging', () => {
         expect(xml).toContain('tools:replace="android:required"');
     });
 
-    it('bumps version to 4.0.38 / 4003800', () => {
+    it('bumps version to 4.0.39 / 4003900', () => {
         const gradle = fs.readFileSync(gradlePath, 'utf8');
-        expect(gradle).toContain('versionCode 4003800');
-        expect(gradle).toContain('versionName "4.0.38"');
+        expect(gradle).toContain('versionCode 4003900');
+        expect(gradle).toContain('versionName "4.0.39"');
     });
 
     it('registers DeviceGps plugin for FEATURE_LOCATION_GPS', () => {
