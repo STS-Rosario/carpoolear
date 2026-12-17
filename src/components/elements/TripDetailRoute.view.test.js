@@ -34,6 +34,12 @@ describe('TripDetailRoute.vue', () => {
         expect(src.indexOf('trip-detail__map-link')).toBeLessThan(
             src.indexOf('fa-calendar')
         );
+        expect(src.indexOf('class="trip-detail__map-link"')).toBeLessThan(
+            src.indexOf('class="trip-detail__schedule"')
+        );
+        expect(css).toMatch(
+            /trip-detail__map-link[\s\S]*?align-self:\s*flex-start/
+        );
         expect(css).toMatch(
             /trip-detail__map-link[\s\S]*?background:\s*var\(--ds-action/
         );
