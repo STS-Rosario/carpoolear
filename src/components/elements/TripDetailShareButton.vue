@@ -319,6 +319,10 @@ export default {
     width: 100%;
 }
 
+.trip-detail__save-template :deep(.app-button__icon--left) {
+    margin-right: 0.5rem;
+}
+
 .trip-detail__save-template-form label {
     color: #333;
 }
