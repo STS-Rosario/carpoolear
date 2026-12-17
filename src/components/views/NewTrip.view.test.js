@@ -470,6 +470,14 @@ describe('NewTrip.vue route alternatives', () => {
             /restoreData\([\s\S]*trip\.selected_route_index/
         );
     });
+
+    it('prices and saves route vias, and restores them when editing', () => {
+        expect(viewSource).toContain('buildTripInfoPayload');
+        expect(viewSource).toContain('route_vias');
+        expect(viewSource).toContain('onRouteViasChanged');
+        expect(viewSource).toMatch(/restoreData\([\s\S]*route_vias/);
+        expect(viewSource).toMatch(/getSaveInfo\([\s\S]*route_vias/);
+    });
 });
 
 describe('NewTrip.vue no-deposit commitment', () => {

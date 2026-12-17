@@ -54,5 +54,8 @@ describe('TripDetailShareButton.vue', () => {
         expect(componentSource).toContain('buildTripCreationTemplateFromTrip');
         expect(componentSource).toContain('saveTripCreationTemplate');
         expect(componentSource).toContain("$t('tripCreationSaveTemplateTitle')");
+        expect(componentSource).toMatch(
+            /\.trip-detail__save-template :deep\(\.app-button__icon--left\)\s*\{[^}]*margin-right:\s*0\.5rem/s
+        );
     });
 });

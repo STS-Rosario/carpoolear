@@ -137,6 +137,7 @@ import {
     applyTripInfoDataForRouteIndex,
     routeOptionAtIndex
 } from '../../utils/tripRouteOptions.js';
+import { buildTripInfoPayload } from '../../utils/routeVias.js';
 import { buildTripDateForApi } from '../../utils/tripDateForApi.js';
 import NewTripCreationWizard from './NewTripCreationWizard.vue';
 import TripCreationSuccess from './TripCreationSuccess.vue';
@@ -244,6 +245,7 @@ export default {
             tripInfoRequestId: 0,
             routeOptions: [],
             selectedRouteIndex: 0,
+            routeVias: [],
             route_needs_payment: false,
             returnPrice: '',
             duration: 0,
@@ -992,6 +994,7 @@ export default {
         this.trip.seat_price_cents = trip.seat_price_cents;
         this.selectedRouteIndex = Number(trip.selected_route_index) || 0;
         this.trip.selected_route_index = this.selectedRouteIndex;
+        this.routeVias = Array.isArray(trip.route_vias) ? trip.route_vias : [];
         const restoredPrice =
             priceInputNumberFromStoredSeatPriceCents(trip.seat_price_cents);
         if (restoredPrice !== null) {
@@ -1476,6 +1479,7 @@ export default {
                 : undefined;
             const tripInfo = {
                 points,
+                route_vias: Array.isArray(tripObj.routeVias) ? tripObj.routeVias : [],
                 from_town: points[0].address,
                 to_town: last(points).address,
                 estimated_time: estimatedTime
@@ -1654,6 +1658,7 @@ export default {
                 this.tripInfoStatus = TRIP_INFO_STATUS.IDLE;
                 this.selectedRouteIndex = 0;
                 this.trip.selected_route_index = 0;
+                this.routeVias = [];
                 this.routeOptions = [];
                 this.addPoint();
                 // Mirror the entire points array
@@ -1808,6 +1813,7 @@ export default {
             this.tripInfoStatus = TRIP_INFO_STATUS.IDLE;
             this.selectedRouteIndex = 0;
             this.trip.selected_route_index = 0;
+            this.routeVias = [];
             this.routeOptions = [];
             this.calcRoute('trip');
         },
@@ -1831,6 +1837,13 @@ export default {
                 points: points.map((point) => point.location)
             };
             if (type === 'trip') {
+                const payload = buildTripInfoPayload(
+                    points,
+                    this.routeVias,
+                    this.selectedRouteIndex
+                );
+                data.points = payload.points;
+                data.route_vias = payload.route_vias;
                 data.route_index = this.selectedRouteIndex;
             }
 
@@ -1886,6 +1899,12 @@ export default {
                 applyRouteOptionToTripForm(this, option, index, 'trip');
                 return;
             }
+            this.calcRoute('trip');
+        },
+        onRouteViasChanged(vias) {
+            this.routeVias = Array.isArray(vias) ? vias : [];
+            this.selectedRouteIndex = 0;
+            this.trip.selected_route_index = 0;
             this.calcRoute('trip');
         },
         validatePrice() {

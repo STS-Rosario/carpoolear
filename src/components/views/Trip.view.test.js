@@ -18,6 +18,8 @@ describe('Trip.vue mobile page background class', () => {
         expect(viewSource).toMatch(
             /isMobile:\s*function[\s\S]*?syncTripDetailMobilePageClass/
         );
+        expect(viewSource).toContain('mergeRoutePoints');
+        expect(viewSource).toContain('route_vias');
     });
 });
 
@@ -125,6 +127,9 @@ describe('Trip.vue mobile trip-detail stack', () => {
         expect(mobileStack[0].indexOf('TripButtons')).toBeLessThan(
             mobileStack[0].indexOf('trip-route-map')
         );
+        expect(viewSource).toContain('@view-on-map="scrollToTripMap"');
+        expect(viewSource).toContain('scrollToTripMap');
+        expect(viewSource).toMatch(/scrollToTripMap[\s\S]*tripMapEl[\s\S]*scrollIntoView/);
     });
 
     it('renders TripDetailRoute in DETALLE and a seats pill in the desktop lugares band', () => {
@@ -369,5 +374,29 @@ describe('Trip.vue Un litro payment banners', () => {
         expect(adminCard).not.toBeNull();
         expect(adminCard[0]).not.toContain('onPaySellado');
         expect(adminCard[0]).not.toContain('unLitroBannerPayAmount');
+    });
+});
+
+describe('Trip.vue contribution column', () => {
+    it('wraps the un litro card inside the width left beside the other columns', () => {
+        const css = fs.readFileSync(
+            path.resolve(__dirname, '../../styles/components/trip-detail.css'),
+            'utf8'
+        );
+        const lugares = css.match(
+            /\.trip-detail--desktop \.trip-detail__lugares-col \{[^}]*\}/
+        );
+
+        expect(lugares).not.toBeNull();
+        expect(lugares[0]).not.toContain('min-width: 0');
+        expect(css).toMatch(
+            /\.trip-detail--desktop \.trip-detail__lugares-col,\s*\.trip-detail--desktop \.trip-detail__cta \{[^}]*flex:\s*0 0 auto/
+        );
+        expect(css).toMatch(
+            /\.trip-detail--desktop \.trip-detail__contribucion \{[^}]*flex:\s*1 1 0%/
+        );
+        expect(css).toMatch(
+            /\.trip-detail--desktop \.trip-detail__contribucion \.un-litro-card \{[^}]*max-width:\s*100%/
+        );
     });
 });

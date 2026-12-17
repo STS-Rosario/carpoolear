@@ -332,7 +332,7 @@
                         </h3>
                         <div class="trip-detail__detalle-grid">
                             <div class="trip-detail__detalle-main">
-                                <TripDetailRoute />
+                                <TripDetailRoute @view-on-map="scrollToTripMap" />
                             </div>
                             <div class="trip-detail__detalle-stats">
                                 <TripStats />
@@ -556,6 +556,7 @@ import { ensureLeafletDefaultIconImages, tripWaypointIcon } from '../../utils/le
 import 'leaflet-routing-machine';
 import { addVectorTileLayer } from '../../utils/mapTiles';
 import { bindRoutingWaypointFitOnError } from '../../utils/leafletTripMap';
+import { mergeRoutePoints } from '../../utils/routeVias.js';
 
 let userApi = new UserApi();
 const tripsApi = new TripApi();
@@ -938,7 +939,15 @@ export default {
                 return;
             }
             this._tripLeafletMap = map;
-            const points = this.trip.points.map((point) =>
+            const namedPoints = this.trip.points.map((point) => ({
+                lat: point.lat,
+                lng: point.lng
+            }));
+            const shapedPoints = mergeRoutePoints(
+                namedPoints,
+                this.trip.route_vias || []
+            );
+            const points = shapedPoints.map((point) =>
                 L.latLng(point.lat, point.lng)
             );
             const routingLang = appLocaleToRoutingLanguage[this.$i18n.locale] || 'es';
@@ -1075,6 +1084,13 @@ export default {
                 clearInterval(this.selladoPaymentPollId);
                 this.selladoPaymentPollId = null;
             }
+        },
+        scrollToTripMap() {
+            const map = this.$refs.tripMapEl;
+            if (!map || typeof map.scrollIntoView !== 'function') {
+                return;
+            }
+            map.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
     },
 
