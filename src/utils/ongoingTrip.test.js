@@ -380,6 +380,72 @@ describe('getTripRouteStopRows', () => {
         ]);
     });
 
+    it('lists anonymous route points in route order between the named stops', () => {
+        const trip = {
+            points: [
+                {
+                    json_address: { ciudad: 'Miramar', provincia: 'Buenos Aires' }
+                },
+                {
+                    json_address: { ciudad: 'Mar del Plata', provincia: 'Buenos Aires' }
+                },
+                {
+                    json_address: { ciudad: 'Necochea', provincia: 'Buenos Aires' }
+                }
+            ],
+            punto_partida: 'dsa',
+            punto_llegada: 'dsadsa',
+            route_vias: [
+                { after_point_index: 1, lat: -38.35, lng: -58.15 },
+                { after_point_index: 9, lat: 0, lng: 0 },
+                { after_point_index: 0, lat: -38.1, lng: -57.9 },
+                { after_point_index: 0, lat: -38.2, lng: -58.0 }
+            ]
+        };
+
+        expect(getTripRouteStopRows(trip)).toEqual([
+            {
+                city: 'Miramar',
+                region: 'Buenos Aires',
+                point: 'dsa',
+                kind: 'origin'
+            },
+            {
+                city: '',
+                region: '',
+                point: '',
+                kind: 'via',
+                viaNumber: 1
+            },
+            {
+                city: '',
+                region: '',
+                point: '',
+                kind: 'via',
+                viaNumber: 2
+            },
+            {
+                city: 'Mar del Plata',
+                region: 'Buenos Aires',
+                point: '',
+                kind: 'stop'
+            },
+            {
+                city: '',
+                region: '',
+                point: '',
+                kind: 'via',
+                viaNumber: 3
+            },
+            {
+                city: 'Necochea',
+                region: 'Buenos Aires',
+                point: 'dsadsa',
+                kind: 'dest'
+            }
+        ]);
+    });
+
     it('skips intermediate points with no resolved city name', () => {
         const trip = {
             points: [
