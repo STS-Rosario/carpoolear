@@ -536,7 +536,6 @@
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
-    min-width: 0;
 }
 
 .trip-detail--desktop .trip-detail__section.trip-detail__actions-grid {
@@ -548,10 +547,14 @@
 }
 
 .trip-detail--desktop .trip-detail__lugares-col,
-.trip-detail--desktop .trip-detail__contribucion,
 .trip-detail--desktop .trip-detail__cta {
+    flex: 0 0 auto;
+}
+
+.trip-detail--desktop .trip-detail__contribucion {
+    flex: 1 1 0%;
     min-width: 0;
-    flex: 0 1 auto;
+    max-width: 100%;
 }
 
 .trip-detail--mobile .trip-detail__contribucion,
@@ -560,6 +563,13 @@
     flex-direction: column;
     gap: 0.75rem;
     align-items: stretch;
+}
+
+.trip-detail--desktop .trip-detail__contribucion .un-litro-card {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
 .trip-detail--desktop .trip-detail__cta {
