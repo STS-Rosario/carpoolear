@@ -19,7 +19,9 @@
                 <div class="trip-detail__route-text-col">
                     <div class="trip-detail__endpoint">
                         <div class="trip-detail__place">
-                            <span class="trip-detail__city">{{ row.city }}</span>
+                            <span class="trip-detail__city">{{
+                                routeRowTitle(row)
+                            }}</span>
                             <span v-if="row.region" class="trip-detail__region">{{
                                 row.region
                             }}</span>
@@ -31,7 +33,7 @@
                 </div>
             </div>
         </div>
-        <div v-if="dateLabel || timeLabel" class="trip-detail__schedule">
+        <div class="trip-detail__schedule">
             <div v-if="dateLabel" class="trip-detail__chip">
                 <i class="fa fa-calendar" aria-hidden="true"></i>
                 {{ dateLabel }}
@@ -40,6 +42,14 @@
                 <i class="fa fa-clock-o" aria-hidden="true"></i>
                 {{ timeLabel }}
             </div>
+            <button
+                type="button"
+                class="trip-detail__map-link"
+                @click="$emit('view-on-map')"
+            >
+                <i class="fa fa-map-o" aria-hidden="true"></i>
+                {{ $t('tripDetailViewOnMap') }}
+            </button>
         </div>
     </div>
 </template>
@@ -56,11 +66,18 @@ import {
 
 export default {
     name: 'TripDetailRoute',
+    emits: ['view-on-map'],
     methods: {
+        routeRowTitle(row) {
+            if (row && row.kind === 'via') {
+                return this.$t('tripDetailRouteVia', { n: row.viaNumber });
+            }
+            return row ? row.city : '';
+        },
         markerClassFor(kind) {
             return {
                 'trip-detail__route-marker--origin': kind === 'origin',
-                'trip-detail__route-marker--stop': kind === 'stop',
+                'trip-detail__route-marker--stop': kind === 'stop' || kind === 'via',
                 'trip-detail__route-marker--dest': kind === 'dest'
             };
         }

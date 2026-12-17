@@ -175,6 +175,23 @@
 .trip-detail--mobile .trip-detail__chip .fa, .trip-detail--desktop .trip-detail__chip .fa {
     color: var(--ds-action, #016587);
 }
+.trip-detail--mobile .trip-detail__map-link, .trip-detail--desktop .trip-detail__map-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.7rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: var(--trip-detail-chip-bg);
+    color: var(--ds-action, #016587);
+    font-size: 0.875rem;
+    font-weight: var(--ds-font-weight-medium, 500);
+    line-height: 1.2;
+    cursor: pointer;
+}
+.trip-detail--mobile .trip-detail__map-link .fa, .trip-detail--desktop .trip-detail__map-link .fa {
+    color: var(--ds-action, #016587);
+}
 .trip-detail--mobile .trip-detail__stats, .trip-detail--desktop .trip-detail__stats {
     display: flex;
     flex-wrap: wrap;
@@ -401,6 +418,7 @@
         margin-left: 0 !important;
         border-radius: 0;
         border-top: 1px solid var(--trip-detail-divider);
+        scroll-margin-top: 4.5rem;
     }
 }
 
@@ -653,6 +671,7 @@
     height: 420px;
     margin: 0;
     border-radius: 0;
+    scroll-margin-top: 4.5rem;
 }
 
 .trip-detail--desktop .trip-seats .trip_seats-available {

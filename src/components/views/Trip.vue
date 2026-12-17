@@ -332,7 +332,7 @@
                         </h3>
                         <div class="trip-detail__detalle-grid">
                             <div class="trip-detail__detalle-main">
-                                <TripDetailRoute />
+                                <TripDetailRoute @view-on-map="scrollToTripMap" />
                             </div>
                             <div class="trip-detail__detalle-stats">
                                 <TripStats />
@@ -1084,6 +1084,13 @@ export default {
                 clearInterval(this.selladoPaymentPollId);
                 this.selladoPaymentPollId = null;
             }
+        },
+        scrollToTripMap() {
+            const map = this.$refs.tripMapEl;
+            if (!map || typeof map.scrollIntoView !== 'function') {
+                return;
+            }
+            map.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
     },
 
