@@ -33,15 +33,15 @@
                 </div>
             </div>
         </div>
+        <button
+            type="button"
+            class="trip-detail__map-link"
+            @click="$emit('view-on-map')"
+        >
+            <i class="fa fa-map-o" aria-hidden="true"></i>
+            {{ $t('tripDetailViewOnMap') }}
+        </button>
         <div class="trip-detail__schedule">
-            <button
-                type="button"
-                class="trip-detail__map-link"
-                @click="$emit('view-on-map')"
-            >
-                <i class="fa fa-map-o" aria-hidden="true"></i>
-                {{ $t('tripDetailViewOnMap') }}
-            </button>
             <div v-if="dateLabel" class="trip-detail__chip">
                 <i class="fa fa-calendar" aria-hidden="true"></i>
                 {{ dateLabel }}

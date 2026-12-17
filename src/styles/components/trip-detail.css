@@ -188,6 +188,7 @@
     font-weight: var(--ds-font-weight-medium, 500);
     line-height: 1.2;
     cursor: pointer;
+    align-self: flex-start;
 }
 .trip-detail--mobile .trip-detail__map-link .fa, .trip-detail--desktop .trip-detail__map-link .fa {
     color: var(--ds-action-on, #fff);
