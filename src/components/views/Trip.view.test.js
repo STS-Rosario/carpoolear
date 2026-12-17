@@ -127,6 +127,9 @@ describe('Trip.vue mobile trip-detail stack', () => {
         expect(mobileStack[0].indexOf('TripButtons')).toBeLessThan(
             mobileStack[0].indexOf('trip-route-map')
         );
+        expect(viewSource).toContain('@view-on-map="scrollToTripMap"');
+        expect(viewSource).toContain('scrollToTripMap');
+        expect(viewSource).toMatch(/scrollToTripMap[\s\S]*tripMapEl[\s\S]*scrollIntoView/);
     });
 
     it('renders TripDetailRoute in DETALLE and a seats pill in the desktop lugares band', () => {

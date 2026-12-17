@@ -19,5 +19,10 @@ describe('TripDetailRoute.vue', () => {
         expect(src).toContain('trip-detail__chip');
         expect(src).toContain('fa-calendar');
         expect(src).toContain('fa-clock-o');
+        expect(src).toContain('tripDetailRouteVia');
+        expect(src).toContain('viaNumber');
+        expect(src).toContain('tripDetailViewOnMap');
+        expect(src).toContain('fa-map-o');
+        expect(src).toContain("$emit('view-on-map')");
     });
 });
