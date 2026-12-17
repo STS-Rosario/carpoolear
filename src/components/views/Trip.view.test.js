@@ -18,6 +18,8 @@ describe('Trip.vue mobile page background class', () => {
         expect(viewSource).toMatch(
             /isMobile:\s*function[\s\S]*?syncTripDetailMobilePageClass/
         );
+        expect(viewSource).toContain('mergeRoutePoints');
+        expect(viewSource).toContain('route_vias');
     });
 });
 

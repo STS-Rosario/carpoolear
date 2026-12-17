@@ -355,5 +355,9 @@ describe('NewTripCreationWizard.vue redesign styling', () => {
         expect(wizardSource).toContain(
             '@route-index-selected="form.onRouteIndexSelected"'
         );
+        expect(wizardSource).toContain(':route-vias="form.routeVias"');
+        expect(wizardSource).toContain(
+            '@route-vias-changed="form.onRouteViasChanged"'
+        );
     });
 });

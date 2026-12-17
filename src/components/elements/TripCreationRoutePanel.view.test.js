@@ -25,11 +25,12 @@ describe('TripCreationRoutePanel.vue', () => {
         expect(componentSource).toContain('routesfound');
     });
 
-    it('fits the map to the trip route instead of a fixed app zoom', () => {
-        expect(componentSource).toContain('fitSelectedRoutes: true');
+    it('fits the first calculated route and keeps that view while a via is dragged', () => {
+        expect(componentSource).toContain('fitSelectedRoutes: false');
         expect(componentSource).not.toContain("fitSelectedRoutes: 'smart'");
+        expect(componentSource).toContain('_fitRouteOnNextFound');
         expect(componentSource).toContain('fitLeafletMapToLatLngs');
-        expect(componentSource).toContain('bindRoutingMapFitOnRoutesFound');
+        expect(componentSource).not.toContain('bindRoutingMapFitOnRoutesFound');
     });
 
     it('shows a hint when multiple routes are available', () => {
@@ -39,5 +40,18 @@ describe('TripCreationRoutePanel.vue', () => {
 
     it('lays out distance, duration and carbon stats on one horizontal row', () => {
         expect(componentSource).toContain('trip-creation-route-panel__stats');
+    });
+
+    it('lets the driver undo, redo, reset, and remove shaped-route nodes', () => {
+        expect(componentSource).toContain('createRouteEditHistory');
+        expect(componentSource).toContain('tripCreationRouteUndo');
+        expect(componentSource).toContain('tripCreationRouteRedo');
+        expect(componentSource).toContain('tripCreationRouteDragReset');
+        expect(componentSource).toContain('fa-undo');
+        expect(componentSource).toContain('fa-refresh');
+        expect(componentSource).toContain('removeAt');
+        expect(componentSource).toContain("$emit('route-vias-changed'");
+        expect(componentSource).toContain('draggableWaypoints: true');
+        expect(componentSource).toContain('addWaypoints: true');
     });
 });
