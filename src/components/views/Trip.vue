@@ -556,6 +556,7 @@ import { ensureLeafletDefaultIconImages, tripWaypointIcon } from '../../utils/le
 import 'leaflet-routing-machine';
 import { addVectorTileLayer } from '../../utils/mapTiles';
 import { bindRoutingWaypointFitOnError } from '../../utils/leafletTripMap';
+import { mergeRoutePoints } from '../../utils/routeVias.js';
 
 let userApi = new UserApi();
 const tripsApi = new TripApi();
@@ -938,7 +939,15 @@ export default {
                 return;
             }
             this._tripLeafletMap = map;
-            const points = this.trip.points.map((point) =>
+            const namedPoints = this.trip.points.map((point) => ({
+                lat: point.lat,
+                lng: point.lng
+            }));
+            const shapedPoints = mergeRoutePoints(
+                namedPoints,
+                this.trip.route_vias || []
+            );
+            const points = shapedPoints.map((point) =>
                 L.latLng(point.lat, point.lng)
             );
             const routingLang = appLocaleToRoutingLanguage[this.$i18n.locale] || 'es';

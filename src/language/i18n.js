@@ -879,6 +879,11 @@ const messages = {
         tripCreationRouteDetails: 'Detalles del recorrido',
         tripCreationRouteAlternativesHint:
             'Tocá otra ruta en el mapa para elegirla.',
+        tripCreationRouteDragHint:
+            'Arrastrá la línea para sumar un punto. El origen, el destino y las paradas con nombre quedan fijos. Tocá un punto intermedio para quitarlo.',
+        tripCreationRouteUndo: 'Deshacer',
+        tripCreationRouteRedo: 'Rehacer',
+        tripCreationRouteDragReset: 'Reiniciar',
         tripCreationTotalPeopleLabel:
             'Personas que viajan en total (contándote)',
         tripCreationIncompleteTitle: 'Tenés un viaje incompleto',
@@ -3178,6 +3183,11 @@ const messages = {
         tripCreationRouteDetails: 'Detalles del recorrido',
         tripCreationRouteAlternativesHint:
             'Tocá otra ruta en el mapa para elegirla.',
+        tripCreationRouteDragHint:
+            'Arrastrá la línea para sumar un punto. El origen, el destino y las paradas con nombre quedan fijos. Tocá un punto intermedio para quitarlo.',
+        tripCreationRouteUndo: 'Deshacer',
+        tripCreationRouteRedo: 'Rehacer',
+        tripCreationRouteDragReset: 'Reiniciar',
         tripCreationTotalPeopleLabel:
             'Personas que viajan en total (contándote)',
         tripCreationIncompleteTitle: 'Tenés un viaje incompleto',
@@ -5247,6 +5257,11 @@ const messages = {
         tripCreationRouteDetails: 'Route details',
         tripCreationRouteAlternativesHint:
             'Tap another route on the map to choose it.',
+        tripCreationRouteDragHint:
+            'Drag the line to add a point. Origin, destination, and named stops stay fixed. Tap an intermediate point to remove it.',
+        tripCreationRouteUndo: 'Undo',
+        tripCreationRouteRedo: 'Redo',
+        tripCreationRouteDragReset: 'Reset',
         tripCreationTotalPeopleLabel:
             'Total people traveling (including you)',
         tripCreationIncompleteTitle: 'You have an incomplete trip',

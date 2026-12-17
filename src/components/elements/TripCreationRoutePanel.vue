@@ -44,6 +44,38 @@
         >
             {{ $t('tripCreationRouteAlternativesHint') }}
         </p>
+        <p class="trip-creation-route-panel__hint">
+            {{ $t('tripCreationRouteDragHint') }}
+        </p>
+        <div class="trip-creation-route-panel__actions">
+            <button
+                type="button"
+                class="trip-creation-route-panel__action"
+                :disabled="!canUndoRoute"
+                @click="undoRouteEdit"
+            >
+                <i class="fa fa-undo" aria-hidden="true"></i>
+                {{ $t('tripCreationRouteUndo') }}
+            </button>
+            <button
+                type="button"
+                class="trip-creation-route-panel__action"
+                :disabled="!canRedoRoute"
+                @click="redoRouteEdit"
+            >
+                <i class="fa fa-undo fa-flip-horizontal" aria-hidden="true"></i>
+                {{ $t('tripCreationRouteRedo') }}
+            </button>
+            <button
+                type="button"
+                class="trip-creation-route-panel__action"
+                :disabled="!canUndoRoute && !canRedoRoute"
+                @click="resetRouteEdit"
+            >
+                <i class="fa fa-refresh" aria-hidden="true"></i>
+                {{ $t('tripCreationRouteDragReset') }}
+            </button>
+        </div>
         <div
             ref="mapEl"
             class="trip-creation-route-panel__map"
@@ -64,10 +96,14 @@ import {
 import 'leaflet-routing-machine';
 import { addVectorTileLayer } from '../../utils/mapTiles';
 import {
-    bindRoutingMapFitOnRoutesFound,
     bindRoutingWaypointFitOnError,
     fitLeafletMapToLatLngs
 } from '../../utils/leafletTripMap';
+import {
+    createRouteEditHistory,
+    mergeRoutePoints,
+    viasFromWaypoints
+} from '../../utils/routeVias';
 
 const PRIMARY_ROUTE_STYLES = [
     { color: 'black', opacity: 0.15, weight: 9 },
@@ -86,6 +122,13 @@ export default {
 
     beforeCreate() {
         this._routeMapGeneration = 0;
+        this._fitRouteOnNextFound = false;
+        this._ignoreMarkerClickUntil = 0;
+        this._lastEmittedVias = null;
+        this._appliedRouteVias = null;
+        this._viaTimer = null;
+        this._applyingHistory = false;
+        this.routeHistory = null;
     },
 
     props: {
@@ -109,6 +152,10 @@ export default {
             type: Number,
             default: 0
         },
+        routeVias: {
+            type: Array,
+            default: () => []
+        },
         hasMultipleRouteOptions: {
             type: Boolean,
             default: false
@@ -131,12 +178,14 @@ export default {
         }
     },
 
-    emits: ['route-index-selected'],
+    emits: ['route-index-selected', 'route-vias-changed'],
 
     data() {
         return {
             map: null,
-            routingControl: null
+            routingControl: null,
+            canUndoRoute: false,
+            canRedoRoute: false
         };
     },
 
@@ -178,6 +227,12 @@ export default {
                 this.$nextTick(() => this.syncRouteMap());
             }
         },
+        routeVias: {
+            deep: true,
+            handler() {
+                this.$nextTick(() => this.syncRouteMapIfViasChanged());
+            }
+        },
         selectedRouteIndex() {
             this.applySelectedRouteOnMap();
         }
@@ -188,6 +243,7 @@ export default {
     },
 
     beforeUnmount() {
+        clearTimeout(this._viaTimer);
         this.destroyRouteMap();
     },
 
@@ -211,11 +267,172 @@ export default {
                 this.map = null;
             }
         },
+        namedRoutePoints() {
+            return this.routeLatLngs.map((latLng) => ({
+                lat: latLng.lat,
+                lng: latLng.lng
+            }));
+        },
+        syncHistoryFlags() {
+            this.canUndoRoute = Boolean(
+                this.routeHistory && this.routeHistory.canUndo
+            );
+            this.canRedoRoute = Boolean(
+                this.routeHistory && this.routeHistory.canRedo
+            );
+        },
+        waypointsFromControl() {
+            if (!this.routingControl) {
+                return [];
+            }
+            return this.routingControl
+                .getWaypoints()
+                .filter((waypoint) => waypoint && waypoint.latLng)
+                .map((waypoint) => ({
+                    lat: waypoint.latLng.lat,
+                    lng: waypoint.latLng.lng
+                }));
+        },
+        emitRouteVias() {
+            if (!this.routeHistory) {
+                return;
+            }
+            const vias = viasFromWaypoints(
+                this.namedRoutePoints(),
+                this.routeHistory.waypoints
+            );
+            let previous = [];
+            try {
+                previous = JSON.parse(this._lastEmittedVias || '[]');
+            } catch (_) {
+                previous = [];
+            }
+            this.syncHistoryFlags();
+            if (this.viasMatch(vias, previous)) {
+                return;
+            }
+            const serialized = JSON.stringify(vias);
+            this._lastEmittedVias = serialized;
+            this._appliedRouteVias = serialized;
+            this.$emit('route-vias-changed', vias);
+        },
+        viasMatch(left, right) {
+            if (
+                !Array.isArray(left) ||
+                !Array.isArray(right) ||
+                left.length !== right.length
+            ) {
+                return false;
+            }
+            return left.every((via, index) => {
+                const other = right[index];
+                return (
+                    Number(via.after_point_index) ===
+                        Number(other.after_point_index) &&
+                    Math.abs(Number(via.lat) - Number(other.lat)) < 1e-4 &&
+                    Math.abs(Number(via.lng) - Number(other.lng)) < 1e-4
+                );
+            });
+        },
+        scheduleViaEmit() {
+            clearTimeout(this._viaTimer);
+            this._viaTimer = setTimeout(() => this.emitRouteVias(), 400);
+        },
+        applyHistoryWaypoints(waypoints) {
+            this._applyingHistory = true;
+            this.syncHistoryFlags();
+            if (this.routingControl) {
+                this.routingControl.setWaypoints(
+                    waypoints.map((point) => L.latLng(point.lat, point.lng))
+                );
+            }
+            this._applyingHistory = false;
+            this.emitRouteVias();
+        },
+        undoRouteEdit() {
+            if (!this.routeHistory || !this.routeHistory.canUndo) {
+                return;
+            }
+            this.applyHistoryWaypoints(this.routeHistory.undo());
+        },
+        redoRouteEdit() {
+            if (!this.routeHistory || !this.routeHistory.canRedo) {
+                return;
+            }
+            this.applyHistoryWaypoints(this.routeHistory.redo());
+        },
+        resetRouteEdit() {
+            if (!this.routeHistory) {
+                return;
+            }
+            this.applyHistoryWaypoints(
+                this.routeHistory.reset(this.namedRoutePoints())
+            );
+        },
+        removeViaAt(index) {
+            if (!this.routeHistory || index < 0) {
+                return;
+            }
+            const next = this.routeHistory.removeAt(index);
+            if (!next) {
+                return;
+            }
+            this.applyHistoryWaypoints(next);
+        },
+        syncRouteMapIfViasChanged() {
+            const serialized = JSON.stringify(this.routeVias || []);
+            if (serialized === this._appliedRouteVias) {
+                return;
+            }
+            this.syncRouteMap();
+        },
+        hookRouteGestures() {
+            const plan = this.routingControl && this.routingControl.getPlan();
+            if (!plan || plan._carpoolearViaHooked) {
+                return;
+            }
+            plan._carpoolearViaHooked = true;
+            const dragNewWaypoint = plan.dragNewWaypoint.bind(plan);
+            plan.dragNewWaypoint = (event) => {
+                this.routeHistory.beginGesture();
+                this._ignoreMarkerClickUntil = Date.now() + 400;
+                return dragNewWaypoint(event);
+            };
+            this.routingControl.on('waypointdragstart', () => {
+                this.routeHistory.beginGesture();
+                this._ignoreMarkerClickUntil = Date.now() + 400;
+            });
+            this.routingControl.on('waypointdragend', () => {
+                this._ignoreMarkerClickUntil = Date.now() + 400;
+                this.routeHistory.endGesture();
+            });
+            this.routingControl.on('waypointschanged', () => {
+                if (this._applyingHistory || !this.routeHistory) {
+                    return;
+                }
+                this.routeHistory.replaceWaypoints(this.waypointsFromControl());
+                this.syncHistoryFlags();
+                this.scheduleViaEmit();
+            });
+        },
         bindRoutingSelectionEvents() {
             if (!this.routingControl) {
                 return;
             }
             this.routingControl.on('routesfound', (event) => {
+                if (this._fitRouteOnNextFound && this.map) {
+                    this._fitRouteOnNextFound = false;
+                    const coordinates =
+                        event.routes &&
+                        event.routes[0] &&
+                        event.routes[0].coordinates;
+                    fitLeafletMapToLatLngs(
+                        this.map,
+                        coordinates && coordinates.length
+                            ? coordinates
+                            : this.routeLatLngs
+                    );
+                }
                 this.applySelectedRouteOnMap(event.routes);
             });
             this.routingControl.on('routeselected', (event) => {
@@ -269,13 +486,22 @@ export default {
                 return;
             }
             this.map = map;
+            const named = this.namedRoutePoints();
+            const merged = mergeRoutePoints(named, this.routeVias || []);
+            this.routeHistory = createRouteEditHistory(merged);
+            this._lastEmittedVias = JSON.stringify(
+                viasFromWaypoints(named, merged)
+            );
+            this._appliedRouteVias = JSON.stringify(this.routeVias || []);
+            this.syncHistoryFlags();
+            this._fitRouteOnNextFound = true;
             fitLeafletMapToLatLngs(map, this.routeLatLngs);
 
             const routingLang =
                 appLocaleToRoutingLanguage[this.$i18n.locale] || 'es';
             const osrmServiceUrl = leafletOsrmServiceUrl();
             ensureLeafletDefaultIconImages();
-            const waypointCount = this.routeLatLngs.length;
+            const vm = this;
 
             this.routingControl = L.Routing.control({
                 router: L.Routing.osrmv1({
@@ -283,33 +509,51 @@ export default {
                     language: routingLang,
                     suppressDemoServerWarning: true
                 }),
-                waypoints: this.routeLatLngs,
+                waypoints: merged.map((point) => L.latLng(point.lat, point.lng)),
                 language: routingLang,
                 show: false,
                 showAlternatives: true,
-                fitSelectedRoutes: true,
+                fitSelectedRoutes: false,
+                routeWhileDragging: true,
                 lineOptions: {
                     styles: PRIMARY_ROUTE_STYLES
                 },
                 altLineOptions: {
                     styles: ALTERNATE_ROUTE_STYLES
                 },
-                draggableWaypoints: false,
-                addWaypoints: false,
-                createMarker(i, wp) {
-                    return L.marker(wp.latLng, {
-                        draggable: false,
-                        icon: tripWaypointIcon(i, waypointCount)
+                draggableWaypoints: true,
+                addWaypoints: true,
+                createMarker(i, wp, nWps) {
+                    const endpoint = i === 0 || i === nWps - 1;
+                    const namedStop = named.some(
+                        (point) =>
+                            Math.abs(point.lat - wp.latLng.lat) < 1e-5 &&
+                            Math.abs(point.lng - wp.latLng.lng) < 1e-5
+                    );
+                    const draggable = !endpoint && !namedStop;
+                    const marker = L.marker(wp.latLng, {
+                        draggable,
+                        icon: tripWaypointIcon(i, nWps)
                     });
+                    if (draggable) {
+                        marker.on('click', (event) => {
+                            L.DomEvent.stop(event);
+                            if (Date.now() < vm._ignoreMarkerClickUntil) {
+                                return;
+                            }
+                            const plan = vm.routingControl
+                                ? vm.routingControl.getPlan()
+                                : null;
+                            const markers = plan && plan._markers ? plan._markers : [];
+                            vm.removeViaAt(markers.indexOf(marker));
+                        });
+                    }
+                    return marker;
                 }
             });
             this.routingControl.addTo(map);
+            this.hookRouteGestures();
             this.bindRoutingSelectionEvents();
-            bindRoutingMapFitOnRoutesFound(
-                this.routingControl,
-                map,
-                this.routeLatLngs
-            );
             bindRoutingWaypointFitOnError(
                 this.routingControl,
                 map,
@@ -374,12 +618,42 @@ export default {
     color: var(--ds-text-secondary, #666);
 }
 
+.trip-creation-route-panel__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.trip-creation-route-panel__action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border: 1px solid #d0d0d0;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ds-text-primary, #333);
+    font-size: 0.8125rem;
+    line-height: 1;
+    padding: 0.4rem 0.7rem;
+}
+
+.trip-creation-route-panel__action .fa-flip-horizontal {
+    display: inline-block;
+    transform: scaleX(-1);
+}
+
 .trip-creation-route-panel__map {
     width: 100%;
-    height: 280px;
+    height: 420px;
     margin-top: 1rem;
     border-radius: 8px;
     overflow: hidden;
     z-index: 0;
+    cursor: grab;
+}
+
+.trip-creation-route-panel__map :deep(.leaflet-interactive) {
+    cursor: grab;
 }
 </style>
