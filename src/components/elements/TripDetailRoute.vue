@@ -34,14 +34,6 @@
             </div>
         </div>
         <div class="trip-detail__schedule">
-            <div v-if="dateLabel" class="trip-detail__chip">
-                <i class="fa fa-calendar" aria-hidden="true"></i>
-                {{ dateLabel }}
-            </div>
-            <div v-if="timeLabel" class="trip-detail__chip">
-                <i class="fa fa-clock-o" aria-hidden="true"></i>
-                {{ timeLabel }}
-            </div>
             <button
                 type="button"
                 class="trip-detail__map-link"
@@ -50,6 +42,14 @@
                 <i class="fa fa-map-o" aria-hidden="true"></i>
                 {{ $t('tripDetailViewOnMap') }}
             </button>
+            <div v-if="dateLabel" class="trip-detail__chip">
+                <i class="fa fa-calendar" aria-hidden="true"></i>
+                {{ dateLabel }}
+            </div>
+            <div v-if="timeLabel" class="trip-detail__chip">
+                <i class="fa fa-clock-o" aria-hidden="true"></i>
+                {{ timeLabel }}
+            </div>
         </div>
     </div>
 </template>

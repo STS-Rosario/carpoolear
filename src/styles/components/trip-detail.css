@@ -182,15 +182,15 @@
     padding: 0.45rem 0.7rem;
     border: 0;
     border-radius: 0.5rem;
-    background: var(--trip-detail-chip-bg);
-    color: var(--ds-action, #016587);
+    background: var(--ds-action, #016587);
+    color: var(--ds-action-on, #fff);
     font-size: 0.875rem;
     font-weight: var(--ds-font-weight-medium, 500);
     line-height: 1.2;
     cursor: pointer;
 }
 .trip-detail--mobile .trip-detail__map-link .fa, .trip-detail--desktop .trip-detail__map-link .fa {
-    color: var(--ds-action, #016587);
+    color: var(--ds-action-on, #fff);
 }
 .trip-detail--mobile .trip-detail__stats, .trip-detail--desktop .trip-detail__stats {
     display: flex;
