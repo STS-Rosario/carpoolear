@@ -1,4 +1,5 @@
 import dayjs from '../dayjs';
+import { normalizeRouteVias } from './routeVias.js';
 import { getIntermediatePoints } from './tripCreationPoints.js';
 
 export const ONGOING_TRIP_LEAD_MINUTES = 60;
@@ -156,9 +157,9 @@ export function getTripLocationLabels(trip) {
 }
 
 /**
- * Rows for the trip detail route timeline: origin, intermediate stops, destination.
- * Intermediate rows use the same city/region fields as endpoints; `point` is only set
- * for origin/destination (punto_partida / punto_llegada).
+ * Rows for the trip detail route timeline: origin, anonymous route points,
+ * intermediate stops, and destination. `point` is only set for origin and
+ * destination. Anonymous points use `kind: 'via'` and a route-order `viaNumber`.
  */
 export function getTripRouteStopRows(trip) {
     const fromPoint = (trip && trip.punto_partida) || '';
@@ -168,23 +169,46 @@ export function getTripRouteStopRows(trip) {
         const pts = trip.points;
         const rows = [];
 
+        const viasAfter = new Map();
+        normalizeRouteVias(trip.route_vias, pts.length).forEach((via) => {
+            const bucket = viasAfter.get(via.after_point_index) || [];
+            bucket.push(via);
+            viasAfter.set(via.after_point_index, bucket);
+        });
+        let viaNumber = 0;
+        const pushViasAfter = (namedIndex) => {
+            (viasAfter.get(namedIndex) || []).forEach(() => {
+                viaNumber += 1;
+                rows.push({
+                    city: '',
+                    region: '',
+                    point: '',
+                    kind: 'via',
+                    viaNumber
+                });
+            });
+        };
+
         rows.push({
             city: getLocationName(pts[0]),
             region: getStateName(pts[0]),
             point: fromPoint,
             kind: 'origin'
         });
+        pushViasAfter(0);
 
-        const intermediateRows = getIntermediatePoints(pts)
-            .map((point) => ({
-                city: getLocationName(point),
-                region: getStateName(point),
-                point: '',
-                kind: 'stop'
-            }))
-            .filter((row) => row.city);
-
-        rows.push(...intermediateRows);
+        getIntermediatePoints(pts).forEach((point, offset) => {
+            const city = getLocationName(point);
+            if (city) {
+                rows.push({
+                    city,
+                    region: getStateName(point),
+                    point: '',
+                    kind: 'stop'
+                });
+            }
+            pushViasAfter(offset + 1);
+        });
 
         const last = pts[pts.length - 1];
         rows.push({
