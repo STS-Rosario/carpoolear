@@ -126,8 +126,8 @@
                                 id="input-phone"
                                 maxlength="20"
                                 type="tel"
-                                @keydown="isNumber"
-                                v-on:paste="isNumber"
+                                @keydown="onPhoneKeydown"
+                                v-on:paste="onPhonePaste"
                                 v-model="newInfo.mobile_phone"
                                 :placeholder="$t('numeroDeTelefonoAlMenos7Numeros')"
                                 :error="phoneError.state ? phoneError.message : ''"
@@ -420,7 +420,7 @@ import { useAuthStore } from '../../stores/auth';
 import { useAdminStore } from '../../stores/admin';
 import { useProfileStore } from '../../stores/profile';
 import { Thread } from '../../classes/Threads.js';
-import { inputIsNumber } from '../../services/utility';
+import { applyDigitsOnlyPasteToModel, inputIsNumber } from '../../services/utility';
 import {
     DOCUMENT_TYPE_DNI,
     DOCUMENT_TYPE_PASSPORT,
@@ -673,8 +673,13 @@ export default {
                 );
             }
         },
-        isNumber(value) {
-            inputIsNumber(value);
+        onPhoneKeydown(event) {
+            inputIsNumber(event);
+        },
+        onPhonePaste(event) {
+            applyDigitsOnlyPasteToModel(event, (value) => {
+                this.newInfo.mobile_phone = value;
+            });
         },
 
         onDniModelUpdate(value) {

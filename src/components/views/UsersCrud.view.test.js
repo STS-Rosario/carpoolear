@@ -27,11 +27,12 @@ describe('UsersCrud admin edit view', () => {
 
     it('keeps phone number keydown and paste guards on AppInput', () => {
         expect(source).toMatch(
-            /<AppInput[\s\S]*?id="input-phone"[\s\S]*?@keydown="isNumber"/
+            /<AppInput[\s\S]*?id="input-phone"[\s\S]*?@keydown="onPhoneKeydown"/
         );
         expect(source).toMatch(
-            /<AppInput[\s\S]*?id="input-phone"[\s\S]*?v-on:paste="isNumber"/
+            /<AppInput[\s\S]*?id="input-phone"[\s\S]*?v-on:paste="onPhonePaste"/
         );
+        expect(source).toContain('applyDigitsOnlyPasteToModel');
     });
 
     it('gates destructive account controls behind admin permissions', () => {

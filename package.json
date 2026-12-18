@@ -10,6 +10,9 @@
   },
   "scripts": {
     "dev": "node movilizame serve",
+    "dev:stack": "node scripts/dev-stack.js",
+    "dev:stack:docker": "node scripts/dev-stack-docker.js",
+    "dev:check": "node scripts/dev-check.js",
     "prod": "node movilizame serve --prod",
     "build": "node movilizame build --prod",
     "build:ios": "node movilizame prepare --prod --platform=ios",

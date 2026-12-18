@@ -26,11 +26,13 @@ nvm use 22
 # install dependencies
 npm install
 
-# change the backend URL if needed
-change API_URL in config/dev.env.js
+# Local front + API (artisan on :8000, Vite proxies /api)
+npm run dev:stack
 
-# serve with hot reload at localhost:8080
+# Front only (API must already be running)
 npm run dev
+
+# See ../interno/arranque-local.md for URLs, Docker stack, and Herd overrides
 
 # serve with hot reload and with prod.env
 npm run prod

@@ -116,10 +116,18 @@ export default defineConfig(({ mode }) => {
         ? (env.VITE_HISTORY_MODE || env.HISTORY_MODE || 'history')
         : (env.VITE_MOBILE_HISTORY_MODE || 'hash');
     // Must read VITE_API_URL — .env files use that name; env.API_URL was always undefined.
+    const apiProxyTarget = (
+        env.VITE_API_PROXY_TARGET !== undefined && env.VITE_API_PROXY_TARGET !== null
+            ? String(env.VITE_API_PROXY_TARGET).trim()
+            : ''
+    ) || (
+        env.API_URL !== undefined && env.API_URL !== null ? String(env.API_URL).trim() : ''
+    ) || 'http://127.0.0.1:8000';
+
     let apiUrl =
         env.VITE_API_URL !== undefined && env.VITE_API_URL !== null
-            ? String(env.VITE_API_URL)
-            : env.API_URL || 'http://carpoolear_backend.test';
+            ? String(env.VITE_API_URL).trim()
+            : env.API_URL || 'http://localhost:8080';
 
     // Capacitor + server.hostname: the WebView is served as https://<hostname>. Requests to the
     // same host hit the local asset server (HTML for unknown paths). Use VITE_API_URL_NATIVE for
@@ -220,7 +228,7 @@ export default defineConfig(({ mode }) => {
             strictPort: false,
             proxy: {
                 '/api': {
-                    target: 'http://carpoolear_backend.test',
+                    target: apiProxyTarget,
                     changeOrigin: true,
                     configure: (proxy) => {
                         proxy.on('proxyRes', (proxyRes) => {
