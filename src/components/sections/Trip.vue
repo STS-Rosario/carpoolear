@@ -110,7 +110,13 @@
                                     type="button"
                                     :aria-label="$t('aumentarCantidadAsientos')"
                                     v-on:click.stop="changeSeatsNumber(1)"
-                                    :disabled="sending || seats_available > 3"
+                                    :disabled="
+                                        sending ||
+                                        !canIncreaseFreeSeats(
+                                            trip.total_seats,
+                                            tripSeatCapacityMax
+                                        )
+                                    "
                                     class="btn btn-default"
                                 >
                                     +
@@ -157,7 +163,11 @@ import { shouldShowDriverSeatRequestLimitWarning } from '../../utils/tripSeatReq
 import { getTripCardLocationLabels } from '../../utils/tripCardLocationLabels.js';
 import { formatTripCardDate, formatTripCardTime } from '../../utils/tripCardDisplay.js';
 import { normalizeTripsCount } from '../../utils/profileMemberStats.js';
-import { canDecreaseFreeSeats } from '../../utils/tripFreeSeats.js';
+import {
+    canDecreaseFreeSeats,
+    canIncreaseFreeSeats,
+    tripMaxTotalSeats
+} from '../../utils/tripFreeSeats.js';
 
 export default {
     name: 'trip',
@@ -195,6 +205,8 @@ export default {
 
     methods: {
         canDecreaseFreeSeats,
+        canIncreaseFreeSeats,
+        tripMaxTotalSeats,
         ...mapActions(useTripsStore, {
             changeSeats: 'changeSeats',
             remove: 'remove'
@@ -346,6 +358,7 @@ export default {
         return {
             sending: false,
             seats_available: 0,
+            seatCapacityMax: 0,
             showTrip: false
         };
     },
@@ -451,6 +464,12 @@ export default {
         },
         showGroupChatButton() {
             return Boolean(this.trip && this.trip.group_chat_conversation_id);
+        },
+        tripSeatCapacityMax() {
+            if (this.trip?.max_total_seats != null) {
+                return Number(this.trip.max_total_seats);
+            }
+            return this.seatCapacityMax;
         }
     },
     components: {
@@ -461,6 +480,14 @@ export default {
     },
     mounted() {
         this.seats_available = this.trip.seats_available;
+        this.seatCapacityMax = tripMaxTotalSeats(this.trip);
+    },
+    watch: {
+        'trip.max_total_seats'(value) {
+            if (value != null) {
+                this.seatCapacityMax = Number(value);
+            }
+        }
     }
 };
 </script>

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
     canDecreaseFreeSeats,
-    canIncreaseFreeSeats
+    canIncreaseFreeSeats,
+    tripMaxTotalSeats
 } from './tripFreeSeats.js';
 
 describe('canDecreaseFreeSeats', () => {
@@ -18,6 +19,18 @@ describe('canDecreaseFreeSeats', () => {
     it('allows decreasing when several free seats remain', () => {
         expect(canDecreaseFreeSeats(2)).toBe(true);
         expect(canDecreaseFreeSeats(4)).toBe(true);
+    });
+});
+
+describe('tripMaxTotalSeats', () => {
+    it('prefers max_total_seats when present on the trip', () => {
+        expect(
+            tripMaxTotalSeats({ total_seats: 2, max_total_seats: 4 })
+        ).toBe(4);
+    });
+
+    it('falls back to total_seats when max_total_seats is missing', () => {
+        expect(tripMaxTotalSeats({ total_seats: 3 })).toBe(3);
     });
 });
 
