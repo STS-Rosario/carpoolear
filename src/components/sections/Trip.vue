@@ -297,6 +297,11 @@ export default {
                                         'masDeCuatroAsientos'
                                     );
                                     break;
+                                case 'trip_seats_exceeds_max':
+                                    errorMessage = this.$t(
+                                        'masDeCuatroAsientos'
+                                    );
+                                    break;
                                 case 'trip_invalid_seats':
                                     errorMessage = this.$t(
                                         'noPuedesDisminuirAsientos'
