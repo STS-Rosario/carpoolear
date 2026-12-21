@@ -36,6 +36,24 @@ describe('getMyAccountMobileSections', () => {
         expect(source).toMatch(/id:\s*'notifications'[\s\S]*?hidden:\s*true/);
     });
 
+    it('adds Club Carpoolear after identity validation when platform donations are enabled', () => {
+        const config = {
+            identity_validation_enabled: true,
+            identity_validation_mercado_pago_enabled: true,
+            platform_donations_api_enabled: true
+        };
+        const ids = getMyAccountMobileSections(config, 'arg')[0].items.map(
+            (i) => i.id
+        );
+        expect(ids).toEqual([
+            'edit-profile',
+            'friends',
+            'cars',
+            'identity-validation',
+            'club-carpoolear'
+        ]);
+    });
+
     it('adds identity validation to perfil only when enabled', () => {
         const without = getMyAccountMobileSections({}, 'arg')[0].items;
         expect(without.map((i) => i.id)).not.toContain('identity-validation');

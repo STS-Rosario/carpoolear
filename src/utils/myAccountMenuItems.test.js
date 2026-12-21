@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+    clubCarpoolearSettingsAvailable,
     getMyAccountMenuItems,
     identityValidationAvailable,
     isMyAccountMenuItemActive
@@ -25,6 +26,24 @@ describe('myAccountMenuItems', () => {
         expect(getMyAccountMenuItems(config).map((item) => item.id)).toContain(
             'identity-validation'
         );
+    });
+
+    it('includes Club Carpoolear settings after identity verification when donations API is enabled', () => {
+        const config = {
+            identity_validation_enabled: true,
+            identity_validation_mercado_pago_enabled: true,
+            platform_donations_api_enabled: true
+        };
+        expect(clubCarpoolearSettingsAvailable(config)).toBe(true);
+        const ids = getMyAccountMenuItems(config).map((item) => item.id);
+        const identityIndex = ids.indexOf('identity-validation');
+        const clubIndex = ids.indexOf('club-carpoolear');
+        expect(clubIndex).toBeGreaterThan(identityIndex);
+        const clubItem = getMyAccountMenuItems(config).find(
+            (item) => item.id === 'club-carpoolear'
+        );
+        expect(clubItem.route).toEqual({ name: 'club_carpoolear_settings' });
+        expect(clubItem.badgeIcon).toBe('club-carpoolear');
     });
 
     it('marks friends search under the friends menu item', () => {
