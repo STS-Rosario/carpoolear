@@ -45,7 +45,7 @@ export default {
 <style scoped>
 .pending-ratings-banner {
     width: auto;
-    margin-top: 1rem;
+    margin-top: 0.75rem;
     margin-right: 1rem;
     margin-bottom: 0.75rem;
     margin-left: 1rem;
