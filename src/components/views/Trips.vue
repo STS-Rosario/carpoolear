@@ -766,10 +766,26 @@ export default {
         nextPage() {
             this.search({ next: true });
         },
-        onTripClick() {
+        onTripClick(payload = {}) {
             let scrolloffset = window.scrollY;
             this.setScrollOffset(scrolloffset);
-            this.updateTripsQuery(this.searchParams.data, scrolloffset);
+            if (payload.syncRouteQuery !== false) {
+                this.updateTripsQuery(this.searchParams.data, scrolloffset);
+            }
+        },
+        resolvePendingScrollRestore() {
+            const query = this.getRouteQuery();
+            if (query.scroll !== undefined && query.scroll !== null && query.scroll !== '') {
+                const fromQuery = Number.parseInt(query.scroll, 10);
+                if (!Number.isNaN(fromQuery)) {
+                    return fromQuery;
+                }
+            }
+            const fromStore = Number(this.scrollPosition);
+            if (!Number.isNaN(fromStore) && fromStore > 0) {
+                return fromStore;
+            }
+            return null;
         },
         hasRouteSearchParams() {
             const query = this.getRouteQuery();
@@ -1096,10 +1112,7 @@ export default {
             }
             this.search(queryParams);
         }
-        this.pendingScrollRestore = Number.parseInt(this.getRouteQuery().scroll, 10);
-        if (Number.isNaN(this.pendingScrollRestore)) {
-            this.pendingScrollRestore = null;
-        }
+        this.pendingScrollRestore = this.resolvePendingScrollRestore();
 
         if (this.user && this.notificationsEnabledForPlatform) {
             this.checkNotificationPermission();
