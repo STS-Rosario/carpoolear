@@ -59,6 +59,12 @@ describe('Trip clickModal', () => {
         expect(source).toMatch(/tripDetailRoute/);
     });
 
+    it('persists trips list scroll before router-link navigation to trip detail', () => {
+        expect(source).toMatch(
+            /onShellDetailClick[\s\S]*?if \(this\.tripDetailRoute\) \{[\s\S]*?bus\.emit\('trip-click'\)/
+        );
+    });
+
     it('stops click propagation on trip display so dismiss does not reopen', () => {
         expect(source).toMatch(
             /<tripDisplay[\s\S]*@click\.stop/
