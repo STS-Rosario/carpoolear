@@ -16,10 +16,9 @@ describe('DonationApi cancelSubscription', () => {
     });
 
     it('deletes the authenticated user monthly subscription', async () => {
-        const { default: DonationApi } = await import('./Donation.js');
-        const api = new DonationApi();
-        const spy = vi.spyOn(api, 'delete');
-        await api.cancelSubscription();
+        const donationApi = (await import('./Donation.js')).default;
+        const spy = vi.spyOn(donationApi, 'delete');
+        await donationApi.cancelSubscription();
         expect(spy).toHaveBeenCalledWith(
             '/api/users/me/donations/subscription',
             {}

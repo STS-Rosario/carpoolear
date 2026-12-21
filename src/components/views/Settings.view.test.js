@@ -48,6 +48,12 @@ describe('Settings navigation', () => {
         );
     });
 
+    it('does not render a layout page title for Club Carpoolear so the in-card heading is used', () => {
+        expect(viewSource).not.toMatch(
+            /club_carpoolear_settings['"]?\s*\)\s*return\s*['"]clubCarpoolearSettingsTitle['"]/
+        );
+    });
+
     it('does not render a layout page title for Cambiar contraseña so the in-card heading is used', () => {
         expect(viewSource).not.toMatch(
             /profile_password['"]?\s*\)\s*return\s*['"]cambiarPassword['"]/

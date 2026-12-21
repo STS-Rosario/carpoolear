@@ -16,8 +16,10 @@ function routeBlock(routeName) {
 
 describe('club_carpoolear_settings route', () => {
     it('registers /setting/club-carpoolear under account settings', () => {
+        expect(routesSource).toMatch(
+            /path:\s*'club-carpoolear'[\s\S]*?name:\s*'club_carpoolear_settings'/
+        );
         const block = routeBlock('club_carpoolear_settings');
-        expect(block).toContain("path: 'club-carpoolear'");
         expect(block).toContain('ClubCarpoolearSettings');
         expect(block).toContain("titleKey: 'clubCarpoolearSettingsTitle'");
     });

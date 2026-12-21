@@ -92,6 +92,8 @@ const FriendsSetting = () => import('../components/sections/FriendsSetting.vue')
 const FriendsRequest = () => import('../components/sections/FriendsRequest.vue');
 const IdentityValidation = () => import('../components/sections/IdentityValidation.vue');
 const ManualIdentityValidation = () => import('../components/sections/ManualIdentityValidation.vue');
+const ClubCarpoolearSettings = () =>
+    import('../components/sections/ClubCarpoolearSettings.vue');
 const Debug = () => import('../components/sections/Debug.vue');
 
 export default [
@@ -675,6 +677,25 @@ export default [
                         header: {
                             titleKey: 'validacionManual',
                             buttons: ['back']
+                        }
+                    }
+                }
+            },
+            {
+                path: 'club-carpoolear',
+                name: 'club_carpoolear_settings',
+                component: ClubCarpoolearSettings,
+                beforeEnter: profileComplete,
+                meta: {
+                    tab: 'club_carpoolear',
+                    actionbar: {
+                        footer: {
+                            show: true,
+                            active_id: 'profile'
+                        },
+                        header: {
+                            titleKey: 'clubCarpoolearSettingsTitle',
+                            buttons: ['menu']
                         }
                     }
                 }
