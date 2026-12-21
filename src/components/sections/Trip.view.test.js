@@ -60,8 +60,15 @@ describe('Trip clickModal', () => {
     });
 
     it('persists trips list scroll before router-link navigation to trip detail', () => {
+        expect(source).toContain('persistTripsListScrollBeforeDetail');
         expect(source).toMatch(
-            /onShellDetailClick[\s\S]*?if \(this\.tripDetailRoute\) \{[\s\S]*?bus\.emit\('trip-click'\)/
+            /persistTripsListScrollBeforeDetail\(\)\s*\{[\s\S]*bus\.emit\('trip-click'\)/
+        );
+        expect(source).toMatch(
+            /onShellDetailClick[\s\S]*?if \(this\.tripDetailRoute\) \{[\s\S]*?persistTripsListScrollBeforeDetail\(\)/
+        );
+        expect(source).toMatch(
+            /goToDetail[\s\S]*?persistTripsListScrollBeforeDetail\(\)/
         );
     });
 

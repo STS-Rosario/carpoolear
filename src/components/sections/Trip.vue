@@ -214,6 +214,9 @@ export default {
         ...mapActions(useConversationsStore, {
             openTripGroupChat: 'openTripGroupChat'
         }),
+        persistTripsListScrollBeforeDetail() {
+            bus.emit('trip-click');
+        },
         goToDetail: function (goToEdit) {
             if (goToEdit) {
                 this.$router.push({
@@ -221,7 +224,7 @@ export default {
                     params: { id: this.trip.id }
                 });
             } else {
-                bus.emit('trip-click');
+                this.persistTripsListScrollBeforeDetail();
                 this.$router.push({
                     name: 'detail_trip',
                     params: { id: this.trip.id }
@@ -256,7 +259,7 @@ export default {
                 return;
             }
             if (this.tripDetailRoute) {
-                bus.emit('trip-click');
+                this.persistTripsListScrollBeforeDetail();
                 // Let TripCardShell router-link navigate (incl. middle/Cmd+click, open in new tab).
                 return;
             }
