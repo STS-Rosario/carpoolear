@@ -18,19 +18,39 @@ describe('ClubCarpoolearSettings page', () => {
         expect(pageHeading).not.toContain('<img');
     });
 
-    it('shows a wide status card with the badge left of red status text', () => {
+    it('shows a status card with the badge left of red status text', () => {
         expect(viewSource).toContain('club-carpoolear-settings__status-card');
         expect(viewSource).toContain('club-carpoolear-settings__status-badge');
+        expect(viewSource).toContain('club-carpoolear-settings__status-card--member');
         expect(viewSource).toContain('isClubCarpoolearMember');
         expect(viewSource).toContain("$t('clubCarpoolearSettingsMemberStatus')");
         expect(viewSource).toContain("$t('clubCarpoolearSettingsNonMemberStatus')");
         expect(viewSource).toMatch(
-            /\.club-carpoolear-settings__status-card[\s\S]*display:\s*flex/
+            /\.club-carpoolear-settings__status-card--member[\s\S]*align-items:\s*center/
         );
         expect(viewSource).toMatch(
             /\.club-carpoolear-settings__status-text[\s\S]*color:\s*#ce0f2c/
         );
         expect(viewSource).not.toContain('badge--greyscale');
+    });
+
+    it('thanks members and lists welcome-page benefits including Un litro waiver', () => {
+        expect(viewSource).toContain('club-carpoolear-settings__member-body');
+        expect(viewSource).toContain("$t('clubCarpoolearSettingsMemberThanks')");
+        expect(viewSource).toContain("$t('donationAfterRatingMonthlyBenefitsIntro')");
+        expect(viewSource).toContain(
+            "$t('clubCarpoolearSettingsMemberBenefitUnLitro')"
+        );
+    });
+
+    it('places cancel after Ver más información and centers it', () => {
+        expect(viewSource).toContain('club-carpoolear-settings__cancel-wrap');
+        expect(viewSource).toMatch(
+            /club-carpoolear-settings__more-info-wrap[\s\S]*club-carpoolear-settings__cancel-wrap/
+        );
+        expect(viewSource).toMatch(
+            /\.club-carpoolear-settings__cancel-wrap[\s\S]*text-align:\s*center/
+        );
     });
 
     it('lets non-members pick an amount and join monthly', () => {

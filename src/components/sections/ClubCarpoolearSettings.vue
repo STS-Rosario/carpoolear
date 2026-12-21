@@ -5,7 +5,13 @@
                 {{ $t('clubCarpoolearSettingsTitle') }}
             </h1>
 
-            <div class="club-carpoolear-settings__status-card">
+            <div
+                class="club-carpoolear-settings__status-card"
+                :class="{
+                    'club-carpoolear-settings__status-card--member':
+                        isClubCarpoolearMember
+                }"
+            >
                 <img
                     :src="clubCarpoolearBadgeUrl()"
                     alt=""
@@ -66,15 +72,30 @@
                 </div>
             </template>
 
-            <template v-else>
-                <AppButton
-                    class="club-carpoolear-settings__cancel"
-                    variant="secondary"
-                    @click="showCancelModal = true"
-                >
-                    {{ $t('clubCarpoolearSettingsCancelCta') }}
-                </AppButton>
-            </template>
+            <section v-else class="club-carpoolear-settings__member-body">
+                <p class="club-carpoolear-settings__member-thanks">
+                    {{ $t('clubCarpoolearSettingsMemberThanks') }}
+                </p>
+                <p
+                    class="club-carpoolear-settings__member-benefits-intro"
+                    v-html="$t('donationAfterRatingMonthlyBenefitsIntro')"
+                ></p>
+                <ul class="club-carpoolear-settings__benefits">
+                    <li class="club-carpoolear-settings__benefits-item">
+                        {{
+                            $t('clubCarpoolearSettingsMemberBenefitUnLitro')
+                        }}
+                    </li>
+                    <li
+                        v-for="benefitKey in benefitKeys"
+                        :key="benefitKey"
+                        class="club-carpoolear-settings__benefits-item"
+                    >
+                        <strong>{{ $t(`${benefitKey}Title`) }}</strong>
+                        {{ $t(`${benefitKey}Text`) }}
+                    </li>
+                </ul>
+            </section>
 
             <div class="club-carpoolear-settings__more-info-wrap">
                 <router-link
@@ -83,6 +104,19 @@
                 >
                     {{ $t('clubCarpoolearSettingsMoreInfo') }}
                 </router-link>
+            </div>
+
+            <div
+                v-if="isClubCarpoolearMember"
+                class="club-carpoolear-settings__cancel-wrap"
+            >
+                <AppButton
+                    class="club-carpoolear-settings__cancel"
+                    variant="secondary"
+                    @click="showCancelModal = true"
+                >
+                    {{ $t('clubCarpoolearSettingsCancelCta') }}
+                </AppButton>
             </div>
 
             <modal
@@ -260,6 +294,13 @@ export default {
     border: 2px solid #ce0f2c;
     background-color: #fef5f6;
 }
+.club-carpoolear-settings__status-card--member {
+    width: auto;
+    max-width: 32rem;
+    margin-left: auto;
+    margin-right: auto;
+    align-items: center;
+}
 .club-carpoolear-settings__status-badge {
     flex: 0 0 auto;
     width: 2.75rem;
@@ -322,14 +363,36 @@ export default {
     font-weight: 400;
     opacity: 0.95;
 }
-.club-carpoolear-settings__join,
-.club-carpoolear-settings__cancel {
+.club-carpoolear-settings__member-body {
+    margin-bottom: 1rem;
+}
+.club-carpoolear-settings__member-thanks {
+    margin: 0 0 1rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--ds-text-primary);
+}
+.club-carpoolear-settings__member-benefits-intro {
+    margin: 0 0 0.75rem;
+    color: var(--ds-text-primary);
+    font-size: 1.05rem;
+    line-height: 1.45;
+}
+.club-carpoolear-settings__join {
     margin-top: 0.75rem;
     margin-bottom: 0.75rem;
 }
 .club-carpoolear-settings__more-info-wrap {
     margin-top: 1.25rem;
     text-align: center;
+}
+.club-carpoolear-settings__cancel-wrap {
+    margin-top: 1.25rem;
+    text-align: center;
+}
+.club-carpoolear-settings__cancel {
+    margin: 0 auto;
 }
 .club-carpoolear-settings__more-info {
     display: inline-block;

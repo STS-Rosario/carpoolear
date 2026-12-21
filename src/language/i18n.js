@@ -1539,6 +1539,10 @@ const messages = {
         clubCarpoolearSettingsTitle: 'Club Carpoolear',
         clubCarpoolearSettingsMemberStatus:
             'Sos miembro del Club Carpoolear.',
+        clubCarpoolearSettingsMemberThanks:
+            '¡Gracias por tu aporte mensual! Gracias a vos podemos mantener y seguir mejorando Carpoolear.',
+        clubCarpoolearSettingsMemberBenefitUnLitro:
+            'No pagás Un litro para Carpoolear en tus viajes.',
         clubCarpoolearSettingsNonMemberStatus:
             'Todavía no formás parte del Club Carpoolear.',
         clubCarpoolearSettingsJoinCta: 'Sumarme al Club Carpoolear',
@@ -2936,6 +2940,10 @@ const messages = {
         clubCarpoolearSettingsTitle: 'Club Carpoolear',
         clubCarpoolearSettingsMemberStatus:
             'Sos miembro del Club Carpoolear.',
+        clubCarpoolearSettingsMemberThanks:
+            '¡Gracias por tu aporte mensual! Gracias a vos podemos mantener y seguir mejorando Carpoolear.',
+        clubCarpoolearSettingsMemberBenefitUnLitro:
+            'No pagás Un litro para Carpoolear en tus viajes.',
         clubCarpoolearSettingsNonMemberStatus:
             'Todavía no formás parte del Club Carpoolear.',
         clubCarpoolearSettingsJoinCta: 'Sumarme al Club Carpoolear',
@@ -5955,6 +5963,10 @@ const messages = {
         clubCarpoolearSettingsNav: 'Carpoolear Club',
         clubCarpoolearSettingsTitle: 'Carpoolear Club',
         clubCarpoolearSettingsMemberStatus: 'You are a Carpoolear Club member.',
+        clubCarpoolearSettingsMemberThanks:
+            'Thank you for your monthly contribution! Thanks to you we can maintain and keep improving Carpoolear.',
+        clubCarpoolearSettingsMemberBenefitUnLitro:
+            'You do not pay Un litro para Carpoolear on your trips.',
         clubCarpoolearSettingsNonMemberStatus:
             'You are not a Carpoolear Club member yet.',
         clubCarpoolearSettingsJoinCta: 'Join the Carpoolear Club',
