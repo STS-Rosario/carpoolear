@@ -1,10 +1,14 @@
 <template>
     <div v-if="trip">
-        <Modal :clickOutside="clickOutside" :name="'tripModel_' + trip.id">
+        <Modal
+            :clickOutside="clickOutside"
+            :name="'tripModel_' + trip.id"
+            size="large"
+        >
             <template #header><div class="trip-display-title">
                 {{ $t('detallesDelViaje') }}
             </div></template>
-            <template #body><div>
+            <template #body><div class="trip-display-body">
                 <div class="row">
                     <div class="row">
                         <div class="col-md-24">
@@ -289,5 +293,29 @@ export default {
 
 .trip-display-profile-link--block {
     display: block;
+}
+
+.trip-display-body {
+    min-width: min(60rem, calc(100vw - 4rem));
+}
+
+.trip-display-body :deep(.row) {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.trip-display-body :deep([class*='col-']) {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+}
+
+.trip-display-body :deep(h4),
+.trip-display-body :deep(h5) {
+    margin-top: 0.75rem;
+    margin-bottom: 0.35rem;
+}
+
+.trip-display-body :deep(.col-md-6) {
+    min-width: 10rem;
 }
 </style>
