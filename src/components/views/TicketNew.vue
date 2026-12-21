@@ -176,6 +176,12 @@ export default {
                 this.form.type = category;
             }
         },
+        setSubjectFromUrl() {
+            const subject = this.$route.query.subject;
+            if (subject) {
+                this.form.subject = String(subject);
+            }
+        },
         onCreateEditorLoad() {
             if (!this.prefillMessage) {
                 return;
@@ -193,11 +199,15 @@ export default {
     },
     mounted() {
         this.setTypeFromUrl();
+        this.setSubjectFromUrl();
         this.mountCreateEditor();
     },
     watch: {
         '$route.query.category': function () {
             this.setTypeFromUrl();
+        },
+        '$route.query.subject': function () {
+            this.setSubjectFromUrl();
         }
     },
     components: {

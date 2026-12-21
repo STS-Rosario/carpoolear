@@ -75,11 +75,25 @@ describe('ClubCarpoolearSettings page', () => {
     });
 
     it('confirms cancellation and calls the subscription cancel API', () => {
+        expect(viewSource).toContain('fetchClubCarpoolearSubscriptionCancelEligibility');
+        expect(viewSource).toContain('onCancelCtaClick');
+        expect(viewSource).toContain('club-carpoolear-cancel-support-modal');
+        expect(viewSource).toContain('buildClubCarpoolearCancelSupportTicketRoute');
+        expect(viewSource).toContain(
+            "$t('clubCarpoolearSettingsCancelSupportModalBody')"
+        );
         expect(viewSource).toContain('club-carpoolear-cancel-modal');
         expect(viewSource).toContain("$t('clubCarpoolearSettingsCancelCta')");
         expect(viewSource).toContain('$t(\'clubCarpoolearSettingsCancelBenefitUnLitro\')');
         expect(viewSource).toContain('cancelClubCarpoolearSubscription');
+        expect(viewSource).toContain('club-carpoolear-settings__cancel-appeal');
+        expect(viewSource).toContain(
+            "$t('clubCarpoolearSettingsCancelModalAppeal')"
+        );
         expect(viewSource).toContain('club-carpoolear-settings__cancel-intro');
+        expect(viewSource).toMatch(
+            /club-carpoolear-settings__cancel-appeal[\s\S]*club-carpoolear-settings__cancel-intro/
+        );
         expect(viewSource).toContain('club-carpoolear-settings__cancel-modal-footer');
         expect(viewSource).toContain('club-carpoolear-settings__cancel-benefits');
         expect(viewSource).toMatch(

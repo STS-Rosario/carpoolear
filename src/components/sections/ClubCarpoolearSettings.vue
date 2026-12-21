@@ -113,11 +113,51 @@
                 <AppButton
                     class="club-carpoolear-settings__cancel"
                     variant="secondary"
-                    @click="showCancelModal = true"
+                    :loading="checkingCancelEligibility"
+                    :disabled="checkingCancelEligibility"
+                    @click="onCancelCtaClick"
                 >
                     {{ $t('clubCarpoolearSettingsCancelCta') }}
                 </AppButton>
             </div>
+
+            <modal
+                v-if="showCancelSupportModal"
+                name="club-carpoolear-cancel-support-modal"
+                @close="showCancelSupportModal = false"
+            >
+                <template #header>
+                    <h3>
+                        {{ $t('clubCarpoolearSettingsCancelSupportModalTitle') }}
+                    </h3>
+                </template>
+                <template #body>
+                    <p class="club-carpoolear-settings__cancel-support-body">
+                        {{
+                            $t('clubCarpoolearSettingsCancelSupportModalBody')
+                        }}
+                    </p>
+                </template>
+                <template #footer>
+                    <div class="club-carpoolear-settings__cancel-modal-footer">
+                        <AppButton
+                            variant="primary"
+                            :to="cancelSupportTicketRoute"
+                            @click="showCancelSupportModal = false"
+                        >
+                            {{
+                                $t('clubCarpoolearSettingsCancelSupportTicketCta')
+                            }}
+                        </AppButton>
+                        <AppButton
+                            variant="secondary"
+                            @click="showCancelSupportModal = false"
+                        >
+                            {{ $t('cancelar') }}
+                        </AppButton>
+                    </div>
+                </template>
+            </modal>
 
             <modal
                 v-if="showCancelModal"
@@ -128,6 +168,9 @@
                     <h3>{{ $t('clubCarpoolearSettingsCancelModalTitle') }}</h3>
                 </template>
                 <template #body>
+                    <p class="club-carpoolear-settings__cancel-appeal">
+                        {{ $t('clubCarpoolearSettingsCancelModalAppeal') }}
+                    </p>
                     <p class="club-carpoolear-settings__cancel-intro">
                         {{ $t('clubCarpoolearSettingsCancelModalIntro') }}
                     </p>
@@ -187,7 +230,11 @@ import modal from '../Modal';
 import { isActiveClubCarpoolearMember } from '../../utils/clubCarpoolearMember.js';
 import { clubCarpoolearBadgeUrl } from '../../utils/clubCarpoolearBadgeUrl.js';
 import { startDonationCheckout } from '../../utils/donationCheckout.js';
-import { cancelClubCarpoolearSubscription } from '../../utils/clubCarpoolearSubscription.js';
+import {
+    cancelClubCarpoolearSubscription,
+    fetchClubCarpoolearSubscriptionCancelEligibility
+} from '../../utils/clubCarpoolearSubscription.js';
+import { buildClubCarpoolearCancelSupportTicketRoute } from '../../utils/clubCarpoolearCancelSupportTicket.js';
 import { DONATION_AFTER_RATING_BENEFIT_KEYS } from '../../utils/donationAfterRatingBenefits.js';
 import { openExternalUrl } from '../../utils/externalLink.js';
 import dialogs from '../../services/dialogs.js';
@@ -204,10 +251,17 @@ export default {
             donateValue: 0,
             joining: false,
             cancelling: false,
-            showCancelModal: false
+            checkingCancelEligibility: false,
+            showCancelModal: false,
+            showCancelSupportModal: false
         };
     },
     computed: {
+        cancelSupportTicketRoute() {
+            return buildClubCarpoolearCancelSupportTicketRoute((key) =>
+                this.$t(key)
+            );
+        },
         ...mapState(useAuthStore, {
             user: 'user',
             appConfig: 'appConfig'
@@ -221,6 +275,26 @@ export default {
     },
     methods: {
         clubCarpoolearBadgeUrl,
+        async onCancelCtaClick() {
+            this.checkingCancelEligibility = true;
+            try {
+                const { canCancelInApp } =
+                    await fetchClubCarpoolearSubscriptionCancelEligibility();
+                if (canCancelInApp) {
+                    this.showCancelModal = true;
+                    return;
+                }
+                this.showCancelSupportModal = true;
+            } catch (error) {
+                console.error('Club Carpoolear subscription status failed:', error);
+                dialogs.message(this.$t('resultError'), {
+                    duration: 10,
+                    estado: 'error'
+                });
+            } finally {
+                this.checkingCancelEligibility = false;
+            }
+        },
         async onJoinMonthly() {
             if (!this.user) {
                 return;
@@ -404,6 +478,20 @@ export default {
     font-weight: 600;
     color: #337ab7;
     text-decoration: underline;
+}
+.club-carpoolear-settings__cancel-support-body {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--ds-text-primary, #333);
+}
+.club-carpoolear-settings__cancel-appeal {
+    margin: 0 0 1rem;
+    font-size: 1.05rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--ds-text-primary, #333);
 }
 .club-carpoolear-settings__cancel-intro {
     margin: 0 0 0.85rem;

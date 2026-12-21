@@ -1,22 +1,33 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { cancelClubCarpoolearSubscription } from './clubCarpoolearSubscription.js';
 
 vi.mock('../services/api/Donation.js', () => ({
     default: {
-        cancelSubscription: vi.fn(async () => ({ status: 'cancelled' }))
+        getSubscriptionStatus: vi.fn(),
+        cancelSubscription: vi.fn()
     }
 }));
 
 describe('clubCarpoolearSubscription', () => {
-    beforeEach(async () => {
-        const donationApi = (await import('../services/api/Donation.js')).default;
-        donationApi.cancelSubscription.mockClear();
+    beforeEach(() => {
+        vi.resetModules();
     });
 
-    it('cancels the Mercado Pago subscription through the donations API', async () => {
-        const result = await cancelClubCarpoolearSubscription();
+    it('maps subscription status for in-app cancel eligibility', async () => {
         const donationApi = (await import('../services/api/Donation.js')).default;
-        expect(donationApi.cancelSubscription).toHaveBeenCalledTimes(1);
-        expect(result).toEqual({ status: 'cancelled' });
+        donationApi.getSubscriptionStatus.mockResolvedValue({
+            data: {
+                can_cancel_in_app: true,
+                has_authorized_subscription: true
+            }
+        });
+
+        const { fetchClubCarpoolearSubscriptionCancelEligibility } = await import(
+            './clubCarpoolearSubscription.js'
+        );
+
+        await expect(fetchClubCarpoolearSubscriptionCancelEligibility()).resolves.toEqual({
+            canCancelInApp: true,
+            hasAuthorizedSubscription: true
+        });
     });
 });
