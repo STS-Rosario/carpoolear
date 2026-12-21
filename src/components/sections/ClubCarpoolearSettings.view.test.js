@@ -6,41 +6,46 @@ const viewPath = path.resolve(__dirname, 'ClubCarpoolearSettings.vue');
 const viewSource = fs.readFileSync(viewPath, 'utf8');
 
 describe('ClubCarpoolearSettings page', () => {
-    it('wraps content in a card with the Club Carpoolear badge and title', () => {
+    it('wraps content in a card with a text-only page title', () => {
         expect(viewSource).toContain('club-carpoolear-settings-page__card');
-        expect(viewSource).toContain('clubCarpoolearBadgeUrl');
         expect(viewSource).toMatch(
             /club-carpoolear-settings-page__heading[\s\S]*\$t\('clubCarpoolearSettingsTitle'\)/
         );
+        const pageHeading = viewSource.match(
+            /<h1 class="club-carpoolear-settings-page__heading[^"]*">([\s\S]*?)<\/h1>/
+        )?.[1];
+        expect(pageHeading).toBeDefined();
+        expect(pageHeading).not.toContain('<img');
     });
 
-    it('shows membership status for active members', () => {
+    it('shows a centered status card with the club badge in red at the top', () => {
+        expect(viewSource).toContain('club-carpoolear-settings__status-card');
+        expect(viewSource).toContain('club-carpoolear-settings__status-badge');
         expect(viewSource).toContain('isClubCarpoolearMember');
         expect(viewSource).toContain("$t('clubCarpoolearSettingsMemberStatus')");
+        expect(viewSource).toContain("$t('clubCarpoolearSettingsNonMemberStatus')");
+        expect(viewSource).not.toContain('badge--greyscale');
     });
 
     it('lets non-members pick an amount and join monthly', () => {
         expect(viewSource).toContain('DonationAmountPicker');
-        expect(viewSource).toContain(':greyscale-icons="true"');
+        expect(viewSource).not.toContain(':greyscale-icons="true"');
         expect(viewSource).toContain("$t('donationAfterRatingJoinCommunityMonthly')");
         expect(viewSource).toContain('startDonationCheckout');
         expect(viewSource).toContain("source: 'mi_cuenta_club'");
     });
 
-    it('reuses the Aportar club benefits section for non-members', () => {
+    it('reuses Aportar benefits copy without the Sumate al headline', () => {
         expect(viewSource).toContain('DONATION_AFTER_RATING_BENEFIT_KEYS');
-        expect(viewSource).toContain("$t('donationAfterRatingJoinPrefix')");
+        expect(viewSource).not.toContain("$t('donationAfterRatingJoinPrefix')");
         expect(viewSource).toContain("$t('donationAfterRatingMonthlyBenefitsIntro')");
         expect(viewSource).toContain('club-carpoolear-settings__cta');
     });
 
-    it('renders the club badge in greyscale on the page heading', () => {
-        expect(viewSource).toContain('club-carpoolear-settings-page__badge--greyscale');
-    });
-
-    it('links Ver más información to the Aportar page', () => {
+    it('links Ver más información to Aportar centered and prominent', () => {
         expect(viewSource).toContain("$t('clubCarpoolearSettingsMoreInfo')");
         expect(viewSource).toContain("name: 'donate'");
+        expect(viewSource).toContain('club-carpoolear-settings__more-info');
     });
 
     it('confirms cancellation and calls the subscription cancel API', () => {

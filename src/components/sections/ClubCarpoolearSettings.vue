@@ -2,29 +2,26 @@
     <div class="club-carpoolear-settings-component">
         <div class="club-carpoolear-settings-page__card">
             <h1 class="club-carpoolear-settings-page__heading hidden-xs">
-                <img
-                    :src="clubCarpoolearBadgeUrl()"
-                    alt=""
-                    class="club-carpoolear-settings-page__badge club-carpoolear-settings-page__badge--greyscale"
-                />
                 {{ $t('clubCarpoolearSettingsTitle') }}
             </h1>
 
-            <p
-                class="club-carpoolear-settings__status"
-                v-if="isClubCarpoolearMember"
-            >
-                {{ $t('clubCarpoolearSettingsMemberStatus') }}
-            </p>
+            <div class="club-carpoolear-settings__status-card">
+                <img
+                    :src="clubCarpoolearBadgeUrl()"
+                    alt=""
+                    class="club-carpoolear-settings__status-badge"
+                />
+                <p class="club-carpoolear-settings__status-text">
+                    {{
+                        isClubCarpoolearMember
+                            ? $t('clubCarpoolearSettingsMemberStatus')
+                            : $t('clubCarpoolearSettingsNonMemberStatus')
+                    }}
+                </p>
+            </div>
 
             <template v-if="!isClubCarpoolearMember">
                 <section class="club-carpoolear-settings__cta">
-                    <h2 class="club-carpoolear-settings__cta-title">
-                        <span>{{ $t('donationAfterRatingJoinPrefix') }}</span>
-                        <span class="club-carpoolear-settings__cta-title-accent">
-                            {{ $t('donationAfterRatingJoinAccent') }}
-                        </span>
-                    </h2>
                     <p
                         class="club-carpoolear-settings__cta-intro"
                         v-html="$t('donationAfterRatingMonthlyBenefitsIntro')"
@@ -46,7 +43,6 @@
                         usage-note-key="donationAfterRatingMonthlyAmountIntro"
                         :usage-note-html="true"
                         :body-text-tone="true"
-                        :greyscale-icons="true"
                         radio-group-name="clubCarpoolearSettingsMonthly"
                     />
                     <AppButton
@@ -80,12 +76,14 @@
                 </AppButton>
             </template>
 
-            <router-link
-                class="club-carpoolear-settings__more-info"
-                :to="{ name: 'donate' }"
-            >
-                {{ $t('clubCarpoolearSettingsMoreInfo') }}
-            </router-link>
+            <div class="club-carpoolear-settings__more-info-wrap">
+                <router-link
+                    class="club-carpoolear-settings__more-info"
+                    :to="{ name: 'donate' }"
+                >
+                    {{ $t('clubCarpoolearSettingsMoreInfo') }}
+                </router-link>
+            </div>
 
             <modal
                 v-if="showCancelModal"
@@ -244,40 +242,38 @@ export default {
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }
 .club-carpoolear-settings-page__heading {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
     margin: 0 0 1rem;
     font-size: 1.5rem;
     font-weight: 700;
     line-height: 1.2;
     color: #333;
 }
-.club-carpoolear-settings-page__badge {
-    width: 28px;
-    height: 28px;
+.club-carpoolear-settings__status-card {
+    box-sizing: border-box;
+    max-width: 20rem;
+    margin: 0 auto 1.5rem;
+    padding: 1.1rem 1.25rem;
+    text-align: center;
+    border-radius: 12px;
+    border: 2px solid #ce0f2c;
+    background-color: #fef5f6;
+}
+.club-carpoolear-settings__status-badge {
+    display: block;
+    width: 3rem;
+    height: 3rem;
+    margin: 0 auto 0.65rem;
     object-fit: contain;
 }
-.club-carpoolear-settings-page__badge--greyscale {
-    filter: grayscale(1);
+.club-carpoolear-settings__status-text {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #333;
 }
 .club-carpoolear-settings__cta {
     margin-bottom: 1.5rem;
-    text-align: center;
-}
-.club-carpoolear-settings__cta-title {
-    margin: 0 0 1rem;
-    font-family: 'Dela Gothic One', var(--ds-font-family);
-    font-size: clamp(1.35rem, 5vw, 2rem);
-    font-weight: 400;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    color: var(--ds-text-secondary);
-    text-transform: uppercase;
-}
-.club-carpoolear-settings__cta-title-accent {
-    display: block;
-    color: var(--ds-header-donate-bg);
 }
 .club-carpoolear-settings__cta-intro {
     margin: 0 auto;
@@ -322,19 +318,21 @@ export default {
     font-weight: 400;
     opacity: 0.95;
 }
-.club-carpoolear-settings__status {
-    margin-bottom: 1rem;
-    color: #444;
-}
 .club-carpoolear-settings__join,
 .club-carpoolear-settings__cancel {
     margin-top: 0.75rem;
     margin-bottom: 0.75rem;
 }
+.club-carpoolear-settings__more-info-wrap {
+    margin-top: 1.25rem;
+    text-align: center;
+}
 .club-carpoolear-settings__more-info {
     display: inline-block;
-    margin-top: 0.25rem;
+    font-size: 1.15rem;
     font-weight: 600;
+    color: #337ab7;
+    text-decoration: underline;
 }
 .club-carpoolear-settings__cancel-benefits {
     margin: 0.75rem 0 0;

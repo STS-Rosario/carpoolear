@@ -71,7 +71,7 @@
                             v-if="item.badgeIcon"
                             :src="badgeIconUrl(item.badgeIcon)"
                             alt=""
-                            class="my-account-nav__badge-icon"
+                            class="my-account-nav__badge-icon my-account-nav__badge-icon--greyscale"
                         />
                         <i
                             v-else
@@ -299,6 +299,9 @@ export default {
     height: 18px;
     object-fit: contain;
     flex-shrink: 0;
+}
+.my-account-nav__badge-icon--greyscale {
+    filter: grayscale(1);
 }
 .my-account-nav__item > .fa:first-child {
     width: 18px;
