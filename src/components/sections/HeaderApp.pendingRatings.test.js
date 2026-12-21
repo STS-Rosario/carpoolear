@@ -22,13 +22,7 @@ describe('PendingRatingsBanner', () => {
 });
 
 describe('HeaderApp pending ratings banner', () => {
-    it('renders PendingRatingsBanner below identity validation banner', () => {
-        expect(headerSource).toContain('<PendingRatingsBanner />');
-        const identityIndex = headerSource.indexOf(
-            '<IdentityValidationCountdownBanner />'
-        );
-        const pendingIndex = headerSource.indexOf('<PendingRatingsBanner />');
-        expect(identityIndex).toBeGreaterThan(-1);
-        expect(pendingIndex).toBeGreaterThan(identityIndex);
+    it('does not render PendingRatingsBanner in the fixed header', () => {
+        expect(headerSource).not.toContain('<PendingRatingsBanner />');
     });
 });
