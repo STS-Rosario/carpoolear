@@ -1535,6 +1535,29 @@ const messages = {
             'No estás logueado, por lo que tu donación no quedará asociada a tu usuario. Te recomendamos loguearte así podemos identificarte como donante :)',
         donationAfterRatingGuestOnceContinue: 'Donar sin ingresar',
         donationAfterRatingGuestOnceLogin: 'Ingresar a Carpoolear',
+        clubCarpoolearSettingsNav: 'Club Carpoolear',
+        clubCarpoolearSettingsTitle: 'Club Carpoolear',
+        clubCarpoolearSettingsMemberStatus:
+            'Sos miembro del Club Carpoolear.',
+        clubCarpoolearSettingsNonMemberStatus:
+            'Todavía no formás parte del Club Carpoolear.',
+        clubCarpoolearSettingsJoinCta: 'Sumarme al Club Carpoolear',
+        clubCarpoolearSettingsMoreInfo: 'Ver más información',
+        clubCarpoolearSettingsCancelCta:
+            'Cancelar suscripción a Club Carpoolear',
+        clubCarpoolearSettingsCancelModalTitle:
+            '¿Cancelar tu suscripción al Club Carpoolear?',
+        clubCarpoolearSettingsCancelModalIntro:
+            'Si cancelás, vas a perder estos beneficios:',
+        clubCarpoolearSettingsCancelBenefitUnLitro:
+            'No pagar Un litro para Carpoolear en tus viajes',
+        clubCarpoolearSettingsCancelBenefitPrioritySupport:
+            'Soporte prioritario',
+        clubCarpoolearSettingsCancelBenefitPin:
+            'Pin en el perfil como miembro del Club',
+        clubCarpoolearSettingsCancelBenefitSemiannualReport:
+            'Informe semestral de las mejoras gracias a tu aporte',
+        clubCarpoolearSettingsCancelConfirm: 'Sí, cancelar suscripción',
         clubCarpoolearWelcomePageTitle: 'Club Carpoolear',
         clubCarpoolearWelcomeHeroTitlePrimary: 'Te sumaste',
         clubCarpoolearWelcomeHeroTitleAccent: 'al Club Carpoolear',
@@ -2909,6 +2932,29 @@ const messages = {
         donationAfterRatingCannotContributeLink: 'No puedo aportar',
         donationAfterRatingCannotContributeSuffix:
             ' ni siquiera difusión ahora :(',
+        clubCarpoolearSettingsNav: 'Club Carpoolear',
+        clubCarpoolearSettingsTitle: 'Club Carpoolear',
+        clubCarpoolearSettingsMemberStatus:
+            'Sos miembro del Club Carpoolear.',
+        clubCarpoolearSettingsNonMemberStatus:
+            'Todavía no formás parte del Club Carpoolear.',
+        clubCarpoolearSettingsJoinCta: 'Sumarme al Club Carpoolear',
+        clubCarpoolearSettingsMoreInfo: 'Ver más información',
+        clubCarpoolearSettingsCancelCta:
+            'Cancelar suscripción a Club Carpoolear',
+        clubCarpoolearSettingsCancelModalTitle:
+            '¿Cancelar tu suscripción al Club Carpoolear?',
+        clubCarpoolearSettingsCancelModalIntro:
+            'Si cancelás, vas a perder estos beneficios:',
+        clubCarpoolearSettingsCancelBenefitUnLitro:
+            'No pagar Un litro para Carpoolear en tus viajes',
+        clubCarpoolearSettingsCancelBenefitPrioritySupport:
+            'Soporte prioritario',
+        clubCarpoolearSettingsCancelBenefitPin:
+            'Pin en el perfil como miembro del Club',
+        clubCarpoolearSettingsCancelBenefitSemiannualReport:
+            'Informe semestral de las mejoras gracias a tu aporte',
+        clubCarpoolearSettingsCancelConfirm: 'Sí, cancelar suscripción',
         clubCarpoolearWelcomePageTitle: 'Club Carpoolear',
         clubCarpoolearWelcomeHeroTitlePrimary: 'Te sumaste',
         clubCarpoolearWelcomeHeroTitleAccent: 'al Club Carpoolear',
@@ -5906,6 +5952,26 @@ const messages = {
             "You're not logged in, so your contribution won't be linked to your account. We recommend logging in so we can identify you as a donor :)",
         donationAfterRatingGuestOnceContinue: 'Contribute without signing in',
         donationAfterRatingGuestOnceLogin: 'Sign in to Carpoolear',
+        clubCarpoolearSettingsNav: 'Carpoolear Club',
+        clubCarpoolearSettingsTitle: 'Carpoolear Club',
+        clubCarpoolearSettingsMemberStatus: 'You are a Carpoolear Club member.',
+        clubCarpoolearSettingsNonMemberStatus:
+            'You are not a Carpoolear Club member yet.',
+        clubCarpoolearSettingsJoinCta: 'Join the Carpoolear Club',
+        clubCarpoolearSettingsMoreInfo: 'Learn more',
+        clubCarpoolearSettingsCancelCta: 'Cancel Carpoolear Club subscription',
+        clubCarpoolearSettingsCancelModalTitle:
+            'Cancel your Carpoolear Club subscription?',
+        clubCarpoolearSettingsCancelModalIntro:
+            'If you cancel, you will lose these benefits:',
+        clubCarpoolearSettingsCancelBenefitUnLitro:
+            'Waived Un litro para Carpoolear trip fees',
+        clubCarpoolearSettingsCancelBenefitPrioritySupport: 'Priority support',
+        clubCarpoolearSettingsCancelBenefitPin:
+            'Club member pin on your profile',
+        clubCarpoolearSettingsCancelBenefitSemiannualReport:
+            'Semiannual report on improvements funded by your contribution',
+        clubCarpoolearSettingsCancelConfirm: 'Yes, cancel subscription',
         clubCarpoolearWelcomePageTitle: 'Carpoolear Club',
         clubCarpoolearWelcomeHeroTitlePrimary: 'You joined',
         clubCarpoolearWelcomeHeroTitleAccent: 'the Carpoolear Club',

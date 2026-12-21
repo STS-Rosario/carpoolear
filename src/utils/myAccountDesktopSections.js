@@ -1,4 +1,5 @@
 import {
+    appendClubCarpoolearNavItem,
     DELETE_ACCOUNT_QUERY,
     identityValidationAvailable
 } from './myAccountMenuItems';
@@ -10,6 +11,7 @@ const ROUTE_SECTION = {
     friends_search: 'perfil',
     identity_validation: 'perfil',
     identity_validation_manual: 'perfil',
+    club_carpoolear_settings: 'perfil',
     profile_password: 'configuracion',
     'my-account': 'perfil',
     tickets: 'ayuda',
@@ -30,6 +32,7 @@ const ROUTE_ACTIVE_ITEM_ID = {
     friends_search: 'friends',
     identity_validation: 'identity-validation',
     identity_validation_manual: 'identity-validation',
+    club_carpoolear_settings: 'club-carpoolear',
     profile_password: 'password',
     tickets: 'support',
     'ticket-new': 'support',
@@ -86,6 +89,8 @@ function buildDesktopSections(config) {
             route: { name: 'identity_validation' }
         });
     }
+
+    appendClubCarpoolearNavItem(profile, config);
 
     const configuracion = [
         {
