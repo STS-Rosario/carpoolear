@@ -116,4 +116,46 @@ describe('Trip card quick free seats stepper', () => {
         expect(wrapper.get('.trip_seats-available_value').text()).toBe('0');
         wrapper.unmount();
     });
+
+    it('disables increase at the trip seat maximum', async () => {
+        const wrapper = await mountOwnerCard({
+            total_seats: 4,
+            max_total_seats: 4,
+            seats_available: 4
+        });
+        const plus = wrapper.get(
+            'button[aria-label="Aumentar en uno la cantidad de asientos"]'
+        );
+
+        expect(plus.element.disabled).toBe(true);
+        wrapper.unmount();
+    });
+
+    it('disables increase for a smaller trip once total seats reach its maximum', async () => {
+        const wrapper = await mountOwnerCard({
+            total_seats: 2,
+            max_total_seats: 2,
+            seats_available: 2
+        });
+        const plus = wrapper.get(
+            'button[aria-label="Aumentar en uno la cantidad de asientos"]'
+        );
+
+        expect(plus.element.disabled).toBe(true);
+        wrapper.unmount();
+    });
+
+    it('keeps increase enabled below the trip maximum after lowering seats', async () => {
+        const wrapper = await mountOwnerCard({
+            total_seats: 2,
+            max_total_seats: 4,
+            seats_available: 2
+        });
+        const plus = wrapper.get(
+            'button[aria-label="Aumentar en uno la cantidad de asientos"]'
+        );
+
+        expect(plus.element.disabled).toBe(false);
+        wrapper.unmount();
+    });
 });

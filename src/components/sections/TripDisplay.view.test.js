@@ -24,3 +24,16 @@ describe('TripDisplay car details', () => {
         expect(source).toContain(':car="trip.car"');
     });
 });
+
+describe('TripDisplay admin modal layout', () => {
+    it('uses a large modal and neutralizes bootstrap row gutters so content is not clipped', () => {
+        expect(source).toMatch(/<Modal[\s\S]*?size="large"/);
+        expect(source).toContain('trip-display-body');
+        expect(source).toMatch(
+            /\.trip-display-body\s*:deep\(\.row\)\s*\{[^}]*margin-left:\s*0/
+        );
+        expect(source).toMatch(
+            /\.trip-display-body\s*:deep\(\.row\)\s*\{[^}]*margin-right:\s*0/
+        );
+    });
+});
