@@ -605,6 +605,10 @@ import { splitTripsBySearchDate } from '../../utils/tripSearchDateSplit.js';
 import { shouldShowSplitDonationPanel } from '../../utils/tripsSplitDonationBanner.js';
 import { readAllowPreferenceParamsFromQuery } from '../../utils/searchAdvancedFilters.js';
 import { clearSearchBox } from '../../utils/searchBox.js';
+import {
+    needsAnotherTripsPageForScrollRestore,
+    shouldPreserveTripsListOnRemount
+} from '../../utils/tripsListScrollRestore.js';
 import AppButton from '../ui/AppButton.vue';
 import { useActionbarsStore } from '../../stores/actionbars';
 
@@ -619,6 +623,7 @@ export default {
             resultaOfSearch: false,
             showNearbyTrips: false,
             pendingScrollRestore: null,
+            restoringScroll: false,
             showModal: false,
             showAppStorePrompt: false,
             appStorePrompt: null,
@@ -639,7 +644,9 @@ export default {
         // holds a previous narrow search, trips_auto_search watchers emit() and overwrite the
         // default trip list with a 0-result search. Reset the store before the child reads it.
         if (!this.clearSearch && !this.keepSearch && !this.hasRouteSearchParams()) {
-            this.search({ is_passenger: false });
+            if (!this.shouldPreserveTripsListFromStore()) {
+                this.search({ is_passenger: false });
+            }
         }
     },
     methods: {
@@ -647,9 +654,20 @@ export default {
         ...mapActions(useTripsStore, {
             search: 'tripsSearch',
             refreshTrips: 'refreshListAction',
-            setScrollOffset: 'setScrollOffset'
+            setScrollOffset: 'setScrollOffset',
+            setListRestorePage: 'setListRestorePage',
+            clearListScrollRestore: 'clearListScrollRestore'
             // morePagesActions: 'tripMorePage',
         }),
+        shouldPreserveTripsListFromStore() {
+            return shouldPreserveTripsListOnRemount({
+                clearSearch: this.clearSearch,
+                keepSearch: this.keepSearch,
+                hasRouteSearchParams: this.hasRouteSearchParams(),
+                tripsLength: this.trips ? this.trips.length : 0,
+                scrollOffset: this.scrollPosition
+            });
+        },
         ...mapActions(useSubscriptionsStore, {
             subscribeToSearch: 'create',
             findSubscriptions: 'index'
@@ -769,6 +787,7 @@ export default {
         onTripClick(payload = {}) {
             let scrolloffset = window.scrollY;
             this.setScrollOffset(scrolloffset);
+            this.setListRestorePage(this.searchParams.page);
             if (payload.syncRouteQuery !== false) {
                 this.updateTripsQuery(this.searchParams.data, scrolloffset);
             }
@@ -859,16 +878,63 @@ export default {
                 query: nextQuery
             });
         },
-        maybeRestoreScroll() {
+        async maybeRestoreScroll() {
             if (this.pendingScrollRestore === null || this.pendingScrollRestore === undefined) {
                 return;
             }
-            this.$nextTick(() => {
-                this.$nextTick(() => {
-                    window.scrollTo(0, this.pendingScrollRestore);
-                    this.pendingScrollRestore = null;
+            if (this.restoringScroll) {
+                return;
+            }
+            this.restoringScroll = true;
+            try {
+                await this.ensureTripsLoadedForScrollRestore();
+                const target = this.pendingScrollRestore;
+                await this.$nextTick();
+                await this.$nextTick();
+                window.scrollTo(0, target);
+                this.pendingScrollRestore = null;
+                this.clearListScrollRestore();
+            } finally {
+                this.restoringScroll = false;
+            }
+        },
+        async ensureTripsLoadedForScrollRestore() {
+            const scrollTarget = this.pendingScrollRestore;
+            if (scrollTarget === null || scrollTarget === undefined || scrollTarget <= 0) {
+                return;
+            }
+            const maxAttempts = 25;
+            let attempts = 0;
+            while (attempts < maxAttempts) {
+                const scrollHeight = Math.max(
+                    document.documentElement.scrollHeight,
+                    document.body.scrollHeight
+                );
+                const needMore = needsAnotherTripsPageForScrollRestore({
+                    scrollTarget,
+                    scrollHeight,
+                    viewportHeight: window.innerHeight,
+                    currentPage: this.searchParams.page,
+                    savedPage: this.listRestorePage,
+                    morePages: this.morePages
                 });
-            });
+                if (!needMore) {
+                    return;
+                }
+                if (this.runningSearch) {
+                    await new Promise((resolve) => setTimeout(resolve, 50));
+                    attempts += 1;
+                    continue;
+                }
+                this.runningSearch = true;
+                try {
+                    await this.search({ next: true });
+                } finally {
+                    this.runningSearch = false;
+                }
+                await this.$nextTick();
+                attempts += 1;
+            }
         },
         // TODO filter trips that not are main route
         // REVIEW wich is the best way to do it?
@@ -942,6 +1008,7 @@ export default {
             this.lookSearch = false;
             this.setMobileSearchHeader(false);
             this.alreadySubscribe = false;
+            this.clearListScrollRestore();
             this.search({ is_passenger: false });
             clearSearchBox(this.$refs.searchBox);
         },
@@ -1113,6 +1180,9 @@ export default {
             this.search(queryParams);
         }
         this.pendingScrollRestore = this.resolvePendingScrollRestore();
+        if (this.pendingScrollRestore != null && this.trips && this.trips.length) {
+            this.maybeRestoreScroll();
+        }
 
         if (this.user && this.notificationsEnabledForPlatform) {
             this.checkNotificationPermission();
@@ -1193,7 +1263,8 @@ export default {
             morePages: 'tripsMorePage',
             searchParams: 'tripsSearchParam',
             refreshList: 'refreshList',
-            scrollPosition: 'scrollOffset'
+            scrollPosition: 'scrollOffset',
+            listRestorePage: 'listRestorePage'
         }),
         ...mapState(useAuthStore, {
             user: 'user',
