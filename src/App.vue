@@ -36,6 +36,7 @@
                     class="view-container clearfix"
                     :class="{ 'view-container--mobile-footer': mobileFooterSpacing }"
                 >
+                    <PendingRatingsBanner />
                     <router-view></router-view>
                 </div>
             </main>
@@ -79,6 +80,7 @@ import BannedAccountBanner from './components/BannedAccountBanner.vue';
 import { isUserBanned } from './utils/bannedUserAccess.js';
 import OfflineStatusBar from './components/OfflineStatusBar.vue';
 import ServerDownFullscreen from './components/ServerDownFullscreen.vue';
+import PendingRatingsBanner from './components/PendingRatingsBanner.vue';
 import { useServerStatusStore } from './stores/serverStatus';
 import { installAppKeyboardInsetObserver } from './utils/appKeyboardInset.js';
 
@@ -358,7 +360,8 @@ export default {
         ImpersonationBanner,
         BannedAccountBanner,
         OfflineStatusBar,
-        ServerDownFullscreen
+        ServerDownFullscreen,
+        PendingRatingsBanner
     }
 };
 </script>
