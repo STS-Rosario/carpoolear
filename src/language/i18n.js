@@ -1538,7 +1538,7 @@ const messages = {
         clubCarpoolearSettingsNav: 'Club Carpoolear',
         clubCarpoolearSettingsTitle: 'Club Carpoolear',
         clubCarpoolearSettingsMemberStatus:
-            'Sos miembro del Club Carpoolear.',
+            'Sos parte del Club Carpoolear ❤️',
         clubCarpoolearSettingsMemberThanks:
             '¡Gracias por tu aporte mensual! Gracias a vos podemos mantener y seguir mejorando Carpoolear.',
         clubCarpoolearSettingsMemberBenefitUnLitro:
@@ -2939,7 +2939,7 @@ const messages = {
         clubCarpoolearSettingsNav: 'Club Carpoolear',
         clubCarpoolearSettingsTitle: 'Club Carpoolear',
         clubCarpoolearSettingsMemberStatus:
-            'Sos miembro del Club Carpoolear.',
+            'Sos parte del Club Carpoolear ❤️',
         clubCarpoolearSettingsMemberThanks:
             '¡Gracias por tu aporte mensual! Gracias a vos podemos mantener y seguir mejorando Carpoolear.',
         clubCarpoolearSettingsMemberBenefitUnLitro:
@@ -5962,7 +5962,8 @@ const messages = {
         donationAfterRatingGuestOnceLogin: 'Sign in to Carpoolear',
         clubCarpoolearSettingsNav: 'Carpoolear Club',
         clubCarpoolearSettingsTitle: 'Carpoolear Club',
-        clubCarpoolearSettingsMemberStatus: 'You are a Carpoolear Club member.',
+        clubCarpoolearSettingsMemberStatus:
+            "You're part of the Carpoolear Club ❤️",
         clubCarpoolearSettingsMemberThanks:
             'Thank you for your monthly contribution! Thanks to you we can maintain and keep improving Carpoolear.',
         clubCarpoolearSettingsMemberBenefitUnLitro:
