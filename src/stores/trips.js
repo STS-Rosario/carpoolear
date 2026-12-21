@@ -10,14 +10,16 @@ export const useTripsStore = defineStore('trips', {
         ...makePaginationState('trips'),
         current_trip: null,
         refresh_list: false,
-        scroll_offset: 0
+        scroll_offset: 0,
+        list_restore_page: 1
     }),
 
     getters: {
         ...makePaginationGetters('trips'),
         currentTrip: (state) => state.current_trip,
         refreshList: (state) => state.refresh_list,
-        scrollOffset: (state) => state.scroll_offset
+        scrollOffset: (state) => state.scroll_offset,
+        listRestorePage: (state) => state.list_restore_page
     },
 
     actions: {
@@ -119,6 +121,17 @@ export const useTripsStore = defineStore('trips', {
         setScrollOffset(pos) {
             console.log(pos);
             this.scroll_offset = pos;
+        },
+
+        setListRestorePage(page) {
+            const parsed = Number.parseInt(page, 10);
+            this.list_restore_page =
+                Number.isNaN(parsed) || parsed < 1 ? 1 : parsed;
+        },
+
+        clearListScrollRestore() {
+            this.scroll_offset = 0;
+            this.list_restore_page = 1;
         },
 
         refreshListAction(status) {

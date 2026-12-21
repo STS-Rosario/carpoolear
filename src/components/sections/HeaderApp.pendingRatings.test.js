@@ -13,6 +13,7 @@ describe('PendingRatingsBanner', () => {
     it('uses cream prompt-banner styling with i18n banner text', () => {
         const bannerSource = fs.readFileSync(bannerPath, 'utf8');
         expect(bannerSource).toContain('pending-ratings-banner');
+        expect(bannerSource).toMatch(/margin-top:\s*0\.75rem/);
         expect(bannerSource).toContain('home-prompt-banner');
         expect(bannerSource).toContain("$t('pendingRatingsBanner')");
         expect(bannerSource).toContain("name: 'my-trips'");
@@ -22,13 +23,7 @@ describe('PendingRatingsBanner', () => {
 });
 
 describe('HeaderApp pending ratings banner', () => {
-    it('renders PendingRatingsBanner below identity validation banner', () => {
-        expect(headerSource).toContain('<PendingRatingsBanner />');
-        const identityIndex = headerSource.indexOf(
-            '<IdentityValidationCountdownBanner />'
-        );
-        const pendingIndex = headerSource.indexOf('<PendingRatingsBanner />');
-        expect(identityIndex).toBeGreaterThan(-1);
-        expect(pendingIndex).toBeGreaterThan(identityIndex);
+    it('does not render PendingRatingsBanner in the fixed header', () => {
+        expect(headerSource).not.toContain('<PendingRatingsBanner />');
     });
 });

@@ -239,9 +239,30 @@ describe('Trips.vue persisted search state', () => {
     it('restores scroll from query only after trips have loaded', () => {
         expect(viewSource).toContain('pendingScrollRestore: null');
         expect(viewSource).toContain('maybeRestoreScroll()');
-        expect(viewSource).toContain('this.pendingScrollRestore = Number.parseInt(this.getRouteQuery().scroll, 10);');
-        expect(viewSource).toContain('window.scrollTo(0, this.pendingScrollRestore);');
+        expect(viewSource).toContain('resolvePendingScrollRestore()');
+        expect(viewSource).toContain('this.pendingScrollRestore = this.resolvePendingScrollRestore();');
+        expect(viewSource).toMatch(/window\.scrollTo\(0,\s*target\)/);
         expect(viewSource).toContain('this.pendingScrollRestore = null;');
+    });
+
+    it('does not replace the trips route when saving scroll for router-link detail navigation', () => {
+        expect(viewSource).toMatch(
+            /onTripClick\([\s\S]*?\)\s*\{[\s\S]*syncRouteQuery[\s\S]*updateTripsQuery/
+        );
+        expect(viewSource).toMatch(
+            /onTripClick[\s\S]*if \(payload\.syncRouteQuery !== false\)/
+        );
+    });
+
+    it('preserves infinite-scroll pages when restoring list scroll position', () => {
+        expect(viewSource).toContain("from '../../utils/tripsListScrollRestore.js'");
+        expect(viewSource).toContain('shouldPreserveTripsListOnRemount');
+        expect(viewSource).toContain('ensureTripsLoadedForScrollRestore');
+        expect(viewSource).toContain('needsAnotherTripsPageForScrollRestore');
+        expect(viewSource).toContain('setListRestorePage(this.searchParams.page)');
+        expect(viewSource).toMatch(
+            /onTripClick[\s\S]*setListRestorePage\(this\.searchParams\.page\)/
+        );
     });
 
     it('persists hide_carpooleado in route query when searching', () => {

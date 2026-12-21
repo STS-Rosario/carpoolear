@@ -3,7 +3,6 @@
         <DonationAfterRatingHeader v-if="usesDonationAfterRatingHeader" />
         <template v-else>
         <IdentityValidationCountdownBanner />
-        <PendingRatingsBanner />
         <div
             class="mobile-header-bar visible-xs"
             v-if="$route.name !== 'mobile-menu'"
@@ -335,7 +334,6 @@ import router from '../../router';
 import bus from '../../services/bus-event.js';
 import IdentityValidationCountdownBanner from '../IdentityValidationCountdownBanner.vue';
 import UserRatingsCounts from '../elements/UserRatingsCounts.vue';
-import PendingRatingsBanner from '../PendingRatingsBanner.vue';
 import HeaderMenuDropdown from './HeaderMenuDropdown.vue';
 import DonationAfterRatingHeader from './DonationAfterRatingHeader.vue';
 import svgItem from '../SvgItem';
@@ -525,7 +523,6 @@ export default {
         dropdown,
         IdentityValidationCountdownBanner,
         UserRatingsCounts,
-        PendingRatingsBanner,
         HeaderMenuDropdown,
         DonationAfterRatingHeader,
         svgItem,
