@@ -122,7 +122,7 @@ import { clubCarpoolearBadgeUrl } from '../../utils/clubCarpoolearBadgeUrl.js';
 import { startDonationCheckout } from '../../utils/donationCheckout.js';
 import { cancelClubCarpoolearSubscription } from '../../utils/clubCarpoolearSubscription.js';
 import { openExternalUrl } from '../../utils/externalLink.js';
-import dialogs from '../../dialogs';
+import dialogs from '../../services/dialogs.js';
 
 export default {
     name: 'clubCarpoolearSettings',
