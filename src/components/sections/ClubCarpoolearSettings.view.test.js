@@ -18,12 +18,18 @@ describe('ClubCarpoolearSettings page', () => {
         expect(pageHeading).not.toContain('<img');
     });
 
-    it('shows a centered status card with the club badge in red at the top', () => {
+    it('shows a wide status card with the badge left of red status text', () => {
         expect(viewSource).toContain('club-carpoolear-settings__status-card');
         expect(viewSource).toContain('club-carpoolear-settings__status-badge');
         expect(viewSource).toContain('isClubCarpoolearMember');
         expect(viewSource).toContain("$t('clubCarpoolearSettingsMemberStatus')");
         expect(viewSource).toContain("$t('clubCarpoolearSettingsNonMemberStatus')");
+        expect(viewSource).toMatch(
+            /\.club-carpoolear-settings__status-card[\s\S]*display:\s*flex/
+        );
+        expect(viewSource).toMatch(
+            /\.club-carpoolear-settings__status-text[\s\S]*color:\s*#ce0f2c/
+        );
         expect(viewSource).not.toContain('badge--greyscale');
     });
 

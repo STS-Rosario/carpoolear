@@ -250,27 +250,31 @@ export default {
 }
 .club-carpoolear-settings__status-card {
     box-sizing: border-box;
-    max-width: 20rem;
-    margin: 0 auto 1.5rem;
-    padding: 1.1rem 1.25rem;
-    text-align: center;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    width: 100%;
+    margin: 0 0 1.5rem;
+    padding: 1rem 1.15rem;
     border-radius: 12px;
     border: 2px solid #ce0f2c;
     background-color: #fef5f6;
 }
 .club-carpoolear-settings__status-badge {
-    display: block;
-    width: 3rem;
-    height: 3rem;
-    margin: 0 auto 0.65rem;
+    flex: 0 0 auto;
+    width: 2.75rem;
+    height: 2.75rem;
     object-fit: contain;
 }
 .club-carpoolear-settings__status-text {
+    flex: 1;
+    min-width: 0;
     margin: 0;
     font-size: 1.05rem;
     font-weight: 600;
     line-height: 1.4;
-    color: #333;
+    text-align: left;
+    color: #ce0f2c;
 }
 .club-carpoolear-settings__cta {
     margin-bottom: 1.5rem;
