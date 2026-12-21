@@ -9,7 +9,6 @@
                 {{ $t('detallesDelViaje') }}
             </div></template>
             <template #body><div class="trip-display-body">
-                <div class="row">
                     <div class="row">
                         <div class="col-md-24">
                             <span>
@@ -219,7 +218,6 @@
                             </span>
                         </div>
                     </div>
-                </div>
             </div></template>
             <template #footer><div></div></template>
         </Modal>
@@ -236,9 +234,10 @@ import TripCarDetails from '../elements/TripCarDetails.vue';
 export default {
     name: 'trip-display',
     components: {
+        Modal,
+        UserNameWithBadge,
         TripCarDetails
     },
-    mounted() {},
     props: {
         trip: {
             required: true
@@ -267,10 +266,6 @@ export default {
                     return this.$t('indefinido');
             }
         }
-    },
-    components: {
-        Modal,
-        UserNameWithBadge
     }
 };
 </script>
