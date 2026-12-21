@@ -38,7 +38,6 @@ const HEADER_ROUTE_NAMES = [
 
 const stubs = {
     IdentityValidationCountdownBanner: true,
-    PendingRatingsBanner: true,
     HeaderMenuDropdown: true,
     UserRatingsCounts: true,
     svgItem: true,

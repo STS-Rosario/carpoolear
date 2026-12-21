@@ -13,6 +13,7 @@ describe('PendingRatingsBanner', () => {
     it('uses cream prompt-banner styling with i18n banner text', () => {
         const bannerSource = fs.readFileSync(bannerPath, 'utf8');
         expect(bannerSource).toContain('pending-ratings-banner');
+        expect(bannerSource).toMatch(/margin-top:\s*0\.75rem/);
         expect(bannerSource).toContain('home-prompt-banner');
         expect(bannerSource).toContain("$t('pendingRatingsBanner')");
         expect(bannerSource).toContain("name: 'my-trips'");
