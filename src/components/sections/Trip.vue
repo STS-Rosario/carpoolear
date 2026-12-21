@@ -256,6 +256,7 @@ export default {
                 return;
             }
             if (this.tripDetailRoute) {
+                bus.emit('trip-click');
                 // Let TripCardShell router-link navigate (incl. middle/Cmd+click, open in new tab).
                 return;
             }
