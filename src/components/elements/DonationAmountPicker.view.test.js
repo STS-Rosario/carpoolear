@@ -17,4 +17,10 @@ describe('DonationAmountPicker.vue', () => {
         expect(source).toContain('usageNoteKey');
         expect(source).toContain('radioGroupName');
     });
+
+    it('supports greyscale tier icons for account settings', () => {
+        const source = componentSource();
+        expect(source).toContain('greyscaleIcons');
+        expect(source).toContain('donation-amount-picker--greyscale-icons');
+    });
 });

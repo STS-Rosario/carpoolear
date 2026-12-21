@@ -5,7 +5,7 @@
                 <img
                     :src="clubCarpoolearBadgeUrl()"
                     alt=""
-                    class="club-carpoolear-settings-page__badge"
+                    class="club-carpoolear-settings-page__badge club-carpoolear-settings-page__badge--greyscale"
                 />
                 {{ $t('clubCarpoolearSettingsTitle') }}
             </h1>
@@ -16,27 +16,58 @@
             >
                 {{ $t('clubCarpoolearSettingsMemberStatus') }}
             </p>
-            <p class="club-carpoolear-settings__status" v-else>
-                {{ $t('clubCarpoolearSettingsNonMemberStatus') }}
-            </p>
 
             <template v-if="!isClubCarpoolearMember">
-                <DonationAmountPicker
-                    v-model="donateValue"
-                    usage-note-key="donationAfterRatingMonthlyAmountIntro"
-                    :usage-note-html="true"
-                    :body-text-tone="true"
-                    radio-group-name="clubCarpoolearSettingsMonthly"
-                />
-                <AppButton
-                    class="club-carpoolear-settings__join"
-                    variant="header-donate"
-                    :loading="joining"
-                    :disabled="joining"
-                    @click="onJoinMonthly"
-                >
-                    {{ $t('clubCarpoolearSettingsJoinCta') }}
-                </AppButton>
+                <section class="club-carpoolear-settings__cta">
+                    <h2 class="club-carpoolear-settings__cta-title">
+                        <span>{{ $t('donationAfterRatingJoinPrefix') }}</span>
+                        <span class="club-carpoolear-settings__cta-title-accent">
+                            {{ $t('donationAfterRatingJoinAccent') }}
+                        </span>
+                    </h2>
+                    <p
+                        class="club-carpoolear-settings__cta-intro"
+                        v-html="$t('donationAfterRatingMonthlyBenefitsIntro')"
+                    ></p>
+                    <ul class="club-carpoolear-settings__benefits">
+                        <li
+                            v-for="benefitKey in benefitKeys"
+                            :key="benefitKey"
+                            class="club-carpoolear-settings__benefits-item"
+                        >
+                            <strong>{{ $t(`${benefitKey}Title`) }}</strong>
+                            {{ $t(`${benefitKey}Text`) }}
+                        </li>
+                    </ul>
+                </section>
+                <div class="club-carpoolear-settings__donation">
+                    <DonationAmountPicker
+                        v-model="donateValue"
+                        usage-note-key="donationAfterRatingMonthlyAmountIntro"
+                        :usage-note-html="true"
+                        :body-text-tone="true"
+                        :greyscale-icons="true"
+                        radio-group-name="clubCarpoolearSettingsMonthly"
+                    />
+                    <AppButton
+                        class="club-carpoolear-settings__join"
+                        variant="header-donate"
+                        :loading="joining"
+                        :disabled="joining"
+                        @click="onJoinMonthly"
+                    >
+                        <span class="club-carpoolear-settings__join-label">
+                            {{
+                                $t('donationAfterRatingJoinCommunityMonthly')
+                            }}
+                        </span>
+                        <span class="club-carpoolear-settings__join-hint">
+                            ({{
+                                $t('donationAfterRatingJoinCommunityMonthlyHint')
+                            }})
+                        </span>
+                    </AppButton>
+                </div>
             </template>
 
             <template v-else>
@@ -121,6 +152,7 @@ import { isActiveClubCarpoolearMember } from '../../utils/clubCarpoolearMember.j
 import { clubCarpoolearBadgeUrl } from '../../utils/clubCarpoolearBadgeUrl.js';
 import { startDonationCheckout } from '../../utils/donationCheckout.js';
 import { cancelClubCarpoolearSubscription } from '../../utils/clubCarpoolearSubscription.js';
+import { DONATION_AFTER_RATING_BENEFIT_KEYS } from '../../utils/donationAfterRatingBenefits.js';
 import { openExternalUrl } from '../../utils/externalLink.js';
 import dialogs from '../../services/dialogs.js';
 
@@ -146,6 +178,9 @@ export default {
         }),
         isClubCarpoolearMember() {
             return isActiveClubCarpoolearMember(this.user);
+        },
+        benefitKeys() {
+            return DONATION_AFTER_RATING_BENEFIT_KEYS;
         }
     },
     methods: {
@@ -222,6 +257,70 @@ export default {
     width: 28px;
     height: 28px;
     object-fit: contain;
+}
+.club-carpoolear-settings-page__badge--greyscale {
+    filter: grayscale(1);
+}
+.club-carpoolear-settings__cta {
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+.club-carpoolear-settings__cta-title {
+    margin: 0 0 1rem;
+    font-family: 'Dela Gothic One', var(--ds-font-family);
+    font-size: clamp(1.35rem, 5vw, 2rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ds-text-secondary);
+    text-transform: uppercase;
+}
+.club-carpoolear-settings__cta-title-accent {
+    display: block;
+    color: var(--ds-header-donate-bg);
+}
+.club-carpoolear-settings__cta-intro {
+    margin: 0 auto;
+    color: var(--ds-text-primary);
+    font-size: 1.05rem;
+    line-height: 1.45;
+    text-align: left;
+}
+.club-carpoolear-settings__benefits {
+    margin: 1.25rem auto 0;
+    padding: 0;
+    padding-inline-start: 1.5rem;
+    max-width: 42rem;
+    list-style: disc;
+    list-style-position: outside;
+    text-align: left;
+}
+.club-carpoolear-settings__benefits-item {
+    margin: 0 0 0.75rem;
+    padding-left: 0.25rem;
+    color: var(--ds-text-primary);
+    font-size: 1rem;
+    line-height: 1.45;
+}
+.club-carpoolear-settings__donation {
+    text-align: center;
+}
+.club-carpoolear-settings__join {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 28rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+.club-carpoolear-settings__join-label {
+    font-weight: 600;
+}
+.club-carpoolear-settings__join-hint {
+    font-size: 0.85em;
+    font-weight: 400;
+    opacity: 0.95;
 }
 .club-carpoolear-settings__status {
     margin-bottom: 1rem;
