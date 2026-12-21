@@ -128,7 +128,9 @@
                     <h3>{{ $t('clubCarpoolearSettingsCancelModalTitle') }}</h3>
                 </template>
                 <template #body>
-                    <p>{{ $t('clubCarpoolearSettingsCancelModalIntro') }}</p>
+                    <p class="club-carpoolear-settings__cancel-intro">
+                        {{ $t('clubCarpoolearSettingsCancelModalIntro') }}
+                    </p>
                     <ul class="club-carpoolear-settings__cancel-benefits">
                         <li>
                             {{ $t('clubCarpoolearSettingsCancelBenefitUnLitro') }}
@@ -153,21 +155,23 @@
                     </ul>
                 </template>
                 <template #footer>
-                    <AppButton
-                        variant="primary"
-                        :loading="cancelling"
-                        :disabled="cancelling"
-                        @click="confirmCancelSubscription"
-                    >
-                        {{ $t('clubCarpoolearSettingsCancelConfirm') }}
-                    </AppButton>
-                    <AppButton
-                        variant="secondary"
-                        :disabled="cancelling"
-                        @click="showCancelModal = false"
-                    >
-                        {{ $t('cancelar') }}
-                    </AppButton>
+                    <div class="club-carpoolear-settings__cancel-modal-footer">
+                        <AppButton
+                            variant="primary"
+                            :loading="cancelling"
+                            :disabled="cancelling"
+                            @click="confirmCancelSubscription"
+                        >
+                            {{ $t('clubCarpoolearSettingsCancelConfirm') }}
+                        </AppButton>
+                        <AppButton
+                            variant="secondary"
+                            :disabled="cancelling"
+                            @click="showCancelModal = false"
+                        >
+                            {{ $t('cancelar') }}
+                        </AppButton>
+                    </div>
                 </template>
             </modal>
         </div>
@@ -401,8 +405,43 @@ export default {
     color: #337ab7;
     text-decoration: underline;
 }
+.club-carpoolear-settings__cancel-intro {
+    margin: 0 0 0.85rem;
+    font-size: 1.12rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--ds-text-primary, #333);
+}
 .club-carpoolear-settings__cancel-benefits {
-    margin: 0.75rem 0 0;
-    padding-left: 1.25rem;
+    margin: 0.25rem 0 0;
+    padding: 0 0 0 0.75rem;
+    list-style: none;
+    text-align: left;
+}
+.club-carpoolear-settings__cancel-benefits > li {
+    position: relative;
+    margin: 0 0 0.65rem;
+    padding: 0 0 0 1.15rem;
+    font-size: 1rem;
+    line-height: 1.45;
+    color: var(--ds-text-primary, #333);
+}
+.club-carpoolear-settings__cancel-benefits > li::before {
+    content: '\2022';
+    position: absolute;
+    left: 0;
+    color: var(--ds-text-primary, #333);
+}
+.club-carpoolear-settings__cancel-benefits > li:last-child {
+    margin-bottom: 0;
+}
+.club-carpoolear-settings__cancel-modal-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+    margin-top: 1.5rem;
+    padding-top: 0.25rem;
 }
 </style>

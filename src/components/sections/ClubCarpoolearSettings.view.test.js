@@ -79,5 +79,14 @@ describe('ClubCarpoolearSettings page', () => {
         expect(viewSource).toContain("$t('clubCarpoolearSettingsCancelCta')");
         expect(viewSource).toContain('$t(\'clubCarpoolearSettingsCancelBenefitUnLitro\')');
         expect(viewSource).toContain('cancelClubCarpoolearSubscription');
+        expect(viewSource).toContain('club-carpoolear-settings__cancel-intro');
+        expect(viewSource).toContain('club-carpoolear-settings__cancel-modal-footer');
+        expect(viewSource).toContain('club-carpoolear-settings__cancel-benefits');
+        expect(viewSource).toMatch(
+            /\.club-carpoolear-settings__cancel-benefits\s*>\s*li::before[\s\S]*\\2022/
+        );
+        expect(viewSource).toMatch(
+            /\.club-carpoolear-settings__cancel-benefits[\s\S]*list-style:\s*none/
+        );
     });
 });
