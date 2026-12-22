@@ -393,6 +393,7 @@ function validateContribution({
     maximumSeatPriceCents = 0,
     maximumTripPriceCents = 0,
     rearMaxTwoPassengers,
+    totalSeats = null,
     noCobrarSena = false,
     noLucrar = false
 }) {
@@ -420,6 +421,7 @@ function validateContribution({
             ? resolveMaximumSeatPriceCentsForComfort({
                 maximumTripPriceCents,
                 rearMaxTwoPassengers,
+                totalSeats,
                 maxPriceEnabled
             })
             : maximumSeatPriceCents;

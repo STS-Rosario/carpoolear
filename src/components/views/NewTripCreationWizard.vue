@@ -876,12 +876,14 @@ export default {
                                   this.form.maximum_trip_price_cents,
                               rearMaxTwoPassengers:
                                   this.form.trip.rear_max_two_passengers,
+                              totalSeats: this.form.trip.total_seats,
                               maxPriceEnabled:
                                   this.form.config.module_max_price_enabled
                           })
                         : this.form.maximum_seat_price_cents,
                 maximumTripPriceCents: this.form.maximum_trip_price_cents,
                 rearMaxTwoPassengers: this.form.trip.rear_max_two_passengers,
+                totalSeats: this.form.trip.total_seats,
                 osmCountry: this.form.config?.osm_country,
                 allowForeignPoints: this.form.allowForeignPoints
             };
@@ -908,8 +910,16 @@ export default {
             this.setCurrentStep(step, { syncUrl: false });
             this.syncingStepFromRoute = false;
         },
-        currentStep() {
+        currentStep(step) {
             this.scheduleDraftSave();
+            if (
+                step === STEP.CONTRIBUTION &&
+                !this.isPassenger &&
+                this.navigationOptions.seatPriceEnabled &&
+                typeof this.form.validatePrice === 'function'
+            ) {
+                this.form.validatePrice();
+            }
         },
         'form.trip': {
             deep: true,
@@ -1196,10 +1206,20 @@ export default {
             }
 
             if (errors.price === 'precioMaximoExcedido') {
+                const maximumSeatPriceCents =
+                    resolveMaximumSeatPriceCentsForComfort({
+                        maximumTripPriceCents:
+                            this.form.maximum_trip_price_cents,
+                        rearMaxTwoPassengers:
+                            this.form.trip.rear_max_two_passengers,
+                        totalSeats: this.form.trip.total_seats,
+                        maxPriceEnabled:
+                            this.form.config?.module_max_price_enabled
+                    });
                 this.form.priceError.state = true;
                 this.form.priceError.message =
                     this.form.getMaxContributionExceededMessage(
-                        this.form.maximum_seat_price_cents
+                        maximumSeatPriceCents
                     );
                 return;
             }
@@ -1337,8 +1357,32 @@ export default {
         },
         goNext() {
             if (!this.validateCurrentStep()) {
+                if (this.currentStep === STEP.CONTRIBUTION) {
+                    this.form.validatePrice();
+                }
                 this.scrollToFirstFormError();
                 return;
+            }
+            if (
+                this.currentStep === STEP.CONTRIBUTION &&
+                !this.isPassenger &&
+                this.navigationOptions.seatPriceEnabled
+            ) {
+                const contributionCheck = validateStep(
+                    STEP.CONTRIBUTION,
+                    this.buildValidationContext()
+                );
+                if (!contributionCheck.valid) {
+                    this.stepErrors = contributionCheck.errors || {};
+                    this.syncSeatPriceErrors(this.stepErrors);
+                    this.form.validatePrice();
+                    this.updateIncompleteSteps(
+                        STEP.CONTRIBUTION,
+                        contributionCheck.valid
+                    );
+                    this.scrollToFirstFormError();
+                    return;
+                }
             }
             if (
                 shouldDisableTripCreationNext({
@@ -1430,6 +1474,21 @@ export default {
         },
         async onSubmit() {
             if (!this.validateCurrentStep()) {
+                this.scrollToFirstFormError();
+                return;
+            }
+            this.revalidateVisitedSteps();
+            if (this.incompleteSteps.length > 0) {
+                const contributionBlocked = this.incompleteSteps.includes(
+                    STEP.CONTRIBUTION
+                );
+                this.setCurrentStep(
+                    contributionBlocked
+                        ? STEP.CONTRIBUTION
+                        : this.incompleteSteps[0]
+                );
+                this.validateCurrentStep();
+                this.form.validatePrice();
                 this.scrollToFirstFormError();
                 return;
             }

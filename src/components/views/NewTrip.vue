@@ -662,6 +662,7 @@ export default {
         'trip.rear_max_two_passengers': function() {
             if (this.maximum_trip_price_cents > 0) {
                 this.recalculateRecommendedPrice();
+                this.validatePrice();
             }
         },
         'trip.total_seats': function(newValue, oldValue) {
@@ -670,6 +671,13 @@ export default {
                 newValue,
                 oldValue
             );
+            if (
+                this.config.module_max_price_enabled &&
+                this.maximum_trip_price_cents > 0
+            ) {
+                this.recalculateRecommendedPrice();
+                this.validatePrice();
+            }
         },
         'otherTrip.trip.rear_max_two_passengers': function() {
             if (this.maximum_return_trip_price_cents > 0) {
@@ -993,6 +1001,18 @@ export default {
         }
         
         this.trip.seat_price_cents = trip.seat_price_cents;
+        if (Number(trip.maximum_trip_price_cents) > 0) {
+            this.maximum_trip_price_cents = Number(trip.maximum_trip_price_cents);
+        }
+        if (Number(trip.recommended_trip_price_cents) > 0) {
+            this.recommended_trip_price_cents = Number(
+                trip.recommended_trip_price_cents
+            );
+        }
+        if (trip.pricing_breakdown) {
+            this.pricing_breakdown = trip.pricing_breakdown;
+        }
+        this.recalculateRecommendedPrice();
         this.selectedRouteIndex = Number(trip.selected_route_index) || 0;
         this.trip.selected_route_index = this.selectedRouteIndex;
         this.routeVias = Array.isArray(trip.route_vias) ? trip.route_vias : [];
@@ -1280,6 +1300,7 @@ export default {
                                     this.maximum_trip_price_cents,
                                 rearMaxTwoPassengers:
                                     this.trip.rear_max_two_passengers,
+                                totalSeats: this.trip.total_seats,
                                 maxPriceEnabled:
                                     this.config.module_max_price_enabled
                             }),
@@ -1292,6 +1313,7 @@ export default {
                                 this.maximum_trip_price_cents,
                             rearMaxTwoPassengers:
                                 this.trip.rear_max_two_passengers,
+                            totalSeats: this.trip.total_seats,
                             maxPriceEnabled:
                                 this.config.module_max_price_enabled
                         });
@@ -1940,6 +1962,7 @@ export default {
                 resolveMaximumSeatPriceCentsForComfort({
                     maximumTripPriceCents: this.maximum_trip_price_cents,
                     rearMaxTwoPassengers: this.trip.rear_max_two_passengers,
+                    totalSeats: this.trip.total_seats,
                     maxPriceEnabled: this.config.module_max_price_enabled
                 });
             const exceedsMax =
@@ -2053,11 +2076,19 @@ export default {
                 this.maximum_trip_price_cents > 0
             ) {
                 this.recalculateRecommendedPrice();
+                this.validatePrice();
             }
         },
         onPassengerSeatAvailabilityUpdate(availability) {
             this.passengerSeatAvailability = availability;
             this.trip.total_seats = countAvailableSeats(availability);
+            if (
+                this.config.module_max_price_enabled &&
+                this.maximum_trip_price_cents > 0
+            ) {
+                this.recalculateRecommendedPrice();
+                this.validatePrice();
+            }
         },
         syncSeatLayoutFromTrip() {
             const layout = Number(this.trip.rear_max_two_passengers)
