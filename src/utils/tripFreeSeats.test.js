@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
     canDecreaseFreeSeats,
     canIncreaseFreeSeats,
+    shouldBlockSeatIncrease,
     tripMaxTotalSeats
 } from './tripFreeSeats.js';
 
@@ -31,6 +32,21 @@ describe('tripMaxTotalSeats', () => {
 
     it('falls back to total_seats when max_total_seats is missing', () => {
         expect(tripMaxTotalSeats({ total_seats: 3 })).toBe(3);
+    });
+});
+
+describe('shouldBlockSeatIncrease', () => {
+    it('blocks positive increments at capacity', () => {
+        expect(shouldBlockSeatIncrease(1, 4, 4)).toBe(true);
+        expect(shouldBlockSeatIncrease(1, 2, 2)).toBe(true);
+    });
+
+    it('does not block when seats can still increase', () => {
+        expect(shouldBlockSeatIncrease(1, 2, 4)).toBe(false);
+    });
+
+    it('does not block decrements', () => {
+        expect(shouldBlockSeatIncrease(-1, 4, 4)).toBe(false);
     });
 });
 
