@@ -375,6 +375,24 @@ describe('tripCreationSteps validateStep', () => {
         ).toBe(true);
     });
 
+    it('rejects contribution above a lowered per-seat maximum on the contribution step', () => {
+        expect(
+            validateStep(STEP.CONTRIBUTION, {
+                isPassenger: false,
+                seatPriceEnabled: true,
+                maxPriceEnabled: true,
+                price: '15000',
+                maximumSeatPriceCents: 1_240_000,
+                maximumTripPriceCents: 6_200_000,
+                noCobrarSena: true,
+                noLucrar: true
+            })
+        ).toEqual({
+            valid: false,
+            errors: { price: 'precioMaximoExcedido' }
+        });
+    });
+
     it('requires contribution per person on contribution step for drivers when enabled', () => {
         expect(
             validateStep(STEP.SEATS, {
