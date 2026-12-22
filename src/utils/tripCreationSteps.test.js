@@ -403,6 +403,27 @@ describe('tripCreationSteps validateStep', () => {
                 maximumSeatPriceCents: 1_556_500,
                 maximumTripPriceCents: 6_226_000,
                 rearMaxTwoPassengers: false,
+                totalSeats: 5,
+                noCobrarSena: true,
+                noLucrar: true
+            })
+        ).toEqual({
+            valid: false,
+            errors: { price: 'precioMaximoExcedido' }
+        });
+    });
+
+    it('rejects contribution when total_seats is five even if rear comfort flag was stale', () => {
+        expect(
+            validateStep(STEP.CONTRIBUTION, {
+                isPassenger: false,
+                seatPriceEnabled: true,
+                maxPriceEnabled: true,
+                price: '15000',
+                maximumSeatPriceCents: 1_556_500,
+                maximumTripPriceCents: 6_226_000,
+                rearMaxTwoPassengers: true,
+                totalSeats: 5,
                 noCobrarSena: true,
                 noLucrar: true
             })

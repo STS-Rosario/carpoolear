@@ -18,6 +18,12 @@ describe('tripPriceOccupants', () => {
             expect(occupantsForPriceCalculation(null)).toBe(5);
             expect(occupantsForPriceCalculation(undefined)).toBe(5);
         });
+
+        it('uses five-place divisor when five seats are offered', () => {
+            expect(occupantsForPriceCalculation(true, 5)).toBe(5);
+            expect(occupantsForPriceCalculation(false, 5)).toBe(5);
+            expect(occupantsForPriceCalculation(true, 4)).toBe(4);
+        });
     });
 
     describe('seatPriceCentsFromTripPriceCents', () => {
