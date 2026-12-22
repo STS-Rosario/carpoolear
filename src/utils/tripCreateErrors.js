@@ -77,6 +77,15 @@ export function resolveTripCreateError(error) {
         return { messageKey: 'tripCreateCarIncomplete' };
     }
 
+    if (hasTripFieldError(error, 'seat_price_cents')) {
+        const messages =
+            error.data?.errors?.['seat_price_cents'];
+        const code = Array.isArray(messages) ? messages[0] : messages;
+        if (code === 'seat_price_exceeds_maximum') {
+            return { messageKey: 'precioMaximoExcedido' };
+        }
+    }
+
     if (hasTripFieldError(error, 'banned')) {
         return { messageKey: 'tripCreateBanned' };
     }

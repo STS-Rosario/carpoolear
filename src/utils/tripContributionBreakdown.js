@@ -30,9 +30,6 @@ export function withOccupants(breakdown, rearMaxTwoPassengers) {
     if (!breakdown) {
         return null;
     }
-    if (breakdown.occupants != null && breakdown.per_person_cents != null) {
-        return breakdown;
-    }
 
     return {
         ...breakdown,

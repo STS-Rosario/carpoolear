@@ -7,6 +7,7 @@ import {
     parseSeatPriceInput
 } from './tripSeatPrice.js';
 import { exceedsMaximumSeatPrice } from './tripMaxPriceValidation.js';
+import { resolveMaximumSeatPriceCentsForComfort } from './tripMaximumSeatPriceForSave.js';
 import { hasTooManyForeignTripEndpoints } from './tripForeignEndpointsValidation.js';
 
 export const STEP = {
@@ -390,7 +391,9 @@ function validateContribution({
     maxPriceEnabled = false,
     price = '',
     maximumSeatPriceCents = 0,
-    maximumTripPriceCents = 0,
+    recommendedTripPriceCents = 0,
+    rearMaxTwoPassengers,
+    totalSeats = null,
     noCobrarSena = false,
     noLucrar = false
 }) {
@@ -411,12 +414,24 @@ function validateContribution({
             errors: { price: 'contribucionPorPersonaNegativa' }
         };
     }
+    const effectiveMaximumSeatPriceCents =
+        maxPriceEnabled &&
+        recommendedTripPriceCents > 0 &&
+        typeof rearMaxTwoPassengers !== 'undefined'
+            ? resolveMaximumSeatPriceCentsForComfort({
+                recommendedTripPriceCents,
+                rearMaxTwoPassengers,
+                totalSeats,
+                maxPriceEnabled
+            })
+            : maximumSeatPriceCents;
+
     if (
         maxPriceEnabled &&
         exceedsMaximumSeatPrice({
             seatPriceUnits: seatP,
-            maximumSeatPriceCents,
-            maximumTripPriceCents
+            maximumSeatPriceCents: effectiveMaximumSeatPriceCents,
+            recommendedTripPriceCents
         })
     ) {
         return {

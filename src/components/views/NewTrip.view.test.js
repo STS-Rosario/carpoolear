@@ -108,10 +108,10 @@ describe('NewTrip.vue max contribution validation timing', () => {
         expect(viewSource).toContain("from '../../utils/tripMaxPriceValidation.js'");
         expect(viewSource).toContain('exceedsMaximumSeatPrice');
         expect(viewSource).toMatch(
-            /validatePrice\(\)[\s\S]*?maximumTripPriceCents:\s*this\.maximum_trip_price_cents/s
+            /validatePrice\(\)[\s\S]*?recommendedTripPriceCents:\s*this\.recommended_trip_price_cents/s
         );
         expect(viewSource).toMatch(
-            /validateReturnPrice\(\)[\s\S]*?maximumTripPriceCents:\s*this\.maximum_return_trip_price_cents/s
+            /validateReturnPrice\(\)[\s\S]*?recommendedTripPriceCents:\s*this\.recommended_return_trip_price_cents/s
         );
         expect(viewSource).not.toMatch(
             /this\.calcRoute\(type\);\s*\n\s*this\.recalculateRecommendedPrice\(\);/
@@ -200,6 +200,12 @@ describe('NewTrip.vue rear seat comfort preference', () => {
         expect(viewSource).toMatch(/otherTrip\.trip\.rear_max_two_passengers/);
     });
 
+    it('refreshes the seat cap before validating on save', () => {
+        expect(viewSource).toMatch(
+            /validate\(\)\s*\{[\s\S]*?recalculateRecommendedPrice\(\);[\s\S]*?exceedsMaximumSeatPrice/s
+        );
+    });
+
     it('recalculates recommended price from comfort preference, not seat count', () => {
         expect(viewSource).toMatch(/from '\.\.\/\.\.\/utils\/tripPriceOccupants\.js'/);
         expect(viewSource).toContain('seatPriceCentsFromTripPriceCents');
@@ -211,6 +217,9 @@ describe('NewTrip.vue rear seat comfort preference', () => {
         );
         expect(viewSource).toMatch(
             /'trip\.rear_max_two_passengers':\s*function[\s\S]*?recalculateRecommendedPrice\(\)/s
+        );
+        expect(viewSource).not.toMatch(
+            /'trip\.rear_max_two_passengers':\s*function[\s\S]*?this\.trip\.distance > 0[\s\S]*?recalculateRecommendedPrice/s
         );
         const recalculateRecommendedPriceBody = viewSource.match(
             /recalculateRecommendedPrice\(\)\s*\{[\s\S]*?validatePrice\(\);\s*\}/

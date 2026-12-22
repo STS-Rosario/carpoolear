@@ -95,15 +95,16 @@ describe('tripContributionBreakdown', () => {
         expect(four.per_person_cents).toBe(2763);
     });
 
-    it('keeps API occupants when already present', () => {
+    it('recomputes occupants when comfort preference changes even if trip-info cached values', () => {
         const existing = {
             ...baseBreakdown,
             occupants: 5,
             per_person_cents: 2210
         };
 
-        expect(withOccupants(existing, true).occupants).toBe(5);
-        expect(withOccupants(existing, true).per_person_cents).toBe(2210);
+        const fourSeatComfort = withOccupants(existing, true);
+        expect(fourSeatComfort.occupants).toBe(4);
+        expect(fourSeatComfort.per_person_cents).toBe(2763);
     });
 
     it('derives liters per 100km from kilometers per liter', () => {

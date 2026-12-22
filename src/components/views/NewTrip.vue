@@ -79,6 +79,7 @@ import {
     seatPriceCentsForApi
 } from '../../utils/tripSeatPrice.js';
 import { seatPriceCentsFromTripPriceCents } from '../../utils/tripPriceOccupants.js';
+import { resolveMaximumSeatPriceCentsForComfort } from '../../utils/tripMaximumSeatPriceForSave.js';
 import { withOccupants } from '../../utils/tripContributionBreakdown.js';
 import {
     applySelladoChargeToBreakdown,
@@ -659,8 +660,9 @@ export default {
             this.commentError.state = false;
         },
         'trip.rear_max_two_passengers': function() {
-            if (this.trip.distance > 0) {
+            if (this.recommended_trip_price_cents > 0) {
                 this.recalculateRecommendedPrice();
+                this.validatePrice();
             }
         },
         'trip.total_seats': function(newValue, oldValue) {
@@ -669,9 +671,16 @@ export default {
                 newValue,
                 oldValue
             );
+            if (
+                this.config.module_max_price_enabled &&
+                this.recommended_trip_price_cents > 0
+            ) {
+                this.recalculateRecommendedPrice();
+                this.validatePrice();
+            }
         },
         'otherTrip.trip.rear_max_two_passengers': function() {
-            if (this.otherTrip.trip.distance > 0) {
+            if (this.maximum_return_trip_price_cents > 0) {
                 this.recalculateRecommendedReturnPrice();
             }
         },
@@ -992,6 +1001,18 @@ export default {
         }
         
         this.trip.seat_price_cents = trip.seat_price_cents;
+        if (Number(trip.maximum_trip_price_cents) > 0) {
+            this.maximum_trip_price_cents = Number(trip.maximum_trip_price_cents);
+        }
+        if (Number(trip.recommended_trip_price_cents) > 0) {
+            this.recommended_trip_price_cents = Number(
+                trip.recommended_trip_price_cents
+            );
+        }
+        if (trip.pricing_breakdown) {
+            this.pricing_breakdown = trip.pricing_breakdown;
+        }
+        this.recalculateRecommendedPrice();
         this.selectedRouteIndex = Number(trip.selected_route_index) || 0;
         this.trip.selected_route_index = this.selectedRouteIndex;
         this.routeVias = Array.isArray(trip.route_vias) ? trip.route_vias : [];
@@ -1249,6 +1270,15 @@ export default {
                 }
             }
 
+            if (
+                this.trip.is_passenger == 0 &&
+                this.config.module_seat_price_enabled &&
+                this.config.module_max_price_enabled &&
+                this.recommended_trip_price_cents > 0
+            ) {
+                this.recalculateRecommendedPrice();
+            }
+
             if (this.trip.is_passenger == 0 && this.config.module_seat_price_enabled) {
                 const seatP = parseSeatPriceInput(this.price);
                 if (seatP === null) {
@@ -1264,14 +1294,33 @@ export default {
                     this.config.module_max_price_enabled &&
                     exceedsMaximumSeatPrice({
                         seatPriceUnits: seatP,
-                        maximumSeatPriceCents: this.maximum_seat_price_cents,
-                        maximumTripPriceCents: this.maximum_trip_price_cents
+                        maximumSeatPriceCents:
+                            resolveMaximumSeatPriceCentsForComfort({
+                                recommendedTripPriceCents:
+                                    this.recommended_trip_price_cents,
+                                rearMaxTwoPassengers:
+                                    this.trip.rear_max_two_passengers,
+                                totalSeats: this.trip.total_seats,
+                                maxPriceEnabled:
+                                    this.config.module_max_price_enabled
+                            }),
+                        recommendedTripPriceCents: this.recommended_trip_price_cents
                     })
                 ) {
+                    const maximumSeatPriceCentsForMessage =
+                        resolveMaximumSeatPriceCentsForComfort({
+                            recommendedTripPriceCents:
+                                this.recommended_trip_price_cents,
+                            rearMaxTwoPassengers:
+                                this.trip.rear_max_two_passengers,
+                            totalSeats: this.trip.total_seats,
+                            maxPriceEnabled:
+                                this.config.module_max_price_enabled
+                        });
                     globalError = true;
                     this.priceError.state = true;
                     this.priceError.message = this.getMaxContributionExceededMessage(
-                        this.maximum_seat_price_cents
+                        maximumSeatPriceCentsForMessage
                     );
                     this.markMaxContributionExceededWarningAsShown();
                 } else {
@@ -1434,15 +1483,34 @@ export default {
                         exceedsMaximumSeatPrice({
                             seatPriceUnits: returnSeatP,
                             maximumSeatPriceCents:
-                                this.maximum_return_seat_price_cents,
-                            maximumTripPriceCents:
-                                this.maximum_return_trip_price_cents
+                                resolveMaximumSeatPriceCentsForComfort({
+                                    recommendedTripPriceCents:
+                                        this.recommended_return_trip_price_cents,
+                                    rearMaxTwoPassengers:
+                                        this.otherTrip.trip.rear_max_two_passengers,
+                                    totalSeats:
+                                        this.otherTrip.trip.total_seats,
+                                    maxPriceEnabled:
+                                        this.config.module_max_price_enabled
+                                }),
+                            recommendedTripPriceCents:
+                                this.recommended_return_trip_price_cents
                         })
                     ) {
+                        const returnCapCents =
+                            resolveMaximumSeatPriceCentsForComfort({
+                                recommendedTripPriceCents:
+                                    this.recommended_return_trip_price_cents,
+                                rearMaxTwoPassengers:
+                                    this.otherTrip.trip.rear_max_two_passengers,
+                                totalSeats: this.otherTrip.trip.total_seats,
+                                maxPriceEnabled:
+                                    this.config.module_max_price_enabled
+                            });
                         globalError = true;
                         this.returnPriceError.state = true;
                         this.returnPriceError.message = this.getMaxContributionExceededMessage(
-                            this.maximum_return_seat_price_cents
+                            returnCapCents
                         );
                         this.markReturnMaxContributionExceededWarningAsShown();
                     } else {
@@ -1909,19 +1977,26 @@ export default {
         },
         validatePrice() {
             const p = parseSeatPriceInput(this.price);
+            const maximumSeatPriceCentsForCheck =
+                resolveMaximumSeatPriceCentsForComfort({
+                    recommendedTripPriceCents: this.recommended_trip_price_cents,
+                    rearMaxTwoPassengers: this.trip.rear_max_two_passengers,
+                    totalSeats: this.trip.total_seats,
+                    maxPriceEnabled: this.config.module_max_price_enabled
+                });
             const exceedsMax =
                 this.config.module_max_price_enabled &&
                 exceedsMaximumSeatPrice({
                     seatPriceUnits: p,
-                    maximumSeatPriceCents: this.maximum_seat_price_cents,
-                    maximumTripPriceCents: this.maximum_trip_price_cents
+                    maximumSeatPriceCents: maximumSeatPriceCentsForCheck,
+                    recommendedTripPriceCents: this.recommended_trip_price_cents
                 });
             const nextError = resolveLiveContributionPriceError({
                 isNegative: isNegativeSeatPriceInput(this.price),
                 exceedsMax,
                 negativeMessage: this.$t('contribucionPorPersonaNegativa'),
                 maxExceededMessage: this.getMaxContributionExceededMessage(
-                    this.maximum_seat_price_cents
+                    maximumSeatPriceCentsForCheck
                 )
             });
             this.priceError.state = nextError.state;
@@ -2015,10 +2090,24 @@ export default {
             this.trip.total_seats = countAvailableSeats(
                 this.passengerSeatAvailability
             );
+            if (
+                this.config.module_max_price_enabled &&
+                this.recommended_trip_price_cents > 0
+            ) {
+                this.recalculateRecommendedPrice();
+                this.validatePrice();
+            }
         },
         onPassengerSeatAvailabilityUpdate(availability) {
             this.passengerSeatAvailability = availability;
             this.trip.total_seats = countAvailableSeats(availability);
+            if (
+                this.config.module_max_price_enabled &&
+                this.recommended_trip_price_cents > 0
+            ) {
+                this.recalculateRecommendedPrice();
+                this.validatePrice();
+            }
         },
         syncSeatLayoutFromTrip() {
             const layout = Number(this.trip.rear_max_two_passengers)
@@ -2066,17 +2155,26 @@ export default {
         },
         validateReturnPrice() {
             const p = parseSeatPriceInput(this.returnPrice);
+            const returnCapCents = resolveMaximumSeatPriceCentsForComfort({
+                recommendedTripPriceCents:
+                    this.recommended_return_trip_price_cents,
+                rearMaxTwoPassengers:
+                    this.otherTrip.trip.rear_max_two_passengers,
+                totalSeats: this.otherTrip.trip.total_seats,
+                maxPriceEnabled: this.config.module_max_price_enabled
+            });
             const exceedsMax = exceedsMaximumSeatPrice({
                 seatPriceUnits: p,
-                maximumSeatPriceCents: this.maximum_return_seat_price_cents,
-                maximumTripPriceCents: this.maximum_return_trip_price_cents
+                maximumSeatPriceCents: returnCapCents,
+                recommendedTripPriceCents:
+                    this.recommended_return_trip_price_cents
             });
             const nextError = resolveLiveContributionPriceError({
                 isNegative: isNegativeSeatPriceInput(this.returnPrice),
                 exceedsMax,
                 negativeMessage: this.$t('contribucionPorPersonaNegativa'),
                 maxExceededMessage: this.getMaxContributionExceededMessage(
-                    this.maximum_return_seat_price_cents
+                    returnCapCents
                 )
             });
             this.returnPriceError.state = nextError.state;

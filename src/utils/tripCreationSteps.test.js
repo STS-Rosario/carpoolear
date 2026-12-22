@@ -375,6 +375,84 @@ describe('tripCreationSteps validateStep', () => {
         ).toBe(true);
     });
 
+    it('rejects contribution above a lowered per-seat maximum on the contribution step', () => {
+        expect(
+            validateStep(STEP.CONTRIBUTION, {
+                isPassenger: false,
+                seatPriceEnabled: true,
+                maxPriceEnabled: true,
+                price: '15000',
+                maximumSeatPriceCents: 1_240_000,
+                recommendedTripPriceCents: 6_200_000,
+                noCobrarSena: true,
+                noLucrar: true
+            })
+        ).toEqual({
+            valid: false,
+            errors: { price: 'precioMaximoExcedido' }
+        });
+    });
+
+    it('rejects trip 240 contribution when five lugares layout uses four offered seats', () => {
+        expect(
+            validateStep(STEP.CONTRIBUTION, {
+                isPassenger: false,
+                seatPriceEnabled: true,
+                maxPriceEnabled: true,
+                price: '15000',
+                maximumSeatPriceCents: 1_556_540,
+                recommendedTripPriceCents: 6_226_160,
+                rearMaxTwoPassengers: false,
+                totalSeats: 4,
+                noCobrarSena: true,
+                noLucrar: true
+            })
+        ).toEqual({
+            valid: false,
+            errors: { price: 'precioMaximoExcedido' }
+        });
+    });
+
+    it('rejects contribution when five-seat layout lowered the cap but maximumSeatPriceCents was stale from four-seat layout', () => {
+        expect(
+            validateStep(STEP.CONTRIBUTION, {
+                isPassenger: false,
+                seatPriceEnabled: true,
+                maxPriceEnabled: true,
+                price: '15000',
+                maximumSeatPriceCents: 1_556_500,
+                recommendedTripPriceCents: 6_226_160,
+                rearMaxTwoPassengers: false,
+                totalSeats: 5,
+                noCobrarSena: true,
+                noLucrar: true
+            })
+        ).toEqual({
+            valid: false,
+            errors: { price: 'precioMaximoExcedido' }
+        });
+    });
+
+    it('rejects contribution when total_seats is five even if rear comfort flag was stale', () => {
+        expect(
+            validateStep(STEP.CONTRIBUTION, {
+                isPassenger: false,
+                seatPriceEnabled: true,
+                maxPriceEnabled: true,
+                price: '15000',
+                maximumSeatPriceCents: 1_556_500,
+                recommendedTripPriceCents: 6_226_160,
+                rearMaxTwoPassengers: true,
+                totalSeats: 5,
+                noCobrarSena: true,
+                noLucrar: true
+            })
+        ).toEqual({
+            valid: false,
+            errors: { price: 'precioMaximoExcedido' }
+        });
+    });
+
     it('requires contribution per person on contribution step for drivers when enabled', () => {
         expect(
             validateStep(STEP.SEATS, {

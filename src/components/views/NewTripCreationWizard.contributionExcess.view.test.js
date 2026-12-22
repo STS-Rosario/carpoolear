@@ -57,7 +57,8 @@ function createForm(overrides = {}) {
         // Maximum allowed contribution from trip-info: $100000 trip, $20000 per seat.
         maximum_seat_price_cents: 2000000,
         maximum_trip_price_cents: 10000000,
-        recommended_seat_price_cents: 0,
+        recommended_trip_price_cents: 10000000,
+        recommended_seat_price_cents: 2000000,
         contributionPricingBreakdown: null,
         contribucionRecomendadaCardDescripcionText: '',
         tripFormValidationSummaryBindings: {},

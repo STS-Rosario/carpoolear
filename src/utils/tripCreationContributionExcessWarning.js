@@ -18,7 +18,7 @@ const CONTRIBUTION_EXCESS_CHECK_STEPS = [STEP.CONTRIBUTION, STEP.DESCRIPTION];
 
 /**
  * Maximum allowed contribution per seat, the same cap the contribution step
- * validates the price against (trip-info `maximum_trip_price_cents` split by
+ * validates the description against (trip-info `maximum_trip_price_cents` split by
  * occupants). Null when there is no maximum: max price module disabled, not
  * computed yet, or a voluntary / missing contribution.
  */
