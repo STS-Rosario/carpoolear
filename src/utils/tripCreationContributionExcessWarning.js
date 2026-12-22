@@ -18,7 +18,7 @@ const CONTRIBUTION_EXCESS_CHECK_STEPS = [STEP.CONTRIBUTION, STEP.DESCRIPTION];
 
 /**
  * Maximum allowed contribution per seat, the same cap the contribution step
- * validates the price against (trip-info `recommended_trip_price_cents` split by
+ * validates the description against (trip-info `maximum_trip_price_cents` split by
  * occupants). Null when there is no maximum: max price module disabled, not
  * computed yet, or a voluntary / missing contribution.
  */
@@ -26,14 +26,14 @@ function maximumAllowedSeatPriceCents({
     price,
     maxPriceEnabled,
     maximumSeatPriceCents,
-    recommendedTripPriceCents
+    maximumTripPriceCents
 }) {
     const seatPriceCents = seatPriceCentsForApi(price);
     if (seatPriceCents === null || seatPriceCents <= 0) {
         return null;
     }
 
-    if (!maxPriceEnabled || !(recommendedTripPriceCents > 0) || !(maximumSeatPriceCents > 0)) {
+    if (!maxPriceEnabled || !(maximumTripPriceCents > 0) || !(maximumSeatPriceCents > 0)) {
         return null;
     }
 
@@ -46,7 +46,7 @@ export function shouldShowContributionExcessWarning({
     price,
     maxPriceEnabled = false,
     maximumSeatPriceCents = 0,
-    recommendedTripPriceCents = 0,
+    maximumTripPriceCents = 0,
     alreadyShown = false,
     isEdit = false
 } = {}) {
@@ -66,7 +66,7 @@ export function shouldShowContributionExcessWarning({
         price,
         maxPriceEnabled,
         maximumSeatPriceCents,
-        recommendedTripPriceCents
+        maximumTripPriceCents
     });
     if (maximumCents === null) {
         return false;

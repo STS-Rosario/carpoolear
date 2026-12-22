@@ -882,6 +882,7 @@ export default {
                           })
                         : this.form.maximum_seat_price_cents,
                 recommendedTripPriceCents: this.form.recommended_trip_price_cents,
+                maximumTripPriceCents: this.form.maximum_trip_price_cents,
                 rearMaxTwoPassengers: this.form.trip.rear_max_two_passengers,
                 totalSeats: this.form.trip.total_seats,
                 osmCountry: this.form.config?.osm_country,
@@ -1426,15 +1427,25 @@ export default {
                 price,
                 maxPriceEnabled,
                 maximumSeatPriceCents,
-                recommendedTripPriceCents
+                maximumTripPriceCents
             } = this.buildValidationContext();
+            const legalMaximumSeatPriceCents =
+                maxPriceEnabled && Number(maximumTripPriceCents) > 0
+                    ? resolveMaximumSeatPriceCentsForComfort({
+                          recommendedTripPriceCents: maximumTripPriceCents,
+                          rearMaxTwoPassengers:
+                              this.form.trip.rear_max_two_passengers,
+                          totalSeats: this.form.trip.total_seats,
+                          maxPriceEnabled
+                      })
+                    : maximumSeatPriceCents;
             const shouldShow = shouldShowContributionExcessWarning({
                 step: this.currentStep,
                 description,
                 price,
                 maxPriceEnabled,
-                maximumSeatPriceCents,
-                recommendedTripPriceCents,
+                maximumSeatPriceCents: legalMaximumSeatPriceCents,
+                maximumTripPriceCents,
                 alreadyShown: this.hasShownContributionExcessModal,
                 isEdit: this.isEditTripFlow
             });
