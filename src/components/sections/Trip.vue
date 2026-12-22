@@ -222,6 +222,9 @@ export default {
         canDecreaseFreeSeats,
         shouldBlockSeatIncrease,
         tripMaxTotalSeats,
+        openSeatCapacityExceededModal() {
+            this.showSeatCapacityExceededModal = true;
+        },
         closeSeatCapacityExceededModal() {
             this.showSeatCapacityExceededModal = false;
         },
@@ -294,7 +297,7 @@ export default {
                     this.tripSeatCapacityMax
                 )
             ) {
-                this.showSeatCapacityExceededModal = true;
+                this.openSeatCapacityExceededModal();
                 return;
             }
             this.sending = true;
@@ -330,7 +333,7 @@ export default {
                                     );
                                     break;
                                 case 'trip_seats_exceeds_max':
-                                    this.showSeatCapacityExceededModal = true;
+                                    this.openSeatCapacityExceededModal();
                                     return;
                                 case 'trip_invalid_seats':
                                     errorMessage = this.$t(

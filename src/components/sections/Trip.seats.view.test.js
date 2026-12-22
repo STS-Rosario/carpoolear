@@ -169,6 +169,30 @@ describe('Trip card quick free seats stepper', () => {
         wrapper.unmount();
     });
 
+    it('shows the capacity modal when the API returns trip_seats_exceeds_max', async () => {
+        changeSeatsMock.mockRejectedValue({
+            status: 422,
+            data: { errors: { error: ['trip_seats_exceeds_max'] } }
+        });
+        const wrapper = await mountOwnerCard({
+            total_seats: 2,
+            max_total_seats: 4,
+            seats_available: 2
+        });
+        const plus = wrapper.get(
+            'button[aria-label="Aumentar en uno la cantidad de asientos"]'
+        );
+
+        await plus.trigger('click');
+        await flushPromises();
+
+        expect(dialogs.message).not.toHaveBeenCalled();
+        expect(wrapper.find('#trip-seat-capacity-exceeded-modal').exists()).toBe(
+            true
+        );
+        wrapper.unmount();
+    });
+
     it('keeps increase enabled below the trip maximum after lowering seats', async () => {
         const wrapper = await mountOwnerCard({
             total_seats: 2,

@@ -196,6 +196,14 @@ describe('Trip card future owner footer actions', () => {
         );
     });
 
+    it('uses a modal when quick seat increase exceeds defined car capacity', () => {
+        expect(source).toContain('trip-seat-capacity-exceeded-modal');
+        expect(source).toContain('tripSeatCapacityExceededMessage');
+        expect(source).toContain('tripSeatCapacityExceededOk');
+        expect(source).toContain('shouldBlockSeatIncrease');
+        expect(source).toContain('showSeatCapacityExceededModal');
+    });
+
     it('allows decreasing to zero free seats instead of gating on total_seats < 1', () => {
         expect(footerExtra).not.toContain('trip.total_seats < 1');
         expect(footerExtra).toContain('canDecreaseFreeSeats');
