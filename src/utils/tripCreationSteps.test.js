@@ -393,6 +393,25 @@ describe('tripCreationSteps validateStep', () => {
         });
     });
 
+    it('rejects contribution when five-seat layout lowered the cap but maximumSeatPriceCents was stale from four-seat layout', () => {
+        expect(
+            validateStep(STEP.CONTRIBUTION, {
+                isPassenger: false,
+                seatPriceEnabled: true,
+                maxPriceEnabled: true,
+                price: '15000',
+                maximumSeatPriceCents: 1_556_500,
+                maximumTripPriceCents: 6_226_000,
+                rearMaxTwoPassengers: false,
+                noCobrarSena: true,
+                noLucrar: true
+            })
+        ).toEqual({
+            valid: false,
+            errors: { price: 'precioMaximoExcedido' }
+        });
+    });
+
     it('requires contribution per person on contribution step for drivers when enabled', () => {
         expect(
             validateStep(STEP.SEATS, {
