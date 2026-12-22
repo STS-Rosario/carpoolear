@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { flushPromises, mount } from '@vue/test-utils';
 import { createPinia, setActivePinia } from 'pinia';
 import i18n from '../../i18n';
+import dialogs from '../../services/dialogs.js';
 
 vi.mock('../../services/dialogs.js', () => ({
     default: { message: vi.fn() }
@@ -117,7 +118,7 @@ describe('Trip card quick free seats stepper', () => {
         wrapper.unmount();
     });
 
-    it('disables increase at the trip seat maximum', async () => {
+    it('shows a modal instead of calling the API when increase is at capacity', async () => {
         const wrapper = await mountOwnerCard({
             total_seats: 4,
             max_total_seats: 4,
@@ -127,11 +128,23 @@ describe('Trip card quick free seats stepper', () => {
             'button[aria-label="Aumentar en uno la cantidad de asientos"]'
         );
 
-        expect(plus.element.disabled).toBe(true);
+        expect(plus.element.disabled).toBe(false);
+        await plus.trigger('click');
+        await flushPromises();
+
+        expect(changeSeatsMock).not.toHaveBeenCalled();
+        expect(dialogs.message).not.toHaveBeenCalled();
+        expect(
+            wrapper
+                .get('#trip-seat-capacity-exceeded-modal')
+                .text()
+        ).toContain(
+            'No podes superar la cantidad de asientos que definiste para el auto'
+        );
         wrapper.unmount();
     });
 
-    it('disables increase for a smaller trip once total seats reach its maximum', async () => {
+    it('closes the capacity modal when OK is pressed', async () => {
         const wrapper = await mountOwnerCard({
             total_seats: 2,
             max_total_seats: 2,
@@ -141,7 +154,42 @@ describe('Trip card quick free seats stepper', () => {
             'button[aria-label="Aumentar en uno la cantidad de asientos"]'
         );
 
-        expect(plus.element.disabled).toBe(true);
+        await plus.trigger('click');
+        await flushPromises();
+
+        const okButton = wrapper.get(
+            '#trip-seat-capacity-exceeded-modal button'
+        );
+        await okButton.trigger('click');
+        await flushPromises();
+
+        expect(
+            wrapper.find('#trip-seat-capacity-exceeded-modal').exists()
+        ).toBe(false);
+        wrapper.unmount();
+    });
+
+    it('shows the capacity modal when the API returns trip_seats_exceeds_max', async () => {
+        changeSeatsMock.mockRejectedValue({
+            status: 422,
+            data: { errors: { error: ['trip_seats_exceeds_max'] } }
+        });
+        const wrapper = await mountOwnerCard({
+            total_seats: 2,
+            max_total_seats: 4,
+            seats_available: 2
+        });
+        const plus = wrapper.get(
+            'button[aria-label="Aumentar en uno la cantidad de asientos"]'
+        );
+
+        await plus.trigger('click');
+        await flushPromises();
+
+        expect(dialogs.message).not.toHaveBeenCalled();
+        expect(wrapper.find('#trip-seat-capacity-exceeded-modal').exists()).toBe(
+            true
+        );
         wrapper.unmount();
     });
 

@@ -14,3 +14,14 @@ export function tripMaxTotalSeats(trip) {
 export function canIncreaseFreeSeats(totalSeats, maxTotalSeats) {
     return Number(totalSeats) < Number(maxTotalSeats);
 }
+
+export function shouldBlockSeatIncrease(
+    increment,
+    totalSeats,
+    maxTotalSeats
+) {
+    return (
+        Number(increment) > 0 &&
+        !canIncreaseFreeSeats(totalSeats, maxTotalSeats)
+    );
+}
