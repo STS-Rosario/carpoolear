@@ -44,6 +44,24 @@ describe('getMyAccountDesktopSections', () => {
         expect(password.route).toEqual({ name: 'profile_password' });
     });
 
+    it('lists Club Carpoolear after identity verification when donations API is enabled', () => {
+        const config = {
+            identity_validation_enabled: true,
+            identity_validation_mercado_pago_enabled: true,
+            platform_donations_api_enabled: true
+        };
+        const ids = getMyAccountDesktopSections(config, 'arg')[0].items.map(
+            (i) => i.id
+        );
+        expect(ids).toEqual([
+            'edit-profile',
+            'friends',
+            'cars',
+            'identity-validation',
+            'club-carpoolear'
+        ]);
+    });
+
     it('lists visible perfil items with Editar perfil as the default profile route', () => {
         const perfil = getMyAccountDesktopSections({}, 'arg')[0];
         expect(perfil.items.map((i) => i.id)).toEqual([

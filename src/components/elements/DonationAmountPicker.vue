@@ -1,7 +1,10 @@
 <template>
     <div
         class="donation-amount-picker"
-        :class="{ 'donation-amount-picker--body-text': bodyTextTone }"
+        :class="{
+            'donation-amount-picker--body-text': bodyTextTone,
+            'donation-amount-picker--greyscale-icons': greyscaleIcons
+        }"
     >
         <p
             v-if="showUsageNote && !usageNoteHtml"
@@ -71,6 +74,10 @@ export default {
         radioGroupName: {
             type: String,
             default: 'donationValor'
+        },
+        greyscaleIcons: {
+            type: Boolean,
+            default: false
         }
     },
     emits: ['update:modelValue'],
@@ -157,6 +164,10 @@ export default {
 
 .donation-amount-picker--body-text .donation-tier-option .fa {
     opacity: 1;
+}
+
+.donation-amount-picker--greyscale-icons .donation-tier-option .fa {
+    filter: grayscale(1);
 }
 
 @media (min-width: 768px) {

@@ -80,7 +80,17 @@
                         }"
                         v-bind="itemProps(item)"
                     >
-                        <i :class="['fa', item.icon]" aria-hidden="true"></i>
+                        <img
+                            v-if="item.badgeIcon"
+                            :src="badgeIconUrl(item.badgeIcon)"
+                            alt=""
+                            class="my-account__badge-icon my-account__badge-icon--greyscale"
+                        />
+                        <i
+                            v-else
+                            :class="['fa', item.icon]"
+                            aria-hidden="true"
+                        ></i>
                         <span class="my-account__item-label">{{
                             $t(item.labelKey)
                         }}</span>
@@ -140,6 +150,7 @@ import {
 } from '../../utils/userLocale.js';
 import UserRatingsCounts from '../elements/UserRatingsCounts.vue';
 import AppButton from '../ui/AppButton.vue';
+import { clubCarpoolearBadgeUrl } from '../../utils/clubCarpoolearBadgeUrl.js';
 
 const userApi = new UserApi();
 
@@ -210,6 +221,13 @@ export default {
                 return { to: item.route };
             }
             return { 'aria-disabled': 'true' };
+        },
+        badgeIconUrl(badgeIcon) {
+            if (badgeIcon === 'club-carpoolear') {
+                return clubCarpoolearBadgeUrl();
+            }
+
+            return '';
         }
     }
 };
@@ -324,6 +342,15 @@ export default {
 .my-account__item:focus {
     color: #111;
     text-decoration: none;
+}
+.my-account__badge-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+.my-account__badge-icon--greyscale {
+    filter: grayscale(1);
 }
 .my-account__item > .fa:first-child {
     width: 22px;

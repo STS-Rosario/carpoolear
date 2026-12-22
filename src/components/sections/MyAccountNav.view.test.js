@@ -33,6 +33,10 @@ describe('MyAccountNav desktop sidebar', () => {
         expect(navSource).not.toContain('my-account-nav__item--logout');
     });
 
+    it('renders the Club Carpoolear sidebar badge in greyscale', () => {
+        expect(navSource).toContain('my-account-nav__badge-icon--greyscale');
+    });
+
     it('shows logout with a sign-out icon', () => {
         expect(navSource).toMatch(
             /my-account-nav__logout[\s\S]*icon-left="fa fa-sign-out"/

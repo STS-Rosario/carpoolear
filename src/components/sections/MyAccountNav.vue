@@ -67,7 +67,17 @@
                         }"
                         v-bind="itemProps(item)"
                     >
-                        <i :class="['fa', item.icon]" aria-hidden="true"></i>
+                        <img
+                            v-if="item.badgeIcon"
+                            :src="badgeIconUrl(item.badgeIcon)"
+                            alt=""
+                            class="my-account-nav__badge-icon my-account-nav__badge-icon--greyscale"
+                        />
+                        <i
+                            v-else
+                            :class="['fa', item.icon]"
+                            aria-hidden="true"
+                        ></i>
                         <span class="my-account-nav__item-label">{{
                             $t(item.labelKey)
                         }}</span>
@@ -118,6 +128,7 @@ import {
     syncLocaleToBackend
 } from '../../utils/userLocale.js';
 import AppButton from '../ui/AppButton.vue';
+import { clubCarpoolearBadgeUrl } from '../../utils/clubCarpoolearBadgeUrl.js';
 
 const userApi = new UserApi();
 
@@ -173,6 +184,13 @@ export default {
         },
         isItemActive(item) {
             return isMyAccountDesktopItemActive(item, this.$route.name);
+        },
+        badgeIconUrl(badgeIcon) {
+            if (badgeIcon === 'club-carpoolear') {
+                return clubCarpoolearBadgeUrl();
+            }
+
+            return '';
         },
         logout() {
             useAuthStore().logout();
@@ -275,6 +293,15 @@ export default {
 .my-account-nav__item--placeholder {
     color: #999;
     pointer-events: none;
+}
+.my-account-nav__badge-icon {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+.my-account-nav__badge-icon--greyscale {
+    filter: grayscale(1);
 }
 .my-account-nav__item > .fa:first-child {
     width: 18px;

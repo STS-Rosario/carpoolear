@@ -1,4 +1,5 @@
 import {
+    appendClubCarpoolearNavItem,
     DELETE_ACCOUNT_QUERY,
     identityValidationAvailable
 } from './myAccountMenuItems';
@@ -54,6 +55,8 @@ export function getMyAccountMobileSections(config, options = {}) {
             route: { name: 'identity_validation' }
         });
     }
+
+    appendClubCarpoolearNavItem(profile, config);
 
     const configuracion = [
         {

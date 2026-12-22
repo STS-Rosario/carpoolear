@@ -24,6 +24,14 @@ class DonationApi extends TaggedApi {
     markWelcomeShown() {
         return this.post('/api/club-carpoolear/welcome-shown', {});
     }
+
+    getSubscriptionStatus() {
+        return this.get('/api/users/me/donations/subscription', {});
+    }
+
+    cancelSubscription() {
+        return this.delete('/api/users/me/donations/subscription', {});
+    }
 }
 
 export default new DonationApi();

@@ -6,6 +6,11 @@ const viewPath = path.resolve(__dirname, 'TicketNew.vue');
 const source = fs.readFileSync(viewPath, 'utf8');
 
 describe('TicketNew view', () => {
+    it('prefills subject from the ticket-new route query', () => {
+        expect(source).toContain('setSubjectFromUrl');
+        expect(source).toContain('this.$route.query.subject');
+    });
+
     it('uses shared ticket type options with account recovery default', () => {
         expect(source).toContain("from '../../utils/supportTicketTypeOptions'");
         expect(source).toContain('DEFAULT_USER_TICKET_TYPE');

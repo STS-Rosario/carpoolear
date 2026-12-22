@@ -10,6 +10,25 @@ export function identityValidationAvailable(config) {
     );
 }
 
+export function clubCarpoolearSettingsAvailable(config) {
+    return Boolean(config && config.platform_donations_api_enabled === true);
+}
+
+const CLUB_CARPOOLEAR_NAV_ITEM = {
+    id: 'club-carpoolear',
+    labelKey: 'clubCarpoolearSettingsNav',
+    badgeIcon: 'club-carpoolear',
+    route: { name: 'club_carpoolear_settings' }
+};
+
+export function appendClubCarpoolearNavItem(items, config) {
+    if (clubCarpoolearSettingsAvailable(config)) {
+        items.push(CLUB_CARPOOLEAR_NAV_ITEM);
+    }
+
+    return items;
+}
+
 export function getMyAccountMenuItems(config) {
     const items = [
         {
@@ -40,6 +59,8 @@ export function getMyAccountMenuItems(config) {
             route: { name: 'identity_validation' }
         });
     }
+
+    appendClubCarpoolearNavItem(items, config);
 
     items.push(
         // {
@@ -77,7 +98,8 @@ const ROUTE_ACTIVE_ITEM_ID = {
     friends_setting: 'friends',
     friends_search: 'friends',
     identity_validation: 'identity-validation',
-    identity_validation_manual: 'identity-validation'
+    identity_validation_manual: 'identity-validation',
+    club_carpoolear_settings: 'club-carpoolear'
 };
 
 export function isMyAccountMenuItemActive(item, routeName) {

@@ -1535,6 +1535,45 @@ const messages = {
             'No estás logueado, por lo que tu donación no quedará asociada a tu usuario. Te recomendamos loguearte así podemos identificarte como donante :)',
         donationAfterRatingGuestOnceContinue: 'Donar sin ingresar',
         donationAfterRatingGuestOnceLogin: 'Ingresar a Carpoolear',
+        clubCarpoolearSettingsNav: 'Club Carpoolear',
+        clubCarpoolearSettingsTitle: 'Club Carpoolear',
+        clubCarpoolearSettingsMemberStatus:
+            'Sos parte del Club Carpoolear ❤️',
+        clubCarpoolearSettingsMemberThanks:
+            '¡Gracias por tu aporte mensual! Gracias a vos podemos mantener y seguir mejorando Carpoolear.',
+        clubCarpoolearSettingsMemberBenefitUnLitro:
+            'No pagás Un litro para Carpoolear en tus viajes.',
+        clubCarpoolearSettingsNonMemberStatus:
+            'Todavía no formás parte del Club Carpoolear.',
+        clubCarpoolearSettingsJoinCta: 'Sumarme al Club Carpoolear',
+        clubCarpoolearSettingsMoreInfo: 'Ver más información',
+        clubCarpoolearSettingsCancelCta:
+            'Cancelar suscripción a Club Carpoolear',
+        clubCarpoolearSettingsCancelModalTitle:
+            '¿Cancelar tu suscripción al Club Carpoolear?',
+        clubCarpoolearSettingsCancelModalAppeal:
+            '¡Tu aporte es esencial para mantener a Carpoolear! Ojalá puedas reconsiderarlo y seguir apoyando a la comunidad de viajes compartidos más grande de Argentina.',
+        clubCarpoolearSettingsCancelModalIntro:
+            'Si cancelás, vas a perder estos beneficios:',
+        clubCarpoolearSettingsCancelBenefitUnLitro:
+            'No pagar Un litro para Carpoolear en tus viajes',
+        clubCarpoolearSettingsCancelBenefitPrioritySupport:
+            'Soporte prioritario',
+        clubCarpoolearSettingsCancelBenefitPin:
+            'Pin en el perfil como miembro del Club',
+        clubCarpoolearSettingsCancelBenefitSemiannualReport:
+            'Informe semestral de las mejoras gracias a tu aporte',
+        clubCarpoolearSettingsCancelConfirm: 'Sí, cancelar suscripción',
+        clubCarpoolearSettingsCancelSupportModalTitle:
+            'Cancelá desde Mesa de Ayuda',
+        clubCarpoolearSettingsCancelSupportModalBody:
+            'No encontramos una suscripción mensual activa en Mercado Pago asociada a tu cuenta. Para dar de baja el Club Carpoolear, creá un ticket y nuestro equipo te va a ayudar.',
+        clubCarpoolearSettingsCancelSupportTicketCta:
+            'Crear ticket de Mesa de Ayuda',
+        clubCarpoolearSettingsCancelSupportTicketSubject:
+            'Cancelar suscripción al Club Carpoolear',
+        clubCarpoolearSettingsCancelSupportTicketMessage:
+            'Hola, quiero cancelar mi suscripción mensual al Club Carpoolear. No veo una suscripción activa en Mercado Pago vinculada a mi cuenta de Carpoolear. ¿Me pueden ayudar con la baja?',
         clubCarpoolearWelcomePageTitle: 'Club Carpoolear',
         clubCarpoolearWelcomeHeroTitlePrimary: 'Te sumaste',
         clubCarpoolearWelcomeHeroTitleAccent: 'al Club Carpoolear',
@@ -2909,6 +2948,45 @@ const messages = {
         donationAfterRatingCannotContributeLink: 'No puedo aportar',
         donationAfterRatingCannotContributeSuffix:
             ' ni siquiera difusión ahora :(',
+        clubCarpoolearSettingsNav: 'Club Carpoolear',
+        clubCarpoolearSettingsTitle: 'Club Carpoolear',
+        clubCarpoolearSettingsMemberStatus:
+            'Sos parte del Club Carpoolear ❤️',
+        clubCarpoolearSettingsMemberThanks:
+            '¡Gracias por tu aporte mensual! Gracias a vos podemos mantener y seguir mejorando Carpoolear.',
+        clubCarpoolearSettingsMemberBenefitUnLitro:
+            'No pagás Un litro para Carpoolear en tus viajes.',
+        clubCarpoolearSettingsNonMemberStatus:
+            'Todavía no formás parte del Club Carpoolear.',
+        clubCarpoolearSettingsJoinCta: 'Sumarme al Club Carpoolear',
+        clubCarpoolearSettingsMoreInfo: 'Ver más información',
+        clubCarpoolearSettingsCancelCta:
+            'Cancelar suscripción a Club Carpoolear',
+        clubCarpoolearSettingsCancelModalTitle:
+            '¿Cancelar tu suscripción al Club Carpoolear?',
+        clubCarpoolearSettingsCancelModalAppeal:
+            '¡Tu aporte es esencial para mantener a Carpoolear! Ojalá puedas reconsiderarlo y seguir apoyando a la comunidad de viajes compartidos más grande de Argentina.',
+        clubCarpoolearSettingsCancelModalIntro:
+            'Si cancelás, vas a perder estos beneficios:',
+        clubCarpoolearSettingsCancelBenefitUnLitro:
+            'No pagar Un litro para Carpoolear en tus viajes',
+        clubCarpoolearSettingsCancelBenefitPrioritySupport:
+            'Soporte prioritario',
+        clubCarpoolearSettingsCancelBenefitPin:
+            'Pin en el perfil como miembro del Club',
+        clubCarpoolearSettingsCancelBenefitSemiannualReport:
+            'Informe semestral de las mejoras gracias a tu aporte',
+        clubCarpoolearSettingsCancelConfirm: 'Sí, cancelar suscripción',
+        clubCarpoolearSettingsCancelSupportModalTitle:
+            'Cancelá desde Mesa de Ayuda',
+        clubCarpoolearSettingsCancelSupportModalBody:
+            'No encontramos una suscripción mensual activa en Mercado Pago asociada a tu cuenta. Para dar de baja el Club Carpoolear, creá un ticket y nuestro equipo te va a ayudar.',
+        clubCarpoolearSettingsCancelSupportTicketCta:
+            'Crear ticket de Mesa de Ayuda',
+        clubCarpoolearSettingsCancelSupportTicketSubject:
+            'Cancelar suscripción al Club Carpoolear',
+        clubCarpoolearSettingsCancelSupportTicketMessage:
+            'Hola, quiero cancelar mi suscripción mensual al Club Carpoolear. No veo una suscripción activa en Mercado Pago vinculada a mi cuenta de Carpoolear. ¿Me pueden ayudar con la baja?',
         clubCarpoolearWelcomePageTitle: 'Club Carpoolear',
         clubCarpoolearWelcomeHeroTitlePrimary: 'Te sumaste',
         clubCarpoolearWelcomeHeroTitleAccent: 'al Club Carpoolear',
@@ -5906,6 +5984,41 @@ const messages = {
             "You're not logged in, so your contribution won't be linked to your account. We recommend logging in so we can identify you as a donor :)",
         donationAfterRatingGuestOnceContinue: 'Contribute without signing in',
         donationAfterRatingGuestOnceLogin: 'Sign in to Carpoolear',
+        clubCarpoolearSettingsNav: 'Carpoolear Club',
+        clubCarpoolearSettingsTitle: 'Carpoolear Club',
+        clubCarpoolearSettingsMemberStatus:
+            "You're part of the Carpoolear Club ❤️",
+        clubCarpoolearSettingsMemberThanks:
+            'Thank you for your monthly contribution! Thanks to you we can maintain and keep improving Carpoolear.',
+        clubCarpoolearSettingsMemberBenefitUnLitro:
+            'You do not pay Un litro para Carpoolear on your trips.',
+        clubCarpoolearSettingsNonMemberStatus:
+            'You are not a Carpoolear Club member yet.',
+        clubCarpoolearSettingsJoinCta: 'Join the Carpoolear Club',
+        clubCarpoolearSettingsMoreInfo: 'Learn more',
+        clubCarpoolearSettingsCancelCta: 'Cancel Carpoolear Club subscription',
+        clubCarpoolearSettingsCancelModalTitle:
+            'Cancel your Carpoolear Club subscription?',
+        clubCarpoolearSettingsCancelModalAppeal:
+            'Your contribution is essential to keeping Carpoolear going! We hope you can reconsider and keep supporting Argentina\'s largest ridesharing community.',
+        clubCarpoolearSettingsCancelModalIntro:
+            'If you cancel, you will lose these benefits:',
+        clubCarpoolearSettingsCancelBenefitUnLitro:
+            'Waived Un litro para Carpoolear trip fees',
+        clubCarpoolearSettingsCancelBenefitPrioritySupport: 'Priority support',
+        clubCarpoolearSettingsCancelBenefitPin:
+            'Club member pin on your profile',
+        clubCarpoolearSettingsCancelBenefitSemiannualReport:
+            'Semiannual report on improvements funded by your contribution',
+        clubCarpoolearSettingsCancelConfirm: 'Yes, cancel subscription',
+        clubCarpoolearSettingsCancelSupportModalTitle: 'Cancel via Help Desk',
+        clubCarpoolearSettingsCancelSupportModalBody:
+            'We could not find an active monthly Mercado Pago subscription linked to your account. To leave the Carpoolear Club, create a help desk ticket and our team will assist you.',
+        clubCarpoolearSettingsCancelSupportTicketCta: 'Create help desk ticket',
+        clubCarpoolearSettingsCancelSupportTicketSubject:
+            'Cancel Carpoolear Club subscription',
+        clubCarpoolearSettingsCancelSupportTicketMessage:
+            'Hi, I want to cancel my monthly Carpoolear Club subscription. I do not see an active Mercado Pago subscription linked to my Carpoolear account. Can you help me cancel it?',
         clubCarpoolearWelcomePageTitle: 'Carpoolear Club',
         clubCarpoolearWelcomeHeroTitlePrimary: 'You joined',
         clubCarpoolearWelcomeHeroTitleAccent: 'the Carpoolear Club',
