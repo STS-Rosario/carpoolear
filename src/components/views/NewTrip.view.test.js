@@ -200,6 +200,12 @@ describe('NewTrip.vue rear seat comfort preference', () => {
         expect(viewSource).toMatch(/otherTrip\.trip\.rear_max_two_passengers/);
     });
 
+    it('refreshes the seat cap before validating on save', () => {
+        expect(viewSource).toMatch(
+            /validate\(\)\s*\{[\s\S]*?recalculateRecommendedPrice\(\);[\s\S]*?exceedsMaximumSeatPrice/s
+        );
+    });
+
     it('recalculates recommended price from comfort preference, not seat count', () => {
         expect(viewSource).toMatch(/from '\.\.\/\.\.\/utils\/tripPriceOccupants\.js'/);
         expect(viewSource).toContain('seatPriceCentsFromTripPriceCents');
@@ -211,6 +217,9 @@ describe('NewTrip.vue rear seat comfort preference', () => {
         );
         expect(viewSource).toMatch(
             /'trip\.rear_max_two_passengers':\s*function[\s\S]*?recalculateRecommendedPrice\(\)/s
+        );
+        expect(viewSource).not.toMatch(
+            /'trip\.rear_max_two_passengers':\s*function[\s\S]*?this\.trip\.distance > 0[\s\S]*?recalculateRecommendedPrice/s
         );
         const recalculateRecommendedPriceBody = viewSource.match(
             /recalculateRecommendedPrice\(\)\s*\{[\s\S]*?validatePrice\(\);\s*\}/
