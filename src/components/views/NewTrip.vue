@@ -79,6 +79,7 @@ import {
     seatPriceCentsForApi
 } from '../../utils/tripSeatPrice.js';
 import { seatPriceCentsFromTripPriceCents } from '../../utils/tripPriceOccupants.js';
+import { resolveMaximumSeatPriceCentsForComfort } from '../../utils/tripMaximumSeatPriceForSave.js';
 import { withOccupants } from '../../utils/tripContributionBreakdown.js';
 import {
     applySelladoChargeToBreakdown,
@@ -1273,14 +1274,31 @@ export default {
                     this.config.module_max_price_enabled &&
                     exceedsMaximumSeatPrice({
                         seatPriceUnits: seatP,
-                        maximumSeatPriceCents: this.maximum_seat_price_cents,
+                        maximumSeatPriceCents:
+                            resolveMaximumSeatPriceCentsForComfort({
+                                maximumTripPriceCents:
+                                    this.maximum_trip_price_cents,
+                                rearMaxTwoPassengers:
+                                    this.trip.rear_max_two_passengers,
+                                maxPriceEnabled:
+                                    this.config.module_max_price_enabled
+                            }),
                         maximumTripPriceCents: this.maximum_trip_price_cents
                     })
                 ) {
+                    const maximumSeatPriceCentsForMessage =
+                        resolveMaximumSeatPriceCentsForComfort({
+                            maximumTripPriceCents:
+                                this.maximum_trip_price_cents,
+                            rearMaxTwoPassengers:
+                                this.trip.rear_max_two_passengers,
+                            maxPriceEnabled:
+                                this.config.module_max_price_enabled
+                        });
                     globalError = true;
                     this.priceError.state = true;
                     this.priceError.message = this.getMaxContributionExceededMessage(
-                        this.maximum_seat_price_cents
+                        maximumSeatPriceCentsForMessage
                     );
                     this.markMaxContributionExceededWarningAsShown();
                 } else {
@@ -1918,11 +1936,17 @@ export default {
         },
         validatePrice() {
             const p = parseSeatPriceInput(this.price);
+            const maximumSeatPriceCentsForCheck =
+                resolveMaximumSeatPriceCentsForComfort({
+                    maximumTripPriceCents: this.maximum_trip_price_cents,
+                    rearMaxTwoPassengers: this.trip.rear_max_two_passengers,
+                    maxPriceEnabled: this.config.module_max_price_enabled
+                });
             const exceedsMax =
                 this.config.module_max_price_enabled &&
                 exceedsMaximumSeatPrice({
                     seatPriceUnits: p,
-                    maximumSeatPriceCents: this.maximum_seat_price_cents,
+                    maximumSeatPriceCents: maximumSeatPriceCentsForCheck,
                     maximumTripPriceCents: this.maximum_trip_price_cents
                 });
             const nextError = resolveLiveContributionPriceError({
@@ -1930,7 +1954,7 @@ export default {
                 exceedsMax,
                 negativeMessage: this.$t('contribucionPorPersonaNegativa'),
                 maxExceededMessage: this.getMaxContributionExceededMessage(
-                    this.maximum_seat_price_cents
+                    maximumSeatPriceCentsForCheck
                 )
             });
             this.priceError.state = nextError.state;
@@ -2024,6 +2048,12 @@ export default {
             this.trip.total_seats = countAvailableSeats(
                 this.passengerSeatAvailability
             );
+            if (
+                this.config.module_max_price_enabled &&
+                this.maximum_trip_price_cents > 0
+            ) {
+                this.recalculateRecommendedPrice();
+            }
         },
         onPassengerSeatAvailabilityUpdate(availability) {
             this.passengerSeatAvailability = availability;

@@ -680,6 +680,7 @@ import { getTripCreationWizardMountState } from '../../utils/tripCreationWizardM
 import { shouldShowContributionExcessWarning } from '../../utils/tripCreationContributionExcessWarning.js';
 import { resolveWizardStepperValidation } from '../../utils/tripCreationStepperValidation.js';
 import { scrollToFirstTripFormError } from '../../utils/tripFormValidationFeedback.js';
+import { resolveMaximumSeatPriceCentsForComfort } from '../../utils/tripMaximumSeatPriceForSave.js';
 
 export default {
     name: 'new-trip-creation-wizard',
@@ -867,8 +868,20 @@ export default {
                     this.form.config && this.form.config.module_max_price_enabled
                 ),
                 price: this.form.price,
-                maximumSeatPriceCents: this.form.maximum_seat_price_cents,
+                maximumSeatPriceCents:
+                    this.form.config?.module_max_price_enabled &&
+                    Number(this.form.maximum_trip_price_cents) > 0
+                        ? resolveMaximumSeatPriceCentsForComfort({
+                              maximumTripPriceCents:
+                                  this.form.maximum_trip_price_cents,
+                              rearMaxTwoPassengers:
+                                  this.form.trip.rear_max_two_passengers,
+                              maxPriceEnabled:
+                                  this.form.config.module_max_price_enabled
+                          })
+                        : this.form.maximum_seat_price_cents,
                 maximumTripPriceCents: this.form.maximum_trip_price_cents,
+                rearMaxTwoPassengers: this.form.trip.rear_max_two_passengers,
                 osmCountry: this.form.config?.osm_country,
                 allowForeignPoints: this.form.allowForeignPoints
             };
