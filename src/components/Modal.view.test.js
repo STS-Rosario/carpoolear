@@ -94,6 +94,11 @@ describe('Modal close behavior', () => {
     it('forces readable dark text inside the modal even under .blue pages', () => {
     });
 
+    it('does not override AppButton link colors inside the modal footer', () => {
+        expect(source).toContain(':deep(a:not(.app-button))');
+        expect(source).toContain(':deep(a.app-button)');
+    });
+
     it('declares legacy title/body props so they do not fall through as HTML attributes', () => {
         expect(source).toMatch(/title:\s*\{[\s\S]*?type:\s*String/);
         expect(source).toMatch(/body:\s*\{[\s\S]*?type:\s*String/);

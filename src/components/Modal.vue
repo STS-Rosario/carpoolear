@@ -172,8 +172,12 @@ export default {
     color: #333333;
 }
 
-.modal-container :deep(a) {
+.modal-container :deep(a:not(.app-button)) {
     color: var(--ds-action, #1e5f9e);
+}
+
+.modal-container :deep(a.app-button) {
+    text-decoration: none;
 }
 
 .modal-header {

@@ -5,9 +5,9 @@ export async function fetchClubCarpoolearSubscriptionCancelEligibility() {
     const payload = response?.data ?? response;
 
     return {
-        canCancelInApp: Boolean(payload && payload['can_cancel_in_app']),
+        canCancelInApp: Boolean(payload && payload.can_cancel_in_app),
         hasAuthorizedSubscription: Boolean(
-            payload && payload['has_authorized_subscription']
+            payload && payload.has_authorized_subscription
         )
     };
 }
