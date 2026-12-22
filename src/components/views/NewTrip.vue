@@ -659,7 +659,7 @@ export default {
             this.commentError.state = false;
         },
         'trip.rear_max_two_passengers': function() {
-            if (this.trip.distance > 0) {
+            if (this.maximum_trip_price_cents > 0) {
                 this.recalculateRecommendedPrice();
             }
         },
@@ -671,7 +671,7 @@ export default {
             );
         },
         'otherTrip.trip.rear_max_two_passengers': function() {
-            if (this.otherTrip.trip.distance > 0) {
+            if (this.maximum_return_trip_price_cents > 0) {
                 this.recalculateRecommendedReturnPrice();
             }
         },
@@ -1247,6 +1247,15 @@ export default {
                         globalError = true;
                     }
                 }
+            }
+
+            if (
+                this.trip.is_passenger == 0 &&
+                this.config.module_seat_price_enabled &&
+                this.config.module_max_price_enabled &&
+                this.maximum_trip_price_cents > 0
+            ) {
+                this.recalculateRecommendedPrice();
             }
 
             if (this.trip.is_passenger == 0 && this.config.module_seat_price_enabled) {
