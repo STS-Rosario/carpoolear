@@ -10,7 +10,7 @@ const excessive = {
     price: '15000',
     maxPriceEnabled: true,
     maximumSeatPriceCents: 2000000,
-    maximumTripPriceCents: 10000000,
+    recommendedTripPriceCents: 10000000,
     alreadyShown: false,
     isEdit: false
 };
@@ -53,14 +53,14 @@ describe('shouldShowContributionExcessWarning', () => {
             shouldShowContributionExcessWarning({
                 ...excessive,
                 maximumSeatPriceCents: 0,
-                maximumTripPriceCents: 0
+                recommendedTripPriceCents: 0
             })
         ).toBe(false);
         expect(
             shouldShowContributionExcessWarning({
                 ...excessive,
                 maximumSeatPriceCents: undefined,
-                maximumTripPriceCents: undefined
+                recommendedTripPriceCents: undefined
             })
         ).toBe(false);
     });
@@ -115,7 +115,7 @@ describe('shouldShowContributionExcessWarning', () => {
                 price: '16',
                 maxPriceEnabled: false,
                 maximumSeatPriceCents: 0,
-                maximumTripPriceCents: 0
+                recommendedTripPriceCents: 0
             })
         ).toBe(true);
     });

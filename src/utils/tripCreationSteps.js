@@ -391,7 +391,7 @@ function validateContribution({
     maxPriceEnabled = false,
     price = '',
     maximumSeatPriceCents = 0,
-    maximumTripPriceCents = 0,
+    recommendedTripPriceCents = 0,
     rearMaxTwoPassengers,
     totalSeats = null,
     noCobrarSena = false,
@@ -416,10 +416,10 @@ function validateContribution({
     }
     const effectiveMaximumSeatPriceCents =
         maxPriceEnabled &&
-        maximumTripPriceCents > 0 &&
+        recommendedTripPriceCents > 0 &&
         typeof rearMaxTwoPassengers !== 'undefined'
             ? resolveMaximumSeatPriceCentsForComfort({
-                maximumTripPriceCents,
+                recommendedTripPriceCents,
                 rearMaxTwoPassengers,
                 totalSeats,
                 maxPriceEnabled
@@ -431,7 +431,7 @@ function validateContribution({
         exceedsMaximumSeatPrice({
             seatPriceUnits: seatP,
             maximumSeatPriceCents: effectiveMaximumSeatPriceCents,
-            maximumTripPriceCents
+            recommendedTripPriceCents
         })
     ) {
         return {

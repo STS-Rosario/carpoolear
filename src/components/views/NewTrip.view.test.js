@@ -108,10 +108,10 @@ describe('NewTrip.vue max contribution validation timing', () => {
         expect(viewSource).toContain("from '../../utils/tripMaxPriceValidation.js'");
         expect(viewSource).toContain('exceedsMaximumSeatPrice');
         expect(viewSource).toMatch(
-            /validatePrice\(\)[\s\S]*?maximumTripPriceCents:\s*this\.maximum_trip_price_cents/s
+            /validatePrice\(\)[\s\S]*?recommendedTripPriceCents:\s*this\.recommended_trip_price_cents/s
         );
         expect(viewSource).toMatch(
-            /validateReturnPrice\(\)[\s\S]*?maximumTripPriceCents:\s*this\.maximum_return_trip_price_cents/s
+            /validateReturnPrice\(\)[\s\S]*?recommendedTripPriceCents:\s*this\.recommended_return_trip_price_cents/s
         );
         expect(viewSource).not.toMatch(
             /this\.calcRoute\(type\);\s*\n\s*this\.recalculateRecommendedPrice\(\);/

@@ -10,7 +10,7 @@ describe('exceedsMaximumSeatPrice', () => {
             exceedsMaximumSeatPrice({
                 seatPriceUnits: 50,
                 maximumSeatPriceCents: 0,
-                maximumTripPriceCents: 0
+                recommendedTripPriceCents: 0
             })
         ).toBe(false);
     });
@@ -20,7 +20,7 @@ describe('exceedsMaximumSeatPrice', () => {
             exceedsMaximumSeatPrice({
                 seatPriceUnits: 50,
                 maximumSeatPriceCents: 4000,
-                maximumTripPriceCents: 20000
+                recommendedTripPriceCents: 20000
             })
         ).toBe(true);
     });
@@ -30,7 +30,7 @@ describe('exceedsMaximumSeatPrice', () => {
             exceedsMaximumSeatPrice({
                 seatPriceUnits: 30,
                 maximumSeatPriceCents: 4000,
-                maximumTripPriceCents: 20000
+                recommendedTripPriceCents: 20000
             })
         ).toBe(false);
     });
@@ -40,7 +40,7 @@ describe('exceedsMaximumSeatPrice', () => {
             exceedsMaximumSeatPrice({
                 seatPriceUnits: null,
                 maximumSeatPriceCents: 4000,
-                maximumTripPriceCents: 20000
+                recommendedTripPriceCents: 20000
             })
         ).toBe(false);
     });

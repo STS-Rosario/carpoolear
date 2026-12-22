@@ -3,16 +3,16 @@ import { parseSeatPriceInput } from './tripSeatPrice.js';
 import { seatPriceCentsFromTripPriceCents } from './tripPriceOccupants.js';
 
 export function resolveMaximumSeatPriceCentsForComfort({
-    maximumTripPriceCents,
+    recommendedTripPriceCents,
     rearMaxTwoPassengers,
     totalSeats = null,
     maxPriceEnabled = true
 }) {
-    if (!maxPriceEnabled || !(Number(maximumTripPriceCents) > 0)) {
+    if (!maxPriceEnabled || !(Number(recommendedTripPriceCents) > 0)) {
         return 0;
     }
     return seatPriceCentsFromTripPriceCents(
-        maximumTripPriceCents,
+        recommendedTripPriceCents,
         rearMaxTwoPassengers,
         totalSeats
     );
@@ -20,7 +20,7 @@ export function resolveMaximumSeatPriceCentsForComfort({
 
 export function exceedsSavedContributionForTripComfort({
     price,
-    maximumTripPriceCents,
+    recommendedTripPriceCents,
     rearMaxTwoPassengers,
     totalSeats = null,
     maxPriceEnabled,
@@ -32,7 +32,7 @@ export function exceedsSavedContributionForTripComfort({
     }
 
     const maximumSeatPriceCents = resolveMaximumSeatPriceCentsForComfort({
-        maximumTripPriceCents,
+        recommendedTripPriceCents,
         rearMaxTwoPassengers,
         totalSeats,
         maxPriceEnabled
@@ -41,6 +41,6 @@ export function exceedsSavedContributionForTripComfort({
     return exceedsMaximumSeatPrice({
         seatPriceUnits: parseSeatPriceInput(price),
         maximumSeatPriceCents,
-        maximumTripPriceCents
+        recommendedTripPriceCents
     });
 }

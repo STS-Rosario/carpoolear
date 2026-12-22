@@ -870,10 +870,10 @@ export default {
                 price: this.form.price,
                 maximumSeatPriceCents:
                     this.form.config?.module_max_price_enabled &&
-                    Number(this.form.maximum_trip_price_cents) > 0
+                    Number(this.form.recommended_trip_price_cents) > 0
                         ? resolveMaximumSeatPriceCentsForComfort({
-                              maximumTripPriceCents:
-                                  this.form.maximum_trip_price_cents,
+                              recommendedTripPriceCents:
+                                  this.form.recommended_trip_price_cents,
                               rearMaxTwoPassengers:
                                   this.form.trip.rear_max_two_passengers,
                               totalSeats: this.form.trip.total_seats,
@@ -881,7 +881,7 @@ export default {
                                   this.form.config.module_max_price_enabled
                           })
                         : this.form.maximum_seat_price_cents,
-                maximumTripPriceCents: this.form.maximum_trip_price_cents,
+                recommendedTripPriceCents: this.form.recommended_trip_price_cents,
                 rearMaxTwoPassengers: this.form.trip.rear_max_two_passengers,
                 totalSeats: this.form.trip.total_seats,
                 osmCountry: this.form.config?.osm_country,
@@ -1208,8 +1208,8 @@ export default {
             if (errors.price === 'precioMaximoExcedido') {
                 const maximumSeatPriceCents =
                     resolveMaximumSeatPriceCentsForComfort({
-                        maximumTripPriceCents:
-                            this.form.maximum_trip_price_cents,
+                        recommendedTripPriceCents:
+                            this.form.recommended_trip_price_cents,
                         rearMaxTwoPassengers:
                             this.form.trip.rear_max_two_passengers,
                         totalSeats: this.form.trip.total_seats,
@@ -1426,7 +1426,7 @@ export default {
                 price,
                 maxPriceEnabled,
                 maximumSeatPriceCents,
-                maximumTripPriceCents
+                recommendedTripPriceCents
             } = this.buildValidationContext();
             const shouldShow = shouldShowContributionExcessWarning({
                 step: this.currentStep,
@@ -1434,7 +1434,7 @@ export default {
                 price,
                 maxPriceEnabled,
                 maximumSeatPriceCents,
-                maximumTripPriceCents,
+                recommendedTripPriceCents,
                 alreadyShown: this.hasShownContributionExcessModal,
                 isEdit: this.isEditTripFlow
             });

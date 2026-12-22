@@ -660,7 +660,7 @@ export default {
             this.commentError.state = false;
         },
         'trip.rear_max_two_passengers': function() {
-            if (this.maximum_trip_price_cents > 0) {
+            if (this.recommended_trip_price_cents > 0) {
                 this.recalculateRecommendedPrice();
                 this.validatePrice();
             }
@@ -673,7 +673,7 @@ export default {
             );
             if (
                 this.config.module_max_price_enabled &&
-                this.maximum_trip_price_cents > 0
+                this.recommended_trip_price_cents > 0
             ) {
                 this.recalculateRecommendedPrice();
                 this.validatePrice();
@@ -1274,7 +1274,7 @@ export default {
                 this.trip.is_passenger == 0 &&
                 this.config.module_seat_price_enabled &&
                 this.config.module_max_price_enabled &&
-                this.maximum_trip_price_cents > 0
+                this.recommended_trip_price_cents > 0
             ) {
                 this.recalculateRecommendedPrice();
             }
@@ -1296,21 +1296,21 @@ export default {
                         seatPriceUnits: seatP,
                         maximumSeatPriceCents:
                             resolveMaximumSeatPriceCentsForComfort({
-                                maximumTripPriceCents:
-                                    this.maximum_trip_price_cents,
+                                recommendedTripPriceCents:
+                                    this.recommended_trip_price_cents,
                                 rearMaxTwoPassengers:
                                     this.trip.rear_max_two_passengers,
                                 totalSeats: this.trip.total_seats,
                                 maxPriceEnabled:
                                     this.config.module_max_price_enabled
                             }),
-                        maximumTripPriceCents: this.maximum_trip_price_cents
+                        recommendedTripPriceCents: this.recommended_trip_price_cents
                     })
                 ) {
                     const maximumSeatPriceCentsForMessage =
                         resolveMaximumSeatPriceCentsForComfort({
-                            maximumTripPriceCents:
-                                this.maximum_trip_price_cents,
+                            recommendedTripPriceCents:
+                                this.recommended_trip_price_cents,
                             rearMaxTwoPassengers:
                                 this.trip.rear_max_two_passengers,
                             totalSeats: this.trip.total_seats,
@@ -1483,15 +1483,34 @@ export default {
                         exceedsMaximumSeatPrice({
                             seatPriceUnits: returnSeatP,
                             maximumSeatPriceCents:
-                                this.maximum_return_seat_price_cents,
-                            maximumTripPriceCents:
-                                this.maximum_return_trip_price_cents
+                                resolveMaximumSeatPriceCentsForComfort({
+                                    recommendedTripPriceCents:
+                                        this.recommended_return_trip_price_cents,
+                                    rearMaxTwoPassengers:
+                                        this.otherTrip.trip.rear_max_two_passengers,
+                                    totalSeats:
+                                        this.otherTrip.trip.total_seats,
+                                    maxPriceEnabled:
+                                        this.config.module_max_price_enabled
+                                }),
+                            recommendedTripPriceCents:
+                                this.recommended_return_trip_price_cents
                         })
                     ) {
+                        const returnCapCents =
+                            resolveMaximumSeatPriceCentsForComfort({
+                                recommendedTripPriceCents:
+                                    this.recommended_return_trip_price_cents,
+                                rearMaxTwoPassengers:
+                                    this.otherTrip.trip.rear_max_two_passengers,
+                                totalSeats: this.otherTrip.trip.total_seats,
+                                maxPriceEnabled:
+                                    this.config.module_max_price_enabled
+                            });
                         globalError = true;
                         this.returnPriceError.state = true;
                         this.returnPriceError.message = this.getMaxContributionExceededMessage(
-                            this.maximum_return_seat_price_cents
+                            returnCapCents
                         );
                         this.markReturnMaxContributionExceededWarningAsShown();
                     } else {
@@ -1960,7 +1979,7 @@ export default {
             const p = parseSeatPriceInput(this.price);
             const maximumSeatPriceCentsForCheck =
                 resolveMaximumSeatPriceCentsForComfort({
-                    maximumTripPriceCents: this.maximum_trip_price_cents,
+                    recommendedTripPriceCents: this.recommended_trip_price_cents,
                     rearMaxTwoPassengers: this.trip.rear_max_two_passengers,
                     totalSeats: this.trip.total_seats,
                     maxPriceEnabled: this.config.module_max_price_enabled
@@ -1970,7 +1989,7 @@ export default {
                 exceedsMaximumSeatPrice({
                     seatPriceUnits: p,
                     maximumSeatPriceCents: maximumSeatPriceCentsForCheck,
-                    maximumTripPriceCents: this.maximum_trip_price_cents
+                    recommendedTripPriceCents: this.recommended_trip_price_cents
                 });
             const nextError = resolveLiveContributionPriceError({
                 isNegative: isNegativeSeatPriceInput(this.price),
@@ -2073,7 +2092,7 @@ export default {
             );
             if (
                 this.config.module_max_price_enabled &&
-                this.maximum_trip_price_cents > 0
+                this.recommended_trip_price_cents > 0
             ) {
                 this.recalculateRecommendedPrice();
                 this.validatePrice();
@@ -2084,7 +2103,7 @@ export default {
             this.trip.total_seats = countAvailableSeats(availability);
             if (
                 this.config.module_max_price_enabled &&
-                this.maximum_trip_price_cents > 0
+                this.recommended_trip_price_cents > 0
             ) {
                 this.recalculateRecommendedPrice();
                 this.validatePrice();
@@ -2136,17 +2155,26 @@ export default {
         },
         validateReturnPrice() {
             const p = parseSeatPriceInput(this.returnPrice);
+            const returnCapCents = resolveMaximumSeatPriceCentsForComfort({
+                recommendedTripPriceCents:
+                    this.recommended_return_trip_price_cents,
+                rearMaxTwoPassengers:
+                    this.otherTrip.trip.rear_max_two_passengers,
+                totalSeats: this.otherTrip.trip.total_seats,
+                maxPriceEnabled: this.config.module_max_price_enabled
+            });
             const exceedsMax = exceedsMaximumSeatPrice({
                 seatPriceUnits: p,
-                maximumSeatPriceCents: this.maximum_return_seat_price_cents,
-                maximumTripPriceCents: this.maximum_return_trip_price_cents
+                maximumSeatPriceCents: returnCapCents,
+                recommendedTripPriceCents:
+                    this.recommended_return_trip_price_cents
             });
             const nextError = resolveLiveContributionPriceError({
                 isNegative: isNegativeSeatPriceInput(this.returnPrice),
                 exceedsMax,
                 negativeMessage: this.$t('contribucionPorPersonaNegativa'),
                 maxExceededMessage: this.getMaxContributionExceededMessage(
-                    this.maximum_return_seat_price_cents
+                    returnCapCents
                 )
             });
             this.returnPriceError.state = nextError.state;

@@ -7,30 +7,30 @@ import {
 describe('trip maximum seat price on edit save', () => {
     describe('resolveMaximumSeatPriceCentsForComfort', () => {
         it('matches displayed máxima when switching from four- to five-seat layout (~$15.500 → ~$12.452)', () => {
-            const maximumTripPriceCents = 6_226_000;
+            const recommendedTripPriceCents = 6_226_160;
             const fourSeatCap = resolveMaximumSeatPriceCentsForComfort({
-                maximumTripPriceCents,
+                recommendedTripPriceCents,
                 rearMaxTwoPassengers: true
             });
             const fiveSeatCap = resolveMaximumSeatPriceCentsForComfort({
-                maximumTripPriceCents,
+                recommendedTripPriceCents,
                 rearMaxTwoPassengers: false
             });
 
-            expect(fourSeatCap).toBe(1_556_500);
-            expect(fiveSeatCap).toBe(1_245_200);
+            expect(fourSeatCap).toBe(1_556_540);
+            expect(fiveSeatCap).toBe(1_245_232);
         });
     });
 
     describe('exceedsSavedContributionForTripComfort', () => {
-        const maximumTripPriceCents = 6_226_000;
+        const recommendedTripPriceCents = 6_226_160;
         const keptContribution = '15000';
 
         it('allows the stored contribution while the trip still uses four-seat pricing', () => {
             expect(
                 exceedsSavedContributionForTripComfort({
                     price: keptContribution,
-                    maximumTripPriceCents,
+                    recommendedTripPriceCents,
                     rearMaxTwoPassengers: true,
                     maxPriceEnabled: true,
                     seatPriceEnabled: true,
@@ -43,9 +43,23 @@ describe('trip maximum seat price on edit save', () => {
             expect(
                 exceedsSavedContributionForTripComfort({
                     price: keptContribution,
-                    maximumTripPriceCents,
+                    recommendedTripPriceCents,
                     rearMaxTwoPassengers: false,
                     totalSeats: 5,
+                    maxPriceEnabled: true,
+                    seatPriceEnabled: true,
+                    isPassenger: false
+                })
+            ).toBe(true);
+        });
+
+        it('rejects trip 240 edit payload (four offered seats, five lugares layout)', () => {
+            expect(
+                exceedsSavedContributionForTripComfort({
+                    price: keptContribution,
+                    recommendedTripPriceCents,
+                    rearMaxTwoPassengers: false,
+                    totalSeats: 4,
                     maxPriceEnabled: true,
                     seatPriceEnabled: true,
                     isPassenger: false
@@ -57,7 +71,7 @@ describe('trip maximum seat price on edit save', () => {
             expect(
                 exceedsSavedContributionForTripComfort({
                     price: keptContribution,
-                    maximumTripPriceCents,
+                    recommendedTripPriceCents,
                     rearMaxTwoPassengers: true,
                     totalSeats: 5,
                     maxPriceEnabled: true,

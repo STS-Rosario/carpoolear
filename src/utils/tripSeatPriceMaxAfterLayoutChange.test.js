@@ -23,14 +23,14 @@ describe('seat price max after increasing offered seats / layout', () => {
             exceedsMaximumSeatPrice({
                 seatPriceUnits: keptPriceUnits,
                 maximumSeatPriceCents: maxWithFourComfort,
-                maximumTripPriceCents: tripMaximumCents
+                recommendedTripPriceCents: tripMaximumCents
             })
         ).toBe(false);
         expect(
             exceedsMaximumSeatPrice({
                 seatPriceUnits: keptPriceUnits,
                 maximumSeatPriceCents: maxWithFiveComfort,
-                maximumTripPriceCents: tripMaximumCents
+                recommendedTripPriceCents: tripMaximumCents
             })
         ).toBe(true);
     });

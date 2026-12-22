@@ -383,7 +383,27 @@ describe('tripCreationSteps validateStep', () => {
                 maxPriceEnabled: true,
                 price: '15000',
                 maximumSeatPriceCents: 1_240_000,
-                maximumTripPriceCents: 6_200_000,
+                recommendedTripPriceCents: 6_200_000,
+                noCobrarSena: true,
+                noLucrar: true
+            })
+        ).toEqual({
+            valid: false,
+            errors: { price: 'precioMaximoExcedido' }
+        });
+    });
+
+    it('rejects trip 240 contribution when five lugares layout uses four offered seats', () => {
+        expect(
+            validateStep(STEP.CONTRIBUTION, {
+                isPassenger: false,
+                seatPriceEnabled: true,
+                maxPriceEnabled: true,
+                price: '15000',
+                maximumSeatPriceCents: 1_556_540,
+                recommendedTripPriceCents: 6_226_160,
+                rearMaxTwoPassengers: false,
+                totalSeats: 4,
                 noCobrarSena: true,
                 noLucrar: true
             })
@@ -401,7 +421,7 @@ describe('tripCreationSteps validateStep', () => {
                 maxPriceEnabled: true,
                 price: '15000',
                 maximumSeatPriceCents: 1_556_500,
-                maximumTripPriceCents: 6_226_000,
+                recommendedTripPriceCents: 6_226_160,
                 rearMaxTwoPassengers: false,
                 totalSeats: 5,
                 noCobrarSena: true,
@@ -421,7 +441,7 @@ describe('tripCreationSteps validateStep', () => {
                 maxPriceEnabled: true,
                 price: '15000',
                 maximumSeatPriceCents: 1_556_500,
-                maximumTripPriceCents: 6_226_000,
+                recommendedTripPriceCents: 6_226_160,
                 rearMaxTwoPassengers: true,
                 totalSeats: 5,
                 noCobrarSena: true,
