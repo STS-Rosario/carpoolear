@@ -158,7 +158,7 @@ describe('Trip card quick free seats stepper', () => {
         await flushPromises();
 
         const okButton = wrapper.get(
-            '#trip-seat-capacity-exceeded-modal button.trip-seat-capacity-modal__ok'
+            '#trip-seat-capacity-exceeded-modal button'
         );
         await okButton.trigger('click');
         await flushPromises();

@@ -8,6 +8,26 @@
             :clickOutside="closeModal.bind(this)"
             @click.stop
         ></tripDisplay>
+        <modal
+            v-if="showSeatCapacityExceededModal"
+            name="trip-seat-capacity-exceeded-modal"
+            @close="closeSeatCapacityExceededModal"
+        >
+            <template #body>
+                <p class="trip-seat-capacity-modal__message">
+                    {{ $t('tripSeatCapacityExceededMessage') }}
+                </p>
+            </template>
+            <template #footer>
+                <AppButton
+                    variant="secondary"
+                    class="trip-seat-capacity-modal__ok"
+                    @click="closeSeatCapacityExceededModal"
+                >
+                    {{ $t('tripSeatCapacityExceededOk') }}
+                </AppButton>
+            </template>
+        </modal>
         <div
             class="trip"
             :class="{
@@ -110,13 +130,7 @@
                                     type="button"
                                     :aria-label="$t('aumentarCantidadAsientos')"
                                     v-on:click.stop="changeSeatsNumber(1)"
-                                    :disabled="
-                                        sending ||
-                                        !canIncreaseFreeSeats(
-                                            trip.total_seats,
-                                            tripSeatCapacityMax
-                                        )
-                                    "
+                                    :disabled="sending"
                                     class="btn btn-default"
                                 >
                                     +
@@ -156,6 +170,7 @@ import tripDisplay from './TripDisplay';
 import WeeklySchedule from '../elements/WeeklySchedule';
 import TripCardShell from '../elements/TripCardShell.vue';
 import AppButton from '../ui/AppButton.vue';
+import modal from '../Modal';
 import dayjs from '../../dayjs';
 import { userRatingsFromProfile } from '../../utils/tripRating';
 import { shouldShowSelladoPending } from '../../utils/tripSelladoDisplay';
@@ -165,7 +180,7 @@ import { formatTripCardDate, formatTripCardTime } from '../../utils/tripCardDisp
 import { normalizeTripsCount } from '../../utils/profileMemberStats.js';
 import {
     canDecreaseFreeSeats,
-    canIncreaseFreeSeats,
+    shouldBlockSeatIncrease,
     tripMaxTotalSeats
 } from '../../utils/tripFreeSeats.js';
 
@@ -205,8 +220,11 @@ export default {
 
     methods: {
         canDecreaseFreeSeats,
-        canIncreaseFreeSeats,
+        shouldBlockSeatIncrease,
         tripMaxTotalSeats,
+        closeSeatCapacityExceededModal() {
+            this.showSeatCapacityExceededModal = false;
+        },
         ...mapActions(useTripsStore, {
             changeSeats: 'changeSeats',
             remove: 'remove'
@@ -269,6 +287,16 @@ export default {
             this.goToDetail(false);
         },
         changeSeatsNumber: function (increment) {
+            if (
+                shouldBlockSeatIncrease(
+                    increment,
+                    this.trip.total_seats,
+                    this.tripSeatCapacityMax
+                )
+            ) {
+                this.showSeatCapacityExceededModal = true;
+                return;
+            }
             this.sending = true;
             let data = {
                 id: this.trip.id,
@@ -302,10 +330,8 @@ export default {
                                     );
                                     break;
                                 case 'trip_seats_exceeds_max':
-                                    errorMessage = this.$t(
-                                        'masDeCuatroAsientos'
-                                    );
-                                    break;
+                                    this.showSeatCapacityExceededModal = true;
+                                    return;
                                 case 'trip_invalid_seats':
                                     errorMessage = this.$t(
                                         'noPuedesDisminuirAsientos'
@@ -368,6 +394,7 @@ export default {
             sending: false,
             seats_available: 0,
             seatCapacityMax: 0,
+            showSeatCapacityExceededModal: false,
             showTrip: false
         };
     },
@@ -485,7 +512,8 @@ export default {
         tripDisplay,
         WeeklySchedule,
         TripCardShell,
-        AppButton
+        AppButton,
+        modal
     },
     mounted() {
         this.seats_available = this.trip.seats_available;

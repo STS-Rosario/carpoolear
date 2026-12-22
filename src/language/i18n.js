@@ -452,6 +452,9 @@ const messages = {
             'La cantidad de asientos no puede ser menor a cero.',
         masDeCuatroAsientos:
             'Un viaje no puede tener más de 4 asientos disponibles.',
+        tripSeatCapacityExceededMessage:
+            'No podes superar la cantidad de asientos que definiste para el auto, tenés que editar viaje para poder hacerlo',
+        tripSeatCapacityExceededOk: 'OK',
         noPuedesDisminuirAsientos:
             'Ya tienes pasajeros subidos no puedes disminuir la cantidad de asientos.',
         errorACambiarAsientos:
@@ -4912,6 +4915,9 @@ const messages = {
         aumentarAsientos: 'Increase the number of seats by one',
         asientosMenorACero: 'The number of seats cannot be less than zero.',
         masDeCuatroAsientos: 'A trip cannot have more than 4 available seats.',
+        tripSeatCapacityExceededMessage:
+            'You cannot exceed the number of seats you set for the car; edit the trip to change it.',
+        tripSeatCapacityExceededOk: 'OK',
         noPuedesDisminuirAsientos:
             'You already have passengers on board, you cannot decrease the number of seats.',
         errorACambiarAsientos:
