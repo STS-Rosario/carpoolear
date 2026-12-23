@@ -375,6 +375,23 @@ describe('tripCreationSteps validateStep', () => {
         ).toBe(true);
     });
 
+    it('allows contribution above recommended cap when below maximum_trip_price cap', () => {
+        expect(
+            validateStep(STEP.CONTRIBUTION, {
+                isPassenger: false,
+                seatPriceEnabled: true,
+                maxPriceEnabled: true,
+                price: '16000',
+                maximumTripPriceCents: 7_297_139,
+                recommendedTripPriceCents: 6_345_351,
+                rearMaxTwoPassengers: true,
+                totalSeats: 4,
+                noCobrarSena: true,
+                noLucrar: true
+            })
+        ).toEqual({ valid: true, errors: {} });
+    });
+
     it('rejects contribution above a lowered per-seat maximum on the contribution step', () => {
         expect(
             validateStep(STEP.CONTRIBUTION, {
@@ -399,9 +416,9 @@ describe('tripCreationSteps validateStep', () => {
                 isPassenger: false,
                 seatPriceEnabled: true,
                 maxPriceEnabled: true,
-                price: '15000',
-                maximumSeatPriceCents: 1_556_540,
-                recommendedTripPriceCents: 6_226_160,
+                price: '16000',
+                maximumTripPriceCents: 7_297_139,
+                recommendedTripPriceCents: 6_345_351,
                 rearMaxTwoPassengers: false,
                 totalSeats: 4,
                 noCobrarSena: true,
@@ -419,9 +436,9 @@ describe('tripCreationSteps validateStep', () => {
                 isPassenger: false,
                 seatPriceEnabled: true,
                 maxPriceEnabled: true,
-                price: '15000',
-                maximumSeatPriceCents: 1_556_500,
-                recommendedTripPriceCents: 6_226_160,
+                price: '16000',
+                maximumTripPriceCents: 7_297_139,
+                recommendedTripPriceCents: 6_345_351,
                 rearMaxTwoPassengers: false,
                 totalSeats: 5,
                 noCobrarSena: true,
@@ -439,9 +456,9 @@ describe('tripCreationSteps validateStep', () => {
                 isPassenger: false,
                 seatPriceEnabled: true,
                 maxPriceEnabled: true,
-                price: '15000',
-                maximumSeatPriceCents: 1_556_500,
-                recommendedTripPriceCents: 6_226_160,
+                price: '16000',
+                maximumTripPriceCents: 7_297_139,
+                recommendedTripPriceCents: 6_345_351,
                 rearMaxTwoPassengers: true,
                 totalSeats: 5,
                 noCobrarSena: true,
