@@ -2,17 +2,32 @@ import { exceedsMaximumSeatPrice } from './tripMaxPriceValidation.js';
 import { parseSeatPriceInput } from './tripSeatPrice.js';
 import { seatPriceCentsFromTripPriceCents } from './tripPriceOccupants.js';
 
+export function resolveTripPriceCentsForLegalCap({
+    maximumTripPriceCents = 0,
+    recommendedTripPriceCents = 0
+}) {
+    if (Number(maximumTripPriceCents) > 0) {
+        return Number(maximumTripPriceCents);
+    }
+    return Number(recommendedTripPriceCents);
+}
+
 export function resolveMaximumSeatPriceCentsForComfort({
-    recommendedTripPriceCents,
+    maximumTripPriceCents = 0,
+    recommendedTripPriceCents = 0,
     rearMaxTwoPassengers,
     totalSeats = null,
     maxPriceEnabled = true
 }) {
-    if (!maxPriceEnabled || !(Number(recommendedTripPriceCents) > 0)) {
+    const tripPriceCents = resolveTripPriceCentsForLegalCap({
+        maximumTripPriceCents,
+        recommendedTripPriceCents
+    });
+    if (!maxPriceEnabled || !(tripPriceCents > 0)) {
         return 0;
     }
     return seatPriceCentsFromTripPriceCents(
-        recommendedTripPriceCents,
+        tripPriceCents,
         rearMaxTwoPassengers,
         totalSeats
     );
@@ -20,7 +35,8 @@ export function resolveMaximumSeatPriceCentsForComfort({
 
 export function exceedsSavedContributionForTripComfort({
     price,
-    recommendedTripPriceCents,
+    maximumTripPriceCents = 0,
+    recommendedTripPriceCents = 0,
     rearMaxTwoPassengers,
     totalSeats = null,
     maxPriceEnabled,
@@ -32,6 +48,7 @@ export function exceedsSavedContributionForTripComfort({
     }
 
     const maximumSeatPriceCents = resolveMaximumSeatPriceCentsForComfort({
+        maximumTripPriceCents,
         recommendedTripPriceCents,
         rearMaxTwoPassengers,
         totalSeats,
@@ -41,6 +58,7 @@ export function exceedsSavedContributionForTripComfort({
     return exceedsMaximumSeatPrice({
         seatPriceUnits: parseSeatPriceInput(price),
         maximumSeatPriceCents,
+        maximumTripPriceCents,
         recommendedTripPriceCents
     });
 }

@@ -391,6 +391,7 @@ function validateContribution({
     maxPriceEnabled = false,
     price = '',
     maximumSeatPriceCents = 0,
+    maximumTripPriceCents = 0,
     recommendedTripPriceCents = 0,
     rearMaxTwoPassengers,
     totalSeats = null,
@@ -414,11 +415,16 @@ function validateContribution({
             errors: { price: 'contribucionPorPersonaNegativa' }
         };
     }
+    const tripPriceCentsForCap =
+        Number(maximumTripPriceCents) > 0
+            ? Number(maximumTripPriceCents)
+            : Number(recommendedTripPriceCents);
     const effectiveMaximumSeatPriceCents =
         maxPriceEnabled &&
-        recommendedTripPriceCents > 0 &&
+        tripPriceCentsForCap > 0 &&
         typeof rearMaxTwoPassengers !== 'undefined'
             ? resolveMaximumSeatPriceCentsForComfort({
+                maximumTripPriceCents,
                 recommendedTripPriceCents,
                 rearMaxTwoPassengers,
                 totalSeats,
@@ -431,6 +437,7 @@ function validateContribution({
         exceedsMaximumSeatPrice({
             seatPriceUnits: seatP,
             maximumSeatPriceCents: effectiveMaximumSeatPriceCents,
+            maximumTripPriceCents,
             recommendedTripPriceCents
         })
     ) {

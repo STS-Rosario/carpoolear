@@ -1,9 +1,14 @@
 export function exceedsMaximumSeatPrice({
     seatPriceUnits,
     maximumSeatPriceCents,
-    recommendedTripPriceCents
+    maximumTripPriceCents = 0,
+    recommendedTripPriceCents = 0
 }) {
-    if (recommendedTripPriceCents <= 0) {
+    const tripPriceCents =
+        Number(maximumTripPriceCents) > 0
+            ? Number(maximumTripPriceCents)
+            : Number(recommendedTripPriceCents);
+    if (tripPriceCents <= 0) {
         return false;
     }
     if (seatPriceUnits === null) {
