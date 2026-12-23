@@ -1,13 +1,15 @@
+import { resolveTripPriceCentsForLegalCap } from './tripPriceLegalCap.js';
+
 export function exceedsMaximumSeatPrice({
     seatPriceUnits,
     maximumSeatPriceCents,
     maximumTripPriceCents = 0,
     recommendedTripPriceCents = 0
 }) {
-    const tripPriceCents =
-        Number(maximumTripPriceCents) > 0
-            ? Number(maximumTripPriceCents)
-            : Number(recommendedTripPriceCents);
+    const tripPriceCents = resolveTripPriceCentsForLegalCap({
+        maximumTripPriceCents,
+        recommendedTripPriceCents
+    });
     if (tripPriceCents <= 0) {
         return false;
     }

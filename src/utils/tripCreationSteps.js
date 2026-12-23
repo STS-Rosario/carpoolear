@@ -8,6 +8,7 @@ import {
 } from './tripSeatPrice.js';
 import { exceedsMaximumSeatPrice } from './tripMaxPriceValidation.js';
 import { resolveMaximumSeatPriceCentsForComfort } from './tripMaximumSeatPriceForSave.js';
+import { resolveTripPriceCentsForLegalCap } from './tripPriceLegalCap.js';
 import { hasTooManyForeignTripEndpoints } from './tripForeignEndpointsValidation.js';
 
 export const STEP = {
@@ -415,10 +416,10 @@ function validateContribution({
             errors: { price: 'contribucionPorPersonaNegativa' }
         };
     }
-    const tripPriceCentsForCap =
-        Number(maximumTripPriceCents) > 0
-            ? Number(maximumTripPriceCents)
-            : Number(recommendedTripPriceCents);
+    const tripPriceCentsForCap = resolveTripPriceCentsForLegalCap({
+        maximumTripPriceCents,
+        recommendedTripPriceCents
+    });
     const effectiveMaximumSeatPriceCents =
         maxPriceEnabled &&
         tripPriceCentsForCap > 0 &&
