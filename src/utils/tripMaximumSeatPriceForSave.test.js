@@ -4,33 +4,59 @@ import {
     resolveMaximumSeatPriceCentsForComfort
 } from './tripMaximumSeatPriceForSave.js';
 
+const RECOMMENDED_TRIP_PRICE_CENTS = 6_345_351;
+const MAXIMUM_TRIP_PRICE_CENTS = 7_297_139;
+
 describe('trip maximum seat price on edit save', () => {
     describe('resolveMaximumSeatPriceCentsForComfort', () => {
-        it('matches displayed máxima when switching from four- to five-seat layout (~$15.500 → ~$12.452)', () => {
-            const recommendedTripPriceCents = 6_226_160;
+        it('uses maximum_trip_price_cents for the legal per-seat cap (comfort layout)', () => {
+            expect(
+                resolveMaximumSeatPriceCentsForComfort({
+                    maximumTripPriceCents: MAXIMUM_TRIP_PRICE_CENTS,
+                    rearMaxTwoPassengers: true,
+                    totalSeats: 4
+                })
+            ).toBe(1_824_285);
+        });
+
+        it('matches displayed máxima when switching from four- to five-seat layout', () => {
             const fourSeatCap = resolveMaximumSeatPriceCentsForComfort({
-                recommendedTripPriceCents,
+                maximumTripPriceCents: MAXIMUM_TRIP_PRICE_CENTS,
                 rearMaxTwoPassengers: true
             });
             const fiveSeatCap = resolveMaximumSeatPriceCentsForComfort({
-                recommendedTripPriceCents,
+                maximumTripPriceCents: MAXIMUM_TRIP_PRICE_CENTS,
                 rearMaxTwoPassengers: false
             });
 
-            expect(fourSeatCap).toBe(1_556_540);
-            expect(fiveSeatCap).toBe(1_245_232);
+            expect(fourSeatCap).toBe(1_824_285);
+            expect(fiveSeatCap).toBe(1_459_428);
         });
     });
 
     describe('exceedsSavedContributionForTripComfort', () => {
-        const recommendedTripPriceCents = 6_226_160;
-        const keptContribution = '15000';
+        const keptContribution = '16000';
+
+        it('allows contribution above recommended cap when still below maximum cap', () => {
+            expect(
+                exceedsSavedContributionForTripComfort({
+                    price: keptContribution,
+                    maximumTripPriceCents: MAXIMUM_TRIP_PRICE_CENTS,
+                    recommendedTripPriceCents: RECOMMENDED_TRIP_PRICE_CENTS,
+                    rearMaxTwoPassengers: true,
+                    totalSeats: 4,
+                    maxPriceEnabled: true,
+                    seatPriceEnabled: true,
+                    isPassenger: false
+                })
+            ).toBe(false);
+        });
 
         it('allows the stored contribution while the trip still uses four-seat pricing', () => {
             expect(
                 exceedsSavedContributionForTripComfort({
-                    price: keptContribution,
-                    recommendedTripPriceCents,
+                    price: '15000',
+                    maximumTripPriceCents: MAXIMUM_TRIP_PRICE_CENTS,
                     rearMaxTwoPassengers: true,
                     maxPriceEnabled: true,
                     seatPriceEnabled: true,
@@ -43,7 +69,7 @@ describe('trip maximum seat price on edit save', () => {
             expect(
                 exceedsSavedContributionForTripComfort({
                     price: keptContribution,
-                    recommendedTripPriceCents,
+                    maximumTripPriceCents: MAXIMUM_TRIP_PRICE_CENTS,
                     rearMaxTwoPassengers: false,
                     totalSeats: 5,
                     maxPriceEnabled: true,
@@ -57,7 +83,7 @@ describe('trip maximum seat price on edit save', () => {
             expect(
                 exceedsSavedContributionForTripComfort({
                     price: keptContribution,
-                    recommendedTripPriceCents,
+                    maximumTripPriceCents: MAXIMUM_TRIP_PRICE_CENTS,
                     rearMaxTwoPassengers: false,
                     totalSeats: 4,
                     maxPriceEnabled: true,
@@ -71,7 +97,7 @@ describe('trip maximum seat price on edit save', () => {
             expect(
                 exceedsSavedContributionForTripComfort({
                     price: keptContribution,
-                    recommendedTripPriceCents,
+                    maximumTripPriceCents: MAXIMUM_TRIP_PRICE_CENTS,
                     rearMaxTwoPassengers: true,
                     totalSeats: 5,
                     maxPriceEnabled: true,
