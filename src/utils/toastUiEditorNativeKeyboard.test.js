@@ -1,3 +1,6 @@
+/**
+ * @vitest-environment happy-dom
+ */
 import { describe, expect, it, vi } from 'vitest';
 import {
     ensureToastUiEditorShowsSoftKeyboard,
@@ -17,7 +20,6 @@ describe('resolveToastUiEditorFocusElement', () => {
     it('falls back to the markdown textarea', () => {
         const mount = document.createElement('div');
         const textarea = document.createElement('textarea');
-        textarea.className = 'toastui-editor-pseudo-clipboard';
         mount.appendChild(textarea);
 
         expect(resolveToastUiEditorFocusElement(mount)).toBe(textarea);
