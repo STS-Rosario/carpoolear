@@ -17,9 +17,9 @@ describe('shouldHideIdentityValidationCountdownBanner', () => {
             'admin-support-ticket-new',
             'admin-support-ticket-detail'
         ];
-        for (const routeName of hidden) {
+        hidden.forEach((routeName) => {
             expect(shouldHideIdentityValidationCountdownBanner(routeName)).toBe(true);
-        }
+        });
     });
 
     it('shows on other routes so users still see the verification reminder', () => {
