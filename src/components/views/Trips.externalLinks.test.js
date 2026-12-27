@@ -119,35 +119,7 @@ describe('Trips external links', () => {
         vi.unstubAllEnvs();
     });
 
-    it('on ios the Donar button opens /aportar in Safari without the nonexistent App.openUrl', async () => {
-        setPlatform('ios');
-        const { wrapper } = await mountTrips();
-
-        await buttonWithText(wrapper, 'donar').trigger('click');
-        await flushPromises();
-
-        expect(consoleError).not.toHaveBeenCalled();
-        expect(open).toHaveBeenCalledWith(
-            'https://carpoolear.com.ar/aportar?u=42',
-            '_blank'
-        );
-    });
-
-    it('on ios "por qué aportar" opens in Safari without the nonexistent App.openUrl', async () => {
-        setPlatform('ios');
-        const { wrapper } = await mountTrips();
-
-        await linkWithText(wrapper, 'porQueDonar').trigger('click');
-        await flushPromises();
-
-        expect(consoleError).not.toHaveBeenCalled();
-        expect(open).toHaveBeenCalledWith(
-            'https://carpoolear.com.ar/aportar?u=42',
-            '_blank'
-        );
-    });
-
-    it.each(['web', 'android'])(
+    it.each(['web', 'android', 'ios'])(
         'on %s "por qué aportar" (logged in) opens the in-app donation page',
         async (platform) => {
             setPlatform(platform);
@@ -161,7 +133,7 @@ describe('Trips external links', () => {
         }
     );
 
-    it.each(['web', 'android'])(
+    it.each(['web', 'android', 'ios'])(
         'on %s the Donar button (logged in) opens the in-app donation page instead of the modal',
         async (platform) => {
             setPlatform(platform);
