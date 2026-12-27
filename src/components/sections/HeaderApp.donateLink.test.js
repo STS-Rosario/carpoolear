@@ -100,7 +100,7 @@ describe('HeaderApp Aportar button', () => {
         setPlatform('web');
     });
 
-    it.each(['web', 'android'])(
+    it.each(['web', 'android', 'ios'])(
         'on %s opens the in-app donation page with the router (no reload)',
         async (platform) => {
             setPlatform(platform);
@@ -121,16 +121,6 @@ describe('HeaderApp Aportar button', () => {
             expect(currentRouter.currentRoute.value.name).toBe('donate');
         }
     );
-
-    it('on ios keeps pointing to the remote /aportar site', async () => {
-        setPlatform('ios');
-        const wrapper = await mountLoggedInMobileHeader();
-
-        expectDonateButtonsToLinkTo(
-            wrapper,
-            'https://www.carpoolear.com.ar/aportar'
-        );
-    });
 
     it('on web opens the in-app donation page for logged-out visitors', async () => {
         setPlatform('web');
