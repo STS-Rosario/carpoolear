@@ -450,12 +450,7 @@ export default {
                 : '';
         },
         donationLinkProps() {
-            // Web and Android stay in the app so guests can make a one-time aporte.
-            // iOS native still opens the website /aportar page (see resolveExternalUrl).
-            if (!isIOSCapacitor()) {
-                return { to: { name: 'donate' } };
-            }
-            return { href: resolveExternalUrl('/aportar') };
+            return { to: { name: 'donate' } };
         },
         mobileUtilityHeaderButtons() {
             if (!this.isMobile) {
