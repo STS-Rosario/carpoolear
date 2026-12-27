@@ -338,11 +338,7 @@ import HeaderMenuDropdown from './HeaderMenuDropdown.vue';
 import DonationAfterRatingHeader from './DonationAfterRatingHeader.vue';
 import svgItem from '../SvgItem';
 import AppButton from '../ui/AppButton.vue';
-import {
-    isIOSCapacitor,
-    shouldHideDonationOnIOSCapacitor
-} from '../../services/capacitor.js';
-import { resolveExternalUrl } from '../../utils/externalLink.js';
+import { shouldHideDonationOnIOSCapacitor } from '../../services/capacitor.js';
 import { UserApi } from '../../services/api';
 import {
     persistLocaleChoice,

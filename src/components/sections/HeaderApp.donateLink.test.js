@@ -82,14 +82,6 @@ async function mountLoggedInMobileHeader({ user = { id: 42, name: 'Ana' } } = {}
     });
 }
 
-/** Both Aportar buttons (branded mobile bar and desktop bar) link to `href`. */
-function expectDonateButtonsToLinkTo(wrapper, href) {
-    const hrefs = wrapper
-        .findAll('a.app-button--header-donate')
-        .map((link) => link.attributes('href'));
-    expect(hrefs).toEqual([href, href]);
-}
-
 describe('HeaderApp Aportar button', () => {
     beforeEach(() => {
         vi.stubEnv('VITE_API_URL', 'https://www.carpoolear.com.ar');
