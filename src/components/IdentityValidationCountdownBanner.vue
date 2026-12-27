@@ -14,6 +14,7 @@
 import { mapState } from 'pinia';
 import { useAuthStore } from '../stores/auth';
 import { isIdentityValidationCountdownScenario } from '../utils/identityValidationPrompt';
+import { shouldHideIdentityValidationCountdownBanner } from '../utils/identityValidationCountdownBannerRoute';
 
 export default {
     name: 'IdentityValidationCountdownBanner',
@@ -29,6 +30,9 @@ export default {
             appConfig: 'appConfig'
         }),
         visible() {
+            if (shouldHideIdentityValidationCountdownBanner(this.$route?.name)) {
+                return false;
+            }
             return isIdentityValidationCountdownScenario(this.user, this.appConfig);
         },
         deadlineEndOfDay() {

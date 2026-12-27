@@ -9,6 +9,8 @@
 <script>
 import Editor from '@toast-ui/editor';
 import '@toast-ui/editor/dist/toastui-editor.css';
+import { Capacitor } from '@capacitor/core';
+import { ensureToastUiEditorShowsSoftKeyboard } from '../../utils/toastUiEditorNativeKeyboard';
 
 const EDITOR_EVENTS = [
     'load',
@@ -59,7 +61,8 @@ export default {
     },
     data() {
         return {
-            editor: null
+            editor: null,
+            removeNativeKeyboardHandlers: null
         };
     },
     computed: {
@@ -107,8 +110,13 @@ export default {
             el: this.$refs.mount,
             ...this.editorConstructorOptions
         });
+        this.installNativeKeyboardHandlers();
     },
     beforeUnmount() {
+        if (typeof this.removeNativeKeyboardHandlers === 'function') {
+            this.removeNativeKeyboardHandlers();
+            this.removeNativeKeyboardHandlers = null;
+        }
         if (!this.editor) {
             return;
         }
@@ -124,6 +132,33 @@ export default {
                 return null;
             }
             return this.editor[method](...args);
+        },
+        installNativeKeyboardHandlers() {
+            const mount = this.$refs.mount;
+            if (!mount) {
+                return;
+            }
+            const openKeyboard = (event) => {
+                if (
+                    event?.target &&
+                    typeof event.target.closest === 'function' &&
+                    event.target.closest('.toastui-editor-toolbar')
+                ) {
+                    return;
+                }
+                ensureToastUiEditorShowsSoftKeyboard({
+                    mountEl: mount,
+                    invokeFocus: () => this.invoke('focus'),
+                    platform: Capacitor.getPlatform(),
+                    isNativePlatform: Capacitor.isNativePlatform()
+                });
+            };
+            mount.addEventListener('touchend', openKeyboard, { passive: true });
+            mount.addEventListener('click', openKeyboard);
+            this.removeNativeKeyboardHandlers = () => {
+                mount.removeEventListener('touchend', openKeyboard);
+                mount.removeEventListener('click', openKeyboard);
+            };
         }
     }
 };

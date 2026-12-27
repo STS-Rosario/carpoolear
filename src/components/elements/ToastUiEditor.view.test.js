@@ -32,6 +32,15 @@ describe('ToastUiEditor resizable', () => {
     });
 });
 
+describe('ToastUiEditor Android keyboard', () => {
+    it('re-focuses the editable surface on native Android taps', () => {
+        expect(componentSource).toContain('ensureToastUiEditorShowsSoftKeyboard');
+        expect(componentSource).toContain('installNativeKeyboardHandlers');
+        expect(componentSource).toContain("mount.addEventListener('touchend', openKeyboard");
+        expect(componentSource).toContain("mount.addEventListener('click', openKeyboard");
+    });
+});
+
 describe('ToastUiEditor heading dropdown', () => {
     it('forces readable text in the heading picker popup', () => {
         expect(componentSource).toContain('toastui-editor-popup-add-heading');
