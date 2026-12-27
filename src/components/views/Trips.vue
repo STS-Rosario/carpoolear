@@ -1031,16 +1031,6 @@ export default {
             this.alreadySubscribe = false;
         },
         onDonate() {
-            // if we're in Capacitor iOS, do not show the modal, just open the link in the browser
-            if (isIOSCapacitor()) {
-                openExternalUrl(
-                    appendDonationTrackingUserId(
-                        'https://carpoolear.com.ar/aportar',
-                        this.user && this.user.id
-                    )
-                );
-                return;
-            }
             if (this.user) {
                 this.$router.push({ name: 'donate' });
                 return;
@@ -1048,7 +1038,7 @@ export default {
             this.showModal = true;
         },
         onWhyDonate(websiteUrl) {
-            if (this.user && !isIOSCapacitor()) {
+            if (this.user) {
                 this.$router.push({ name: 'donate' });
                 return;
             }
