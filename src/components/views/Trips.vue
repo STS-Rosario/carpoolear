@@ -570,14 +570,9 @@ import dialogs from '../../services/dialogs.js';
 import push from '../../cordova/push-capacitor.js';
 import modal from '../Modal';
 import DonationAmountPicker from '../elements/DonationAmountPicker.vue';
-import { appendDonationTrackingUserId } from '../../utils/donationOptions.js';
 import { startDonationCheckout } from '../../utils/donationCheckout.js';
 import { isActiveClubCarpoolearMember } from '../../utils/clubCarpoolearMember.js';
-import { Capacitor } from '@capacitor/core';
-import {
-    isIOSCapacitor,
-    shouldHideDonationOnIOSCapacitor
-} from '../../services/capacitor.js';
+import { shouldHideDonationOnIOSCapacitor } from '../../services/capacitor.js';
 import {
     shouldShowAppBanner,
     resolveAppBannerAsset,
@@ -1284,9 +1279,6 @@ export default {
 
         showingTrips() {
             return !this.isMobile || !this.lookSearch;
-        },
-        isIOSCapacitor() {
-            return Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'ios';
         },
         showAppBanner() {
             const banner = this.appConfig && this.appConfig.banner;
