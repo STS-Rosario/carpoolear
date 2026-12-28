@@ -27,13 +27,21 @@ describe('DonationAfterRating page content', () => {
         );
         expect(viewSource).toContain('donation-after-rating__benefits');
         expect(viewSource).toContain('padding-inline-start: 2rem');
-        expect(viewSource).toContain('list-style-position: inside');
         expect(viewSource).toContain('DONATION_AFTER_RATING_BENEFIT_KEYS');
         expect(viewSource.indexOf('DonationAfterRatingHero')).toBeLessThan(
             viewSource.indexOf('donation-after-rating__cta')
         );
         expect(viewSource.indexOf('donation-after-rating__cta')).toBeLessThan(
             viewSource.indexOf('DonationAmountPicker')
+        );
+    });
+
+    it('keeps mobile benefit bullets inset and clears the tab bar above amount radios', () => {
+        expect(viewSource).toMatch(
+            /@media \(max-width: 767px\)[\s\S]*\.donation-after-rating__benefits[\s\S]*list-style-position:\s*outside/
+        );
+        expect(viewSource).toMatch(
+            /@media \(max-width: 767px\)[\s\S]*\.donation-after-rating__donation[\s\S]*var\(--app-mobile-footer-offset\)/
         );
     });
 

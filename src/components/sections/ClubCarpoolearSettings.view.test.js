@@ -61,6 +61,15 @@ describe('ClubCarpoolearSettings page', () => {
         expect(viewSource).toContain("source: 'mi_cuenta_club'");
     });
 
+    it('insets mobile benefit bullets and pads above the tab bar', () => {
+        expect(viewSource).toMatch(
+            /@media \(max-width: 767px\)[\s\S]*\.club-carpoolear-settings__benefits[\s\S]*list-style-position:\s*outside/
+        );
+        expect(viewSource).toMatch(
+            /@media \(max-width: 767px\)[\s\S]*\.club-carpoolear-settings-page__card[\s\S]*var\(--app-mobile-footer-offset\)/
+        );
+    });
+
     it('reuses Aportar benefits copy without the Sumate al headline', () => {
         expect(viewSource).toContain('DONATION_AFTER_RATING_BENEFIT_KEYS');
         expect(viewSource).not.toContain("$t('donationAfterRatingJoinPrefix')");
