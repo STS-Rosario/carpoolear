@@ -69,8 +69,10 @@ describe('aportar page links', () => {
             path.resolve(__dirname, '../components/sections/HeaderApp.vue'),
             'utf8'
         );
-        expect(source).toMatch(/name:\s*'donate'/);
+        expect(source).toMatch(/goToDonatePage/);
+        expect(source).toMatch(/router\.push\(\{\s*name:\s*'donate'\s*\}\)/);
         expect(source).not.toMatch(/resolveExternalUrl\(['"]\/aportar/);
+        expect(source).not.toMatch(/v-bind="donationLinkProps"/);
         expect(source).not.toMatch(/href=["']\/donar/);
     });
 

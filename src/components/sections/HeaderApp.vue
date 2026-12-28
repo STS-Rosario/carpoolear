@@ -56,7 +56,7 @@
                         class="mobile-header-bar__donate"
                         variant="header-donate"
                         size="sm"
-                        v-bind="donationLinkProps"
+                        @click="goToDonatePage"
                     >
                         {{ $t('donar') }}
                         <template #iconRight>
@@ -212,7 +212,7 @@
                     class="header_donate-btn"
                     variant="header-donate"
                     size="sm"
-                    v-bind="donationLinkProps"
+                    @click="goToDonatePage"
                 >
                     {{ $t('donar') }}
                     <template #iconRight>
@@ -445,9 +445,6 @@ export default {
                 ? 'mobile-header-bar__title--settings-wide'
                 : '';
         },
-        donationLinkProps() {
-            return { to: { name: 'donate' } };
-        },
         mobileUtilityHeaderButtons() {
             if (!this.isMobile) {
                 return this.rightHeaderButton;
@@ -469,6 +466,10 @@ export default {
 
         toNotifications() {
             router.push({ name: 'notifications' });
+        },
+
+        goToDonatePage() {
+            router.push({ name: 'donate' });
         },
 
         onClick(item) {
