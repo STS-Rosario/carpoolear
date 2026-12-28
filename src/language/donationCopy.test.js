@@ -64,16 +64,25 @@ describe('donation copy wording', () => {
 });
 
 describe('aportar page links', () => {
-    it.each([
-        'sections/HeaderApp.vue',
-        'views/Trips.vue'
-    ])('points %s at /aportar instead of /donar', (relativePath) => {
+    it('routes HeaderApp Aportar to the in-app donate page', () => {
         const source = fs.readFileSync(
-            path.resolve(__dirname, `../components/${relativePath}`),
+            path.resolve(__dirname, '../components/sections/HeaderApp.vue'),
+            'utf8'
+        );
+        expect(source).toMatch(/goToDonatePage/);
+        expect(source).toMatch(/router\.push\(\{\s*name:\s*'donate'\s*\}\)/);
+        expect(source).not.toMatch(/resolveExternalUrl\(['"]\/aportar/);
+        expect(source).not.toMatch(/v-bind="donationLinkProps"/);
+        expect(source).not.toMatch(/href=["']\/donar/);
+    });
+
+    it('points Trips.vue at /aportar instead of /donar', () => {
+        const source = fs.readFileSync(
+            path.resolve(__dirname, '../components/views/Trips.vue'),
             'utf8'
         );
         expect(source).toMatch(
-            /href=["']\/aportar|resolveExternalUrl\(['"]\/aportar|carpoolear\.com\.ar\/aportar/
+            /href=["']\/aportar|carpoolear\.com\.ar\/aportar/
         );
         expect(source).not.toMatch(
             /href=["']\/donar|carpoolear\.com\.ar\/donar/

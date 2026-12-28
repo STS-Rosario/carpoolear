@@ -56,7 +56,7 @@
                         class="mobile-header-bar__donate"
                         variant="header-donate"
                         size="sm"
-                        v-bind="donationLinkProps"
+                        @click="goToDonatePage"
                     >
                         {{ $t('donar') }}
                         <template #iconRight>
@@ -212,7 +212,7 @@
                     class="header_donate-btn"
                     variant="header-donate"
                     size="sm"
-                    v-bind="donationLinkProps"
+                    @click="goToDonatePage"
                 >
                     {{ $t('donar') }}
                     <template #iconRight>
@@ -338,11 +338,7 @@ import HeaderMenuDropdown from './HeaderMenuDropdown.vue';
 import DonationAfterRatingHeader from './DonationAfterRatingHeader.vue';
 import svgItem from '../SvgItem';
 import AppButton from '../ui/AppButton.vue';
-import {
-    isIOSCapacitor,
-    shouldHideDonationOnIOSCapacitor
-} from '../../services/capacitor.js';
-import { resolveExternalUrl } from '../../utils/externalLink.js';
+import { shouldHideDonationOnIOSCapacitor } from '../../services/capacitor.js';
 import { UserApi } from '../../services/api';
 import {
     persistLocaleChoice,
@@ -449,14 +445,6 @@ export default {
                 ? 'mobile-header-bar__title--settings-wide'
                 : '';
         },
-        donationLinkProps() {
-            // Web and Android stay in the app so guests can make a one-time aporte.
-            // iOS native still opens the website /aportar page (see resolveExternalUrl).
-            if (!isIOSCapacitor()) {
-                return { to: { name: 'donate' } };
-            }
-            return { href: resolveExternalUrl('/aportar') };
-        },
         mobileUtilityHeaderButtons() {
             if (!this.isMobile) {
                 return this.rightHeaderButton;
@@ -478,6 +466,10 @@ export default {
 
         toNotifications() {
             router.push({ name: 'notifications' });
+        },
+
+        goToDonatePage() {
+            router.push({ name: 'donate' });
         },
 
         onClick(item) {

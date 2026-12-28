@@ -570,14 +570,9 @@ import dialogs from '../../services/dialogs.js';
 import push from '../../cordova/push-capacitor.js';
 import modal from '../Modal';
 import DonationAmountPicker from '../elements/DonationAmountPicker.vue';
-import { appendDonationTrackingUserId } from '../../utils/donationOptions.js';
 import { startDonationCheckout } from '../../utils/donationCheckout.js';
 import { isActiveClubCarpoolearMember } from '../../utils/clubCarpoolearMember.js';
-import { Capacitor } from '@capacitor/core';
-import {
-    isIOSCapacitor,
-    shouldHideDonationOnIOSCapacitor
-} from '../../services/capacitor.js';
+import { shouldHideDonationOnIOSCapacitor } from '../../services/capacitor.js';
 import {
     shouldShowAppBanner,
     resolveAppBannerAsset,
@@ -1031,16 +1026,6 @@ export default {
             this.alreadySubscribe = false;
         },
         onDonate() {
-            // if we're in Capacitor iOS, do not show the modal, just open the link in the browser
-            if (isIOSCapacitor()) {
-                openExternalUrl(
-                    appendDonationTrackingUserId(
-                        'https://carpoolear.com.ar/aportar',
-                        this.user && this.user.id
-                    )
-                );
-                return;
-            }
             if (this.user) {
                 this.$router.push({ name: 'donate' });
                 return;
@@ -1048,7 +1033,7 @@ export default {
             this.showModal = true;
         },
         onWhyDonate(websiteUrl) {
-            if (this.user && !isIOSCapacitor()) {
+            if (this.user) {
                 this.$router.push({ name: 'donate' });
                 return;
             }
@@ -1294,9 +1279,6 @@ export default {
 
         showingTrips() {
             return !this.isMobile || !this.lookSearch;
-        },
-        isIOSCapacitor() {
-            return Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'ios';
         },
         showAppBanner() {
             const banner = this.appConfig && this.appConfig.banner;

@@ -23,7 +23,9 @@ vi.mock('@capacitor/core', async (importOriginal) => {
     };
 });
 
-vi.mock('../../router', () => ({ default: { push: vi.fn() } }));
+const routerPush = vi.hoisted(() => vi.fn());
+
+vi.mock('../../router', () => ({ default: { push: routerPush } }));
 
 const HEADER_ROUTE_NAMES = [
     'trips',
@@ -82,16 +84,9 @@ async function mountLoggedInMobileHeader({ user = { id: 42, name: 'Ana' } } = {}
     });
 }
 
-/** Both Aportar buttons (branded mobile bar and desktop bar) link to `href`. */
-function expectDonateButtonsToLinkTo(wrapper, href) {
-    const hrefs = wrapper
-        .findAll('a.app-button--header-donate')
-        .map((link) => link.attributes('href'));
-    expect(hrefs).toEqual([href, href]);
-}
-
 describe('HeaderApp Aportar button', () => {
     beforeEach(() => {
+        routerPush.mockClear();
         vi.stubEnv('VITE_API_URL', 'https://www.carpoolear.com.ar');
     });
 
@@ -100,49 +95,40 @@ describe('HeaderApp Aportar button', () => {
         setPlatform('web');
     });
 
-    it.each(['web', 'android'])(
-        'on %s opens the in-app donation page with the router (no reload)',
+    it.each(['web', 'android', 'ios'])(
+        'on %s opens the in-app donation page with router.push (no donate anchor)',
         async (platform) => {
             setPlatform(platform);
             const wrapper = await mountLoggedInMobileHeader();
 
-            const donateLinks = wrapper
-                .findAllComponents({ name: 'RouterLink' })
-                .filter((link) => link.classes('app-button--header-donate'));
-            expect(donateLinks).toHaveLength(2);
-            donateLinks.forEach((link) => {
-                expect(link.props('to')).toEqual({ name: 'donate' });
-            });
+            const donateButtons = wrapper
+                .findAll('.app-button--header-donate')
+                .filter((node) => node.element.tagName === 'BUTTON');
+            expect(donateButtons).toHaveLength(2);
             expect(wrapper.find('a[href*="aportar"]').exists()).toBe(false);
+            expect(wrapper.find('a[href*="/donate"]').exists()).toBe(false);
 
-            await donateLinks[0].trigger('click');
+            await donateButtons[0].trigger('click');
             await flushPromises();
 
-            expect(currentRouter.currentRoute.value.name).toBe('donate');
+            expect(routerPush).toHaveBeenCalledWith({ name: 'donate' });
+            expect(currentRouter.currentRoute.value.name).not.toBe('donate');
         }
     );
-
-    it('on ios keeps pointing to the remote /aportar site', async () => {
-        setPlatform('ios');
-        const wrapper = await mountLoggedInMobileHeader();
-
-        expectDonateButtonsToLinkTo(
-            wrapper,
-            'https://www.carpoolear.com.ar/aportar'
-        );
-    });
 
     it('on web opens the in-app donation page for logged-out visitors', async () => {
         setPlatform('web');
         const wrapper = await mountLoggedInMobileHeader({ user: null });
 
-        const donateLinks = wrapper
-            .findAllComponents({ name: 'RouterLink' })
-            .filter((link) => link.classes('app-button--header-donate'));
-        expect(donateLinks.length).toBeGreaterThan(0);
-        donateLinks.forEach((link) => {
-            expect(link.props('to')).toEqual({ name: 'donate' });
-        });
+        const donateButtons = wrapper
+            .findAll('.app-button--header-donate')
+            .filter((node) => node.element.tagName === 'BUTTON');
+        expect(donateButtons.length).toBeGreaterThan(0);
         expect(wrapper.find('a[href*="aportar"]').exists()).toBe(false);
+
+        await donateButtons[0].trigger('click');
+        await flushPromises();
+
+        expect(routerPush).toHaveBeenCalledWith({ name: 'donate' });
     });
 });

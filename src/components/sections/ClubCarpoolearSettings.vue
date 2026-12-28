@@ -406,20 +406,25 @@ export default {
     text-align: left;
 }
 .club-carpoolear-settings__benefits {
-    margin: 1.25rem auto 0;
+    margin: 1.25rem 0 0 1rem;
     padding: 0;
-    padding-inline-start: 1.5rem;
     max-width: 42rem;
-    list-style: disc;
-    list-style-position: outside;
+    list-style: none;
     text-align: left;
 }
 .club-carpoolear-settings__benefits-item {
+    position: relative;
     margin: 0 0 0.75rem;
-    padding-left: 0.25rem;
+    padding: 0 0 0 1.15rem;
     color: var(--ds-text-primary);
     font-size: 1rem;
     line-height: 1.45;
+}
+.club-carpoolear-settings__benefits-item::before {
+    content: '\2022';
+    position: absolute;
+    left: 0;
+    color: var(--ds-text-primary);
 }
 .club-carpoolear-settings__donation {
     text-align: center;
@@ -523,6 +528,17 @@ export default {
 .club-carpoolear-settings__cancel-benefits > li:last-child {
     margin-bottom: 0;
 }
+
+@media (max-width: 767px) {
+    .club-carpoolear-settings__benefits {
+        padding-inline: 0.25rem 0.5rem;
+    }
+
+    .club-carpoolear-settings-page__card {
+        padding-bottom: calc(1.5rem + var(--app-mobile-footer-offset));
+    }
+}
+
 .club-carpoolear-settings__cancel-modal-footer {
     display: flex;
     flex-wrap: wrap;
