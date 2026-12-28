@@ -616,13 +616,17 @@ export default {
     .donation-after-rating__benefits {
         margin-left: 0;
         margin-right: 0;
-        padding-inline-start: 1.75rem;
-        padding-inline-end: 0.25rem;
-        list-style-position: inside;
+        padding-inline-start: 1.25rem;
+        padding-inline-end: 1rem;
+        list-style-position: outside;
     }
 
     .donation-after-rating__benefits-item {
-        padding-left: 0;
+        padding-left: 0.25rem;
+    }
+
+    .donation-after-rating__donation {
+        padding-bottom: calc(1.5rem + var(--app-mobile-footer-offset));
     }
 }
 

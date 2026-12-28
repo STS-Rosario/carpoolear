@@ -523,6 +523,19 @@ export default {
 .club-carpoolear-settings__cancel-benefits > li:last-child {
     margin-bottom: 0;
 }
+
+@media (max-width: 767px) {
+    .club-carpoolear-settings__benefits {
+        padding-inline-start: 1.25rem;
+        padding-inline-end: 1rem;
+        list-style-position: outside;
+    }
+
+    .club-carpoolear-settings-page__card {
+        padding-bottom: calc(1.5rem + var(--app-mobile-footer-offset));
+    }
+}
+
 .club-carpoolear-settings__cancel-modal-footer {
     display: flex;
     flex-wrap: wrap;
