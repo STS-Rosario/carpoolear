@@ -593,19 +593,25 @@ export default {
 .donation-after-rating__benefits {
     margin: 1.25rem auto 0;
     padding: 0;
-    padding-inline-start: 2rem;
     max-width: 42rem;
-    list-style: disc;
-    list-style-position: outside;
+    list-style: none;
     text-align: left;
 }
 
 .donation-after-rating__benefits-item {
+    position: relative;
     margin: 0 0 0.75rem;
-    padding-left: 0.5rem;
+    padding: 0 0 0 1.15rem;
     color: var(--ds-text-primary);
     font-size: 1.05rem;
     line-height: 1.45;
+}
+
+.donation-after-rating__benefits-item::before {
+    content: '\2022';
+    position: absolute;
+    left: 0;
+    color: var(--ds-text-primary);
 }
 
 .donation-after-rating__benefits-item:last-child {
@@ -616,13 +622,7 @@ export default {
     .donation-after-rating__benefits {
         margin-left: 0;
         margin-right: 0;
-        padding-inline-start: 1.25rem;
-        padding-inline-end: 1rem;
-        list-style-position: outside;
-    }
-
-    .donation-after-rating__benefits-item {
-        padding-left: 0.25rem;
+        padding-inline: 0.25rem 0.5rem;
     }
 
     .donation-after-rating__donation {

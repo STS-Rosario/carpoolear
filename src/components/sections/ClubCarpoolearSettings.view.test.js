@@ -63,7 +63,10 @@ describe('ClubCarpoolearSettings page', () => {
 
     it('insets mobile benefit bullets and pads above the tab bar', () => {
         expect(viewSource).toMatch(
-            /@media \(max-width: 767px\)[\s\S]*\.club-carpoolear-settings__benefits[\s\S]*list-style-position:\s*outside/
+            /\.club-carpoolear-settings__benefits-item::before[\s\S]*\\2022/
+        );
+        expect(viewSource).toMatch(
+            /\.club-carpoolear-settings__benefits[\s\S]*list-style:\s*none/
         );
         expect(viewSource).toMatch(
             /@media \(max-width: 767px\)[\s\S]*\.club-carpoolear-settings-page__card[\s\S]*var\(--app-mobile-footer-offset\)/
