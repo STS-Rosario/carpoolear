@@ -591,7 +591,7 @@ export default {
 }
 
 .donation-after-rating__benefits {
-    margin: 1.25rem auto 0;
+    margin: 1.25rem 0 0 1rem;
     padding: 0;
     max-width: 42rem;
     list-style: none;

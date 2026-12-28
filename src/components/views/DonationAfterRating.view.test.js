@@ -43,6 +43,9 @@ describe('DonationAfterRating page content', () => {
             /\.donation-after-rating__benefits[\s\S]*list-style:\s*none/
         );
         expect(viewSource).toMatch(
+            /\.donation-after-rating__benefits[\s\S]*margin:\s*1\.25rem 0 0 1rem/
+        );
+        expect(viewSource).toMatch(
             /@media \(max-width: 767px\)[\s\S]*\.donation-after-rating__donation[\s\S]*var\(--app-mobile-footer-offset\)/
         );
     });
