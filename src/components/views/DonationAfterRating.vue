@@ -620,7 +620,6 @@ export default {
 
 @media (max-width: 767px) {
     .donation-after-rating__benefits {
-        margin-left: 0;
         margin-right: 0;
         padding-inline: 0.25rem 0.5rem;
     }
