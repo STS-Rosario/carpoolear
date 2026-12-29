@@ -116,13 +116,30 @@
             >
                 {{ $t('crearViaje') }}
             </AppButton>
+            <RecentTripSearches
+                is-mobile
+                :searches="recentSearches"
+                @select="onRecentSearchSelect"
+                @remove="onRecentSearchRemove"
+                @clear="onRecentSearchesClear"
+            />
         </div>
         <SearchBox
             :params="searchParams"
             v-on:trip-search="research"
             v-show="!isMobile || lookSearch"
             ref="searchBox"
-        ></SearchBox>
+        >
+            <template #after-filters>
+                <RecentTripSearches
+                    v-if="!isMobile"
+                    :searches="recentSearches"
+                    @select="onRecentSearchSelect"
+                    @remove="onRecentSearchRemove"
+                    @clear="onRecentSearchesClear"
+                />
+            </template>
+        </SearchBox>
         <Loading :data="tripsLoadingData" v-if="showingTrips">
             <div class="trips-list">
                 <h2
@@ -553,6 +570,7 @@ import Trip from '../sections/Trip.vue';
 import OngoingTripCard from '../elements/OngoingTripCard.vue';
 import TripCreationDraftCard from '../elements/TripCreationDraftCard.vue';
 import PendingFriendRequestsCard from '../elements/PendingFriendRequestsCard.vue';
+import RecentTripSearches from '../elements/RecentTripSearches.vue';
 import SearchBox from '../sections/SearchTrip.vue';
 import Loading from '../Loading.vue';
 import bus from '../../services/bus-event.js';
@@ -601,11 +619,21 @@ import { shouldShowSplitDonationPanel } from '../../utils/tripsSplitDonationBann
 import { readAllowPreferenceParamsFromQuery } from '../../utils/searchAdvancedFilters.js';
 import { clearSearchBox } from '../../utils/searchBox.js';
 import {
+    clearRecentTripSearches,
+    loadRecentTripSearches,
+    removeRecentTripSearch,
+    saveRecentTripSearch
+} from '../../utils/recentTripSearches.js';
+import {
     needsAnotherTripsPageForScrollRestore,
     shouldPreserveTripsListOnRemount
 } from '../../utils/tripsListScrollRestore.js';
 import AppButton from '../ui/AppButton.vue';
 import { useActionbarsStore } from '../../stores/actionbars';
+import isEqual from 'lodash/isEqual';
+
+// With auto search every field change searches; wait until the user settles before saving it
+const AUTO_SEARCH_SAVE_DELAY = 2000;
 
 export default {
     name: 'trips',
@@ -619,6 +647,7 @@ export default {
             showNearbyTrips: false,
             pendingScrollRestore: null,
             restoringScroll: false,
+            recentSearches: [],
             showModal: false,
             showAppStorePrompt: false,
             appStorePrompt: null,
@@ -774,7 +803,64 @@ export default {
             this.search(params);
             this.findSubscriptions();
             this.updateTripsQuery(params);
+            this.rememberSearch(params);
             // this.setActionButton(['clear']);
+        },
+        rememberSearch(params) {
+            clearTimeout(this.saveRecentSearchTimer);
+            const userId = this.userId;
+            const save = () => {
+                this.savePendingRecentSearch = null;
+                this.recentSearches = saveRecentTripSearch(userId, params);
+            };
+            if (this.appConfig?.trips_auto_search && !this.isMobile) {
+                this.savePendingRecentSearch = save;
+                this.saveRecentSearchTimer = setTimeout(
+                    save,
+                    AUTO_SEARCH_SAVE_DELAY
+                );
+            } else {
+                save();
+            }
+        },
+        flushPendingRecentSearch() {
+            clearTimeout(this.saveRecentSearchTimer);
+            this.savePendingRecentSearch?.();
+        },
+        onRecentSearchSelect(search) {
+            this.$refs.searchBox.syncFromSearch(search);
+            this.research({ ...search });
+        },
+        onRecentSearchRemove(search) {
+            this.flushPendingRecentSearch();
+            this.recentSearches = removeRecentTripSearch(this.userId, search);
+        },
+        onRecentSearchesClear() {
+            this.flushPendingRecentSearch();
+            this.recentSearches = clearRecentTripSearches(this.userId);
+        },
+        /** Browser back/forward between searches changes the URL while this view stays mounted. */
+        syncSearchWithRoute() {
+            const params = this.getSearchParamsFromQuery();
+            const current = this.getSearchParamsFromQuery(
+                this.searchParams.data || {}
+            );
+            if (isEqual(params, current)) {
+                return;
+            }
+            const hasSearch = Object.keys(params).length > 0;
+            this.resultaOfSearch = hasSearch;
+            this.filtered = hasSearch;
+            this.alreadySubscribe = false;
+            this.showNearbyTrips = false;
+            if (this.lookSearch) {
+                this.onBackBottom();
+            }
+            this.clearListScrollRestore();
+            if (this.$refs.searchBox) {
+                this.$refs.searchBox.syncFromSearch(params);
+            }
+            this.search(hasSearch ? params : { is_passenger: false });
         },
         nextPage() {
             this.search({ next: true });
@@ -808,8 +894,7 @@ export default {
         getRouteQuery() {
             return this.$route && this.$route.query ? this.$route.query : {};
         },
-        getSearchParamsFromQuery() {
-            const query = this.getRouteQuery();
+        getSearchParamsFromQuery(query = this.getRouteQuery()) {
             const params = {};
             const textFields = ['origin_name', 'destination_name', 'date', 'from_date', 'to_date'];
             textFields.forEach((field) => {
@@ -1204,6 +1289,7 @@ export default {
         }
 
         this.refreshTripCreationDraftCard();
+        this.recentSearches = loadRecentTripSearches(this.userId);
     },
     activated() {
         this.refreshTripCreationDraftCard();
@@ -1216,8 +1302,18 @@ export default {
         bus.off('clear-click', this.onClearButton);
         bus.off('scroll-bottom', this.onScrollBottom);
         bus.off('backbutton', this.onBackBottom);
+        this.flushPendingRecentSearch();
     },
     watch: {
+        '$route.query'() {
+            // Also fires when leaving to another view, before this one unmounts
+            if (this.$route.name === 'trips') {
+                this.syncSearchWithRoute();
+            }
+        },
+        userId(value) {
+            this.recentSearches = loadRecentTripSearches(value);
+        },
         '$route.name'(name) {
             if (name === 'trips') {
                 this.refreshTripCreationDraftCard();
@@ -1266,6 +1362,9 @@ export default {
             ongoingTrip: 'ongoingTrip'
         }),
 
+        userId() {
+            return this.user ? this.user.id : null;
+        },
         notificationsEnabledForPlatform() {
             if (isNativePlatform()) {
                 return true;
@@ -1368,6 +1467,7 @@ export default {
         AppBannerCarousel,
         Loading,
         SearchBox,
+        RecentTripSearches,
         modal,
         AppButton,
         DonationAmountPicker

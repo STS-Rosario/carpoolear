@@ -6,6 +6,7 @@ import { resolveInitialLocale, applyResolvedLocale } from '../utils/userLocale.j
 import i18n from '../i18n.js';
 import { completeSessionIfRegistrationReturnsToken } from '../utils/registrationAutoLogin';
 import { clearTripCreationDraftForLogout } from '../utils/tripCreationDraft.js';
+import { clearRecentTripSearches } from '../utils/recentTripSearches.js';
 import { getLazyRouter } from '../utils/routerLazy.js';
 import { hasRequiredProfileFields } from '../utils/profileRequirements';
 import { shouldRedirectToClubCarpoolearWelcome, clubCarpoolearWelcomeLocation } from '../utils/clubCarpoolearWelcomeRedirect.js';
@@ -327,6 +328,7 @@ export const useAuthStore = defineStore('auth', {
 
             if (this.user && this.user.id != null) {
                 clearTripCreationDraftForLogout(this.user.id);
+                clearRecentTripSearches(this.user.id);
             }
 
             const { useDeviceStore } = await import('./device');
