@@ -5,6 +5,14 @@ import path from 'node:path';
 const viewPath = path.resolve(__dirname, 'ConversationChat.vue');
 const viewSource = fs.readFileSync(viewPath, 'utf8');
 
+describe('ConversationChat i18n', () => {
+    it('uses global i18n for day separators and editor placeholder', () => {
+        expect(viewSource).toContain('globalTranslate');
+        expect(viewSource).toContain('i18n.global.t');
+        expect(viewSource).not.toContain('this.$t.bind(this)');
+    });
+});
+
 describe('ConversationChat.vue user ratings', () => {
     it('shows other participant ratings to the right of the user name on desktop', () => {
         expect(viewSource).toContain('UserRatingsCounts');

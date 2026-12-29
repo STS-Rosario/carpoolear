@@ -5,6 +5,15 @@ import path from 'node:path';
 const viewPath = path.resolve(__dirname, 'ManualIdentityValidation.vue');
 const viewSource = fs.readFileSync(viewPath, 'utf8');
 
+describe('ManualIdentityValidation upload i18n', () => {
+    it('translates upload labels via translateFromComponent in onFileChange', () => {
+        expect(viewSource).toContain('translateFromComponent');
+        expect(viewSource).toMatch(
+            /onFileChange\([\s\S]*translateFromComponent\(this,\s*'manualValidationUploadLabelFront'\)/
+        );
+    });
+});
+
 describe('ManualIdentityValidation payment failure', () => {
     it('shows a payment failure message when payment_result is not success', () => {
         expect(viewSource).toContain('isManualValidationPaymentFailed');
