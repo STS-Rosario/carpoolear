@@ -113,11 +113,13 @@ test.describe('Trip search history', () => {
     await expectUrl(page, 'Rosario', null);
     await pickCity(page, 'to_town', 'Mendoza');
     await expectUrl(page, 'Rosario', 'Mendoza');
+    await expect.poll(() => searched.at(-1)).toBe('Rosario > Mendoza');
     const entries = await page.evaluate(() => history.length);
     const requests = searched.length;
 
     await page.goBack();
     await expectForm(page, 'Rosario', '');
+    await expect.poll(() => searched.at(-1)).toBe('Rosario > ');
     await page.waitForTimeout(500);
     expect(await page.evaluate(() => history.length)).toBe(entries);
     expect(searched.length).toBe(requests + 1);
@@ -143,7 +145,7 @@ test.describe('Trip search history', () => {
     await recent.filter({ hasText: 'Rosario → Mendoza' }).click();
     await expectForm(page, 'Rosario', 'Mendoza');
     await expectUrl(page, 'Rosario', 'Mendoza');
-    expect(searched.at(-1)).toBe('Rosario > Mendoza');
+    await expect.poll(() => searched.at(-1)).toBe('Rosario > Mendoza');
     await expect(recent.first()).toContainText('Rosario → Mendoza');
 
     await page.getByTestId('recent-search-remove').first().click();
