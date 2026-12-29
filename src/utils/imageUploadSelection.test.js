@@ -50,6 +50,18 @@ describe('applyImageUploadSelection', () => {
         expect(result).toEqual({ files: [valid], rejected: false });
         expect(dialogs.message).not.toHaveBeenCalled();
     });
+
+    it('shows size error when vm has no $t translator', () => {
+        const tooBig = new File(['b'], 'huge.jpg', { type: 'image/jpeg' });
+        Object.defineProperty(tooBig, 'size', { value: DEFAULT_IMAGE_UPLOAD_MAX_BYTES + 1 });
+
+        applyImageUploadSelection({}, null, [tooBig], {
+            maxBytes: DEFAULT_IMAGE_UPLOAD_MAX_BYTES
+        });
+
+        expect(dialogs.message).toHaveBeenCalledTimes(1);
+        expect(String(dialogs.message.mock.calls[0][0])).not.toContain('undefined');
+    });
 });
 
 describe('appendImageUploadSelection', () => {
