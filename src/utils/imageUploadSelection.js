@@ -1,4 +1,5 @@
 import dialogs from '../services/dialogs';
+import { translateFromComponent } from './componentI18n';
 import {
     getDataUrlByteSize,
     getImageUploadMaxBytes,
@@ -10,7 +11,11 @@ import {
 
 export function showImageUploadSizeError(vm, oversized, maxBytes) {
     dialogs.message(
-        vm.$t(getImageUploadSizeErrorKey(oversized), getImageUploadSizeErrorParams(oversized, maxBytes)),
+        translateFromComponent(
+            vm,
+            getImageUploadSizeErrorKey(oversized),
+            getImageUploadSizeErrorParams(oversized, maxBytes)
+        ),
         { estado: 'error' }
     );
 }
@@ -68,7 +73,10 @@ export function appendImageUploadSelection(vm, event, existingFiles, incomingFil
     const remaining = maxCount - existing.length;
 
     if (remaining <= 0) {
-        dialogs.message(vm.$t('ticketAdjuntosLimiteAlcanzado', { max: maxCount }), { estado: 'error' });
+        dialogs.message(
+            translateFromComponent(vm, 'ticketAdjuntosLimiteAlcanzado', { max: maxCount }),
+            { estado: 'error' }
+        );
         if (event && event.target) {
             event.target.value = '';
         }
@@ -98,7 +106,10 @@ export function appendImageUploadSelection(vm, event, existingFiles, incomingFil
     const incomingAllowedCount = Array.from(incomingFileList || []).filter(isAllowedImageUpload).length;
 
     if (incomingAllowedCount > added && added > 0) {
-        dialogs.message(vm.$t('ticketAdjuntosSoloSeAgregaron', { added, max: maxCount }), { estado: 'error' });
+        dialogs.message(
+            translateFromComponent(vm, 'ticketAdjuntosSoloSeAgregaron', { added, max: maxCount }),
+            { estado: 'error' }
+        );
     }
 
     if (event && event.target) {
