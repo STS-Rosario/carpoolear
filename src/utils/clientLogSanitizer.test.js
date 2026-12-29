@@ -22,6 +22,12 @@ describe('clientLogSanitizer', () => {
         expect(sanitizeClientLogString(null)).toBeNull();
     });
 
+    it('serializes plain objects instead of [object Object]', () => {
+        expect(sanitizeClientLogString({ foo: 'bar', count: 2 })).toBe(
+            '{"foo":"bar","count":2}'
+        );
+    });
+
     it('keeps scalar context values and sanitizes nested error arrays', () => {
         expect(
             sanitizeClientLogContext({

@@ -9,6 +9,15 @@ function getTripComponentTags() {
     return source.match(/<Trip[\s\S]*?(?:\/>|<\/Trip>)/g) || [];
 }
 
+describe('MyTrips findTrip', () => {
+    it('resolves pending request trips from active and historical lists', () => {
+        expect(source).toContain('findTripInLists');
+        expect(source).toMatch(
+            /findTrip\(id\)\s*\{[\s\S]*findTripInLists\([\s\S]*this\.oldTrips[\s\S]*this\.oldPassengerTrips/
+        );
+    });
+});
+
 describe('MyTrips category sort order', () => {
     it('sorts upcoming trips oldest first and past trips newest first', () => {
         expect(source).toContain('sortTripsOldestFirst');

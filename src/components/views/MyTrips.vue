@@ -242,6 +242,7 @@ import {
     sortTripsNewestFirst,
     sortTripsOldestFirst
 } from '../../utils/sortTripsNewestFirst.js';
+import { findTripInLists } from '../../utils/myTripsLookup';
 
 export default {
     name: 'my-trips',
@@ -332,9 +333,12 @@ export default {
             findSubscriptions: 'index'
         }),
         findTrip(id) {
-            if (this.trips) {
-                return this.trips.find((item) => item.id === id);
-            }
+            return findTripInLists(
+                id,
+                this.trips,
+                this.oldTrips,
+                this.oldPassengerTrips
+            );
         },
         updateScroll() {
             if (!this.$route.query.loc) {

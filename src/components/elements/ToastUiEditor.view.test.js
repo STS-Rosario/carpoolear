@@ -32,6 +32,14 @@ describe('ToastUiEditor resizable', () => {
     });
 });
 
+describe('ToastUiEditor teardown', () => {
+    it('destroys editor in a guarded helper to avoid double teardown errors', () => {
+        expect(componentSource).toContain('destroyEditorInstance');
+        expect(componentSource).toMatch(/destroyEditorInstance[\s\S]*try\s*\{/);
+        expect(componentSource).toContain('this.destroyEditorInstance()');
+    });
+});
+
 describe('ToastUiEditor Android keyboard', () => {
     it('re-focuses the editable surface on native Android taps', () => {
         expect(componentSource).toContain('ensureToastUiEditorShowsSoftKeyboard');

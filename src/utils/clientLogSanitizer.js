@@ -15,7 +15,18 @@ export function sanitizeClientLogString(value, maxLength = 4000) {
         return null;
     }
 
-    let sanitized = removeScriptAndStyleBlocks(String(value));
+    let serialized;
+    if (typeof value === 'object') {
+        try {
+            serialized = JSON.stringify(value);
+        } catch {
+            return null;
+        }
+    } else {
+        serialized = String(value);
+    }
+
+    let sanitized = removeScriptAndStyleBlocks(serialized);
     sanitized = sanitized.replace(HTML_TAG_PATTERN, '');
     sanitized = sanitized.replace(CONTROL_CHAR_PATTERN, '');
     sanitized = sanitized.replace(/[\r\n]+/g, ' ').trim();

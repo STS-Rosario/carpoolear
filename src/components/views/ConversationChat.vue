@@ -190,6 +190,11 @@ import {
 } from '../../utils/conversationOtherUserRatings.js';
 import { buildMessagesWithDaySeparators } from '../../utils/chatMessageDaySeparators.js';
 import { redirectOnIdentityValidationRequiredError } from '../../utils/identityValidationNavigation.js';
+import i18n from '../../i18n';
+
+function globalTranslate(key, params) {
+    return i18n.global.t(key, params);
+}
 
 export default {
     name: 'conversation-chat',
@@ -218,7 +223,7 @@ export default {
         editorOptionsWithPlaceholder() {
             return {
                 ...this.editorOptions,
-                placeholder: this.$t('escribirMensaje')
+                placeholder: globalTranslate('escribirMensaje')
             };
         },
         ...mapState(useConversationsStore, {
@@ -297,7 +302,7 @@ export default {
         },
         groupChatTitle() {
             return formatTripGroupChatTitle(
-                this.$t.bind(this),
+                globalTranslate,
                 this.conversation?.trip_date
             );
         },
@@ -309,10 +314,7 @@ export default {
             );
         },
         messagesWithDaySeparators() {
-            return buildMessagesWithDaySeparators(
-                this.messages,
-                this.$t.bind(this)
-            );
+            return buildMessagesWithDaySeparators(this.messages, globalTranslate);
         }
     },
     methods: {

@@ -117,16 +117,23 @@ export default {
             this.removeNativeKeyboardHandlers();
             this.removeNativeKeyboardHandlers = null;
         }
-        if (!this.editor) {
-            return;
-        }
-        EDITOR_EVENTS.forEach((eventName) => {
-            this.editor.off(eventName);
-        });
-        this.editor.destroy();
-        this.editor = null;
+        this.destroyEditorInstance();
     },
     methods: {
+        destroyEditorInstance() {
+            if (!this.editor) {
+                return;
+            }
+            try {
+                EDITOR_EVENTS.forEach((eventName) => {
+                    this.editor.off(eventName);
+                });
+                this.editor.destroy();
+            } catch {
+                // Mount may already be detached during route changes.
+            }
+            this.editor = null;
+        },
         invoke(method, ...args) {
             if (!this.editor || typeof this.editor[method] !== 'function') {
                 return null;
