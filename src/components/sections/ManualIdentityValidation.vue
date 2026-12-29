@@ -194,6 +194,7 @@ import {
     getImageUploadMaxMb
 } from '../../utils/imageUpload';
 import { applyImageUploadSelection } from '../../utils/imageUploadSelection';
+import { translateFromComponent } from '../../utils/componentI18n';
 import { compressImageFilesForUpload } from '../../utils/imageUploadCompress';
 import { isManualValidationPaymentFailed } from '../../utils/manualIdentityValidationPaymentQuery';
 import {
@@ -442,9 +443,9 @@ export default {
         },
         onFileChange(event, type) {
             const fieldLabels = {
-                front: this.$t('manualValidationUploadLabelFront'),
-                back: this.$t('manualValidationUploadLabelBack'),
-                selfie: this.$t('manualValidationUploadLabelSelfie')
+                front: translateFromComponent(this, 'manualValidationUploadLabelFront'),
+                back: translateFromComponent(this, 'manualValidationUploadLabelBack'),
+                selfie: translateFromComponent(this, 'manualValidationUploadLabelSelfie')
             };
             const { files, rejected } = applyImageUploadSelection(
                 this,

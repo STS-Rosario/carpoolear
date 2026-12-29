@@ -1,9 +1,10 @@
-export function findTripInLists(tripId, ...lists) {
+export function findTripInLists(tripId, ...tripLists) {
     if (tripId == null || tripId === '') {
         return null;
     }
 
-    for (const list of lists) {
+    for (let index = 0; index < tripLists.length; index += 1) {
+        const list = tripLists[index];
         if (!Array.isArray(list)) {
             continue;
         }
