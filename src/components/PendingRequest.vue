@@ -84,8 +84,10 @@
                 <strong>{{ user.name }}</strong>
                 {{ $t('pendingRequestQuiereSubirseAlViaje') }}
                 <strong>{{ getTripDestinationCity(trip) }}</strong>
-                {{ $t('pendingRequestDelDia') }} {{ dayjs(trip.trip_date).format('DD/MM/YYYY') }} {{ $t('pendingRequestALas') }}
-                {{ dayjs(trip.trip_date).format('HH:mm') }}.
+                <template v-if="tripDayDate && tripDayTime">
+                    {{ $t('pendingRequestDelDia') }} {{ tripDayDate }} {{ $t('pendingRequestALas') }}
+                    {{ tripDayTime }}.
+                </template>
                 <div class="pending-request-card__actions">
                     <AppButton
                         variant="success"
@@ -136,6 +138,10 @@ import spinner from './Spinner.vue';
 import bus from '../services/bus-event.js';
 import dayjs from '../dayjs';
 import { getTripDestinationCity } from '../utils/ongoingTrip';
+import {
+    formatTripListDayDate,
+    formatTripListDayTime
+} from '../utils/tripListDateDisplay';
 import AppButton from './ui/AppButton.vue';
 
 export default {
@@ -151,7 +157,13 @@ export default {
         ...mapState(useAuthStore, {
             currentUser: 'user',
             config: 'appConfig'
-        })
+        }),
+        tripDayDate() {
+            return formatTripListDayDate(this.trip, dayjs);
+        },
+        tripDayTime() {
+            return formatTripListDayTime(this.trip, dayjs);
+        }
     },
     methods: {
         dayjs,

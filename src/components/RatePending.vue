@@ -23,11 +23,11 @@
                     <span v-if="rate.user_to_type === PASSENGER">{{ $t('ratePendingPasajero') }}</span>
                     {{ $t('ratePendingEnElViajeHacia') }}
                     <strong>{{ getTripDestinationCity(trip) }}</strong>
-                    {{ $t('ratePendingElDia') }}
-                    <strong>{{
-                        dayjs(trip.trip_date).format('dddd DD [de] MMMM')
-                    }}</strong>
-                    ?
+                    <template v-if="tripDateLabel">
+                        {{ $t('ratePendingElDia') }}
+                        <strong>{{ tripDateLabel }}</strong>
+                        ?
+                    </template>
                 </div>
             </div>
             <div class="float-margin">
@@ -128,6 +128,7 @@ import {
 } from '../utils/tripContributionOvercharge';
 import { formatTripContributionPesosLabel } from '../utils/adminTripExcessContributionList';
 import { getTripDestinationCity } from '../utils/ongoingTrip';
+import { formatRatePendingTripDateLabel } from '../utils/tripListDateDisplay';
 import AppButton from './ui/AppButton.vue';
 import AppTextarea from './ui/AppTextarea.vue';
 
@@ -252,6 +253,10 @@ export default {
             return formatTripContributionPesosLabel(
                 this.trip && this.trip.seat_price_cents
             );
+        },
+
+        tripDateLabel() {
+            return formatRatePendingTripDateLabel(this.trip, dayjs);
         }
     },
 
