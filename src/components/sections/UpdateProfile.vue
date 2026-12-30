@@ -218,6 +218,7 @@
                         id="input-unaswered_messages_limit"
                         type="numer"
                         data-max-length="8"
+                        :disabled="true"
                         v-model="user.unaswered_messages_limit"
                         :error="
                             unaswered_messages_limitError.state
@@ -1002,7 +1003,7 @@ export default {
                 'nro_doc', 'data_visibility',
                 'do_not_alert_request_seat', 'do_not_alert_accept_passenger',
                 'do_not_alert_pending_rates', 'do_not_alert_pricing',
-                'autoaccept_requests', 'unaswered_messages_limit',
+                'autoaccept_requests',
                 'account_number', 'account_type', 'account_bank',
                 'facebook_profile_url',
                 'show_club_carpoolear_membership'
