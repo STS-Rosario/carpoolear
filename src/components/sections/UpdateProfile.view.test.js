@@ -229,3 +229,15 @@ describe('UpdateProfile delete account entry point', () => {
         );
     });
 });
+
+describe('UpdateProfile unanswered messages limit', () => {
+    it('shows the limit field read-only and omits it from the save payload', () => {
+        expect(viewSource).toContain('input-unaswered_messages_limit');
+        expect(viewSource).toMatch(
+            /input-unaswered_messages_limit[\s\S]*:disabled="true"/
+        );
+        expect(viewSource).not.toMatch(
+            /allowedProfileUpdateKeys[\s\S]*'unaswered_messages_limit'/
+        );
+    });
+});
