@@ -326,6 +326,8 @@
                 </div>
             </div>
 
+            <slot name="after-filters"></slot>
+
             <div
                 v-if="isMobile && !autoSearch"
                 class="trips-search__submit trips-search__submit--mobile"
@@ -412,6 +414,8 @@ export default {
             allowSmokingFilter: ANY_ALLOW_FILTER,
             allowKidsFilter: ANY_ALLOW_FILTER,
             anyAllowFilter: ANY_ALLOW_FILTER,
+            // True while the form is filled from an existing search, so auto search does not run it again
+            syncingSearch: false,
             options: []
         };
     },
@@ -423,7 +427,11 @@ export default {
             config: 'appConfig'
         }),
         autoSearch() {
-            return this.config.trips_auto_search && !this.isMobile;
+            return (
+                this.config.trips_auto_search &&
+                !this.isMobile &&
+                !this.syncingSearch
+            );
         },
         allowPreferenceFilterFields() {
             return ALLOW_PREFERENCE_FILTER_FIELDS;
@@ -607,10 +615,12 @@ export default {
                 );
             }
         },
-        resetInput(input) {
+        resetInput(input, { focus = true } = {}) {
             if (this.$refs[input]) {
                 this.$refs[input].input = '';
-                this.$refs[input].focus();
+                if (focus) {
+                    this.$refs[input].focus();
+                }
             }
             this[input] = {
                 name: '',
@@ -634,6 +644,7 @@ export default {
             this.resetInput('to_town');
             this.$refs['to_town'].input = '';
             this.$refs.datepicker.clear();
+            this.date = '';
             if (this.$refs.datepickerTo) {
                 this.$refs.datepickerTo.clear();
             }
@@ -653,7 +664,20 @@ export default {
             this.allowSmokingFilter = ANY_ALLOW_FILTER;
             this.allowKidsFilter = ANY_ALLOW_FILTER;
         },
-        loadParams(parameters) {
+        /** Show an existing search in the form without focusing fields or searching again. */
+        syncFromSearch(parameters) {
+            this.syncingSearch = true;
+            this.loadParams(parameters, { focus: false });
+            ['from_town', 'to_town'].forEach((town) => {
+                this[town].country = this.config.osm_country;
+                // Drop text typed but never picked: the model may not have changed
+                this.$refs[town].input = this[town].name;
+            });
+            this.$nextTick(() => {
+                this.syncingSearch = false;
+            });
+        },
+        loadParams(parameters, { focus = true } = {}) {
             if (parameters) {
                 if (parameters.origin_name) {
                     this.from_town.name = parameters.origin_name;
@@ -664,7 +688,7 @@ export default {
                     this.from_town.radio = parameters.origin_radio;
                     this.from_town.id = parameters.origin_id;
                 } else {
-                    this.resetInput('from_town');
+                    this.resetInput('from_town', { focus });
                 }
 
                 if (parameters.destination_name) {
@@ -676,7 +700,7 @@ export default {
                     this.to_town.radio = parameters.destination_radio;
                     this.to_town.id = parameters.destination_id;
                 } else {
-                    this.resetInput('to_town');
+                    this.resetInput('to_town', { focus });
                 }
                 if (parameters.is_passenger) {
                     this.isPassenger = parameters.is_passenger;
